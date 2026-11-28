@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0B0B">
+  <title>RIFAS BLACK FORGE — Campanhas | BLACK FORGE</title>
+  <meta name="description" content="Campanhas Black Forge. Primeira campanha: R$ 250 em vale-compras. Campanha em preparação.">
+  <link rel="canonical" href="https://lojablackforge.com.br/rifas">
+  <!-- Em preparação: não indexar até a campanha estar regularizada. Remover ao ativar. -->
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BLACK FORGE">
+  <meta property="og:title" content="RIFAS BLACK FORGE — Campanha em preparação">
+  <meta property="og:description" content="R$ 250 em vale-compras Black Forge. Em breve.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=UnifrakturCook:wght@700&display=swap">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./legal.css">
+  <link rel="stylesheet" href="./black5.css">
+  <link rel="stylesheet" href="./black-friday.css">
+  <link rel="stylesheet" href="./forge.css?v=20261119b">
+  <link rel="stylesheet" href="./rifas.css?v=20261127">
+  <script src="./black5.js"></script>
+  <script src="./black-friday.js?v=20261107-fix2"></script>
+  <!-- Catálogo carregado apenas para o carrinho lateral funcionar. A campanha NÃO usa o checkout da loja. -->
+  <script src="./catalogo.js" defer></script>
+  <script src="./anime-catalogo.js" defer></script>
+  <script src="./descontinuados.js" defer></script>
+  <script src="./variacoes.js" defer></script>
+  <script src="./navbar-menu.js" defer></script>
+  <script src="./carrinho.js" defer></script>
+  <script src="./site-footer.js" defer></script>
+  <script src="./privacidade-pixel.js" defer></script>
+  <script src="./rifas-config.js?v=20261127" defer></script>
+  <script src="./rifas.js?v=20261127" defer></script>
+</head>
+<body class="fx rf">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div id="navbar-menu"></div>
+
+<main id="conteudo">
+  <!-- Faixa da prévia interna: só aparece com ?previa=1 -->
+  <div class="rf-preview-bar" id="rfPreviewBar" hidden>
+    <strong>PRÉVIA INTERNA</strong>
+    <span>Valores planejados, sem cobrança, sem reserva. Não é oferta ao público.</span>
+  </div>
+
+  <!-- 01 · ABERTURA -->
+  <section class="rf-hero" aria-labelledby="rfTitle">
+    <span class="rf-chain rf-chain-top" aria-hidden="true"></span>
+    <div class="rf-hero-copy">
+      <p class="rf-kicker"><span class="rf-seal" aria-hidden="true">B</span> RIFAS BLACK FORGE</p>
+      <h1 id="rfTitle" class="rf-title" data-rf="titulo">RIFA BLACK FORGE</h1>
+      <p class="rf-prize" data-rf="premio">R$ 250 EM VALE-COMPRAS</p>
+      <p class="rf-desc" data-rf="descricao"></p>
+      <p class="rf-status" id="rfStatus" role="status">
+        <span class="rf-status-dot" aria-hidden="true"></span>
+        <span id="rfStatusText">CAMPANHA EM PREPARAÇÃO</span>
+      </p>
+      <div class="fx-actions">
+        <a class="fx-btn" href="#cartela">VER A CARTELA <span aria-hidden="true">↓</span></a>
+        <a class="fx-btn fx-btn-ghost" href="#regulamento">REGULAMENTO</a>
+      </div>
+    </div>
+
+    <figure class="rf-art" id="rfArt">
+      <span class="rf-rivet rf-rivet-tl" aria-hidden="true"></span>
+      <span class="rf-rivet rf-rivet-tr" aria-hidden="true"></span>
+      <span class="rf-rivet rf-rivet-bl" aria-hidden="true"></span>
+      <span class="rf-rivet rf-rivet-br" aria-hidden="true"></span>
+      <div class="rf-art-placeholder" id="rfArtPlaceholder">
+        <span class="rf-art-mark" aria-hidden="true">B</span>
+        <span class="rf-art-value">R$ 250</span>
+        <span class="rf-art-label">VALE-COMPRAS</span>
+        <span class="rf-art-note">Arte de divulgação aguardando aprovação</span>
+      </div>
+    </figure>
+  </section>
+
+  <!-- 02 · CARTELA -->
+  <section class="rf-board" id="cartela" aria-labelledby="rfBoardTitle">
+    <div class="rf-board-head">
+      <div>
+        <p class="fx-eyebrow">CARTELA · <span data-rf="faixa">01 A 50</span></p>
+        <h2 id="rfBoardTitle" class="rf-h2">Escolha seus <em>números</em></h2>
+      </div>
+      <ul class="rf-legend" aria-label="Legenda da cartela">
+        <li><i class="rf-key rf-key-free" aria-hidden="true"></i>Disponível</li>
+        <li><i class="rf-key rf-key-picked" aria-hidden="true"></i>Selecionado</li>
+        <li><i class="rf-key rf-key-held" aria-hidden="true"></i>Reservado</li>
+        <li><i class="rf-key rf-key-done" aria-hidden="true"></i>Confirmado</li>
+      </ul>
+    </div>
+
+    <p class="rf-demo-note" id="rfDemoNote">
+      <strong>Cartela demonstrativa.</strong> A campanha ainda não foi aberta: a seleção serve só para conhecer a cartela e não reserva nenhum número.
+    </p>
+
+    <div class="rf-board-layout">
+      <div class="rf-grid-wrap">
+        <span class="rf-chain rf-chain-side" aria-hidden="true"></span>
+        <div class="rf-grid" id="rfGrid" role="group" aria-label="Números da cartela"></div>
+        <p class="rf-sync" id="rfSync" hidden></p>
+      </div>
+
+      <aside class="rf-summary" aria-labelledby="rfSummaryTitle">
+        <h3 id="rfSummaryTitle" class="rf-summary-title">SUA SELEÇÃO</h3>
+        <p class="rf-picked" id="rfPicked" aria-live="polite">Nenhum número selecionado.</p>
+        <dl class="rf-figures">
+          <div><dt>Quantidade</dt><dd id="rfQty">0</dd></div>
+          <div class="rf-money" hidden><dt>Valor unitário <small id="rfUnitTag">planejado</small></dt><dd id="rfUnit">—</dd></div>
+          <div class="rf-money rf-total" hidden><dt>Total <small id="rfTotalTag">planejado</small></dt><dd id="rfTotal">—</dd></div>
+        </dl>
+        <button class="rf-clear" id="rfClear" type="button" disabled>LIMPAR SELEÇÃO</button>
+        <a class="fx-btn rf-wa" id="rfWhats" href="https://wa.me/5549991729078" target="_blank" rel="noopener noreferrer">
+          CONTINUAR PELO WHATSAPP <span aria-hidden="true">→</span>
+        </a>
+        <!-- Pix: só aparece se a modalidade autorizada permitir cobrança e o backend enviar as instruções aprovadas -->
+        <div class="rf-pix" id="rfPix" hidden>
+          <p class="rf-pix-title">PAGAMENTO VIA PIX</p>
+          <p class="rf-pix-text" id="rfPixText"></p>
+          <code class="rf-pix-key" id="rfPixKey"></code>
+          <button class="fx-btn fx-btn-ghost rf-pix-copy" id="rfPixCopy" type="button">COPIAR CHAVE PIX</button>
+          <p class="rf-pix-note">Enviar o comprovante não confirma a participação: o pagamento é conferido pela equipe antes de o número ser confirmado.</p>
+        </div>
+        <p class="rf-wa-note" id="rfWaNote">Enquanto a campanha estiver em preparação, o WhatsApp atende apenas pedidos de informação. Nenhum número é reservado ou vendido.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 03 · REGULAMENTO -->
+  <section class="rf-rules" id="regulamento" aria-labelledby="rfRulesTitle">
+    <span class="rf-chain rf-chain-top" aria-hidden="true"></span>
+    <p class="fx-eyebrow">REGULAMENTO E CONFORMIDADE</p>
+    <h2 id="rfRulesTitle" class="rf-h2">Regras <em>claras</em> antes de abrir.</h2>
+    <div id="rfRulesBody">
+      <p class="rf-rules-lead">Organizadora, modalidade legal, autorização, regulamento, data e método de apuração, condições do prêmio, critérios de participação e política de dados serão publicados aqui antes da abertura. Até lá, não há cobrança, reserva ou sorteio.</p>
+    </div>
+  </section>
+
+  <!-- 04 · PAINEL DA PRÉVIA INTERNA (só com ?previa=1) -->
+  <section class="rf-admin" id="rfAdmin" aria-labelledby="rfAdminTitle" hidden>
+    <p class="fx-eyebrow">PRÉVIA INTERNA</p>
+    <h2 id="rfAdminTitle" class="rf-h2">Checklist de <em>ativação</em></h2>
+    <p class="rf-admin-warn">Esta prévia não tem senha: ela só mostra o que já está no arquivo público <code>rifas-config.js</code>. A administração real (participantes, status dos números, chave Pix) precisa ficar no backend, com login. Ver <code>LEIA-ME-RIFAS.md</code>.</p>
+    <ul class="rf-check" id="rfCheck"></ul>
+    <h3 class="rf-admin-sub">Mensagem que seria enviada com a seleção atual</h3>
+    <pre class="rf-msg" id="rfMsgPreview"></pre>
+    <h3 class="rf-admin-sub">Chave Pix</h3>
+    <p class="rf-admin-text">Não fica no site. Será configurada no backend e só aparecerá ao público se a modalidade autorizada permitir cobrança. Clicar no botão Pix ou enviar mensagem nunca confirma pagamento.</p>
+  </section>
+</main>
+
+  <div id="site-footer"></div>
+</body>
+</html>
