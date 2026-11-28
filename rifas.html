@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="./black5.css">
   <link rel="stylesheet" href="./black-friday.css">
   <link rel="stylesheet" href="./forge.css?v=20261119b">
-  <link rel="stylesheet" href="./rifas.css?v=20261127">
+  <link rel="stylesheet" href="./rifas.css?v=20261128">
   <script src="./black5.js"></script>
   <script src="./black-friday.js?v=20261107-fix2"></script>
   <!-- Catálogo carregado apenas para o carrinho lateral funcionar. A campanha NÃO usa o checkout da loja. -->
@@ -33,8 +33,9 @@
   <script src="./carrinho.js" defer></script>
   <script src="./site-footer.js" defer></script>
   <script src="./privacidade-pixel.js" defer></script>
-  <script src="./rifas-config.js?v=20261127" defer></script>
-  <script src="./rifas.js?v=20261127" defer></script>
+  <script src="./rifas-config.js?v=20261128" defer></script>
+  <script src="./rifas-apuracao.js?v=20261128" defer></script>
+  <script src="./rifas.js?v=20261128" defer></script>
 </head>
 <body class="fx rf">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -59,6 +60,10 @@
         <span class="rf-status-dot" aria-hidden="true"></span>
         <span id="rfStatusText">CAMPANHA EM PREPARAÇÃO</span>
       </p>
+      <div class="rf-draw" aria-label="Data do sorteio">
+        <p class="rf-draw-date">SORTEIO <span aria-hidden="true">—</span> <time data-rf="sorteio-data" datetime="2026-12-10">10.12.2026</time><span class="rf-draw-time" data-rf="sorteio-hora"></span></p>
+        <p class="rf-draw-note">O resultado será divulgado aqui, no site oficial da BLACK FORGE.</p>
+      </div>
       <div class="fx-actions">
         <a class="fx-btn" href="#cartela">VER A CARTELA <span aria-hidden="true">↓</span></a>
         <a class="fx-btn fx-btn-ghost" href="#regulamento">REGULAMENTO</a>
@@ -98,6 +103,11 @@
       <strong>Cartela demonstrativa.</strong> A campanha ainda não foi aberta: a seleção serve só para conhecer a cartela e não reserva nenhum número.
     </p>
 
+    <p class="rf-draw-strip">
+      <span class="rf-draw-strip-label">SORTEIO <span aria-hidden="true">—</span> <time data-rf="sorteio-data" datetime="2026-12-10">10.12.2026</time><span data-rf="sorteio-hora"></span></span>
+      <a href="#resultado">Resultado nesta página <span aria-hidden="true">↓</span></a>
+    </p>
+
     <div class="rf-board-layout">
       <div class="rf-grid-wrap">
         <span class="rf-chain rf-chain-side" aria-hidden="true"></span>
@@ -130,17 +140,44 @@
     </div>
   </section>
 
-  <!-- 03 · REGULAMENTO -->
+  <!-- 03 · RESULTADO -->
+  <section class="rf-result" id="resultado" aria-labelledby="rfResultTitle">
+    <span class="rf-rivet rf-rivet-tl" aria-hidden="true"></span>
+    <span class="rf-rivet rf-rivet-tr" aria-hidden="true"></span>
+    <span class="rf-rivet rf-rivet-bl" aria-hidden="true"></span>
+    <span class="rf-rivet rf-rivet-br" aria-hidden="true"></span>
+    <!-- Antes da apuração -->
+    <div class="rf-result-wait" id="rfResultWait">
+      <p class="fx-eyebrow">RESULTADO</p>
+      <h2 id="rfResultTitle" class="rf-result-wait-title">AGUARDANDO SORTEIO <span aria-hidden="true">—</span> <time data-rf="sorteio-data" datetime="2026-12-10">10.12.2026</time></h2>
+      <p class="rf-result-wait-note">O resultado será divulgado aqui, no site oficial da BLACK FORGE.</p>
+    </div>
+    <!-- Depois de uma apuração válida (preenchido por rifas.js) -->
+    <div class="rf-result-done" id="rfResultDone" hidden>
+      <p class="rf-result-kicker">RESULTADO OFICIAL</p>
+      <p class="rf-result-number">NÚMERO CONTEMPLADO: <strong id="rfResNum">—</strong></p>
+      <p class="rf-result-line">PRÊMIO: <span data-rf="premio"></span></p>
+      <p class="rf-result-line">SORTEIO REALIZADO EM <span id="rfResData"></span></p>
+      <p class="rf-result-who" id="rfResWho" hidden></p>
+      <details class="rf-audit">
+        <summary>Como conferir este resultado</summary>
+        <div id="rfAudit"></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 04 · REGULAMENTO -->
   <section class="rf-rules" id="regulamento" aria-labelledby="rfRulesTitle">
     <span class="rf-chain rf-chain-top" aria-hidden="true"></span>
     <p class="fx-eyebrow">REGULAMENTO E CONFORMIDADE</p>
     <h2 id="rfRulesTitle" class="rf-h2">Regras <em>claras</em> antes de abrir.</h2>
     <div id="rfRulesBody">
-      <p class="rf-rules-lead">Organizadora, modalidade legal, autorização, regulamento, data e método de apuração, condições do prêmio, critérios de participação e política de dados serão publicados aqui antes da abertura. Até lá, não há cobrança, reserva ou sorteio.</p>
+      <p class="rf-rules-date"><strong>Data do sorteio:</strong> <time data-rf="sorteio-data" datetime="2026-12-10">10.12.2026</time><span data-rf="sorteio-hora"></span>. O resultado será divulgado nesta página.</p>
+      <p class="rf-rules-lead">Organizadora, modalidade legal, autorização, regulamento, método de apuração, condições do prêmio, critérios de participação e política de dados serão publicados aqui antes da abertura. Até lá, não há cobrança, reserva ou sorteio.</p>
     </div>
   </section>
 
-  <!-- 04 · PAINEL DA PRÉVIA INTERNA (só com ?previa=1) -->
+  <!-- 05 · PAINEL DA PRÉVIA INTERNA (só com ?previa=1) -->
   <section class="rf-admin" id="rfAdmin" aria-labelledby="rfAdminTitle" hidden>
     <p class="fx-eyebrow">PRÉVIA INTERNA</p>
     <h2 id="rfAdminTitle" class="rf-h2">Checklist de <em>ativação</em></h2>
