@@ -40,7 +40,14 @@
 
 	const pendencias = listarPendencias();
 	const modalidade = campanha.modalidade === "paga" || campanha.modalidade === "gratuita" ? campanha.modalidade : null;
-	const liberada = campanha.ativa === true && modalidade !== null && pendencias.length === 0;
+	// regular: campanha com conformidade completa.
+	// encerrada: regular + resultado oficial publicado e conferido pela própria página.
+	// liberada: aberta para participação (regular e ainda sem resultado).
+	const regular = campanha.ativa === true && modalidade !== null && pendencias.length === 0;
+	const sorteio = campanha.sorteio || {};
+	const conferencia = conferirResultado();
+	const encerrada = regular && conferencia.ok;
+	const liberada = regular && !encerrada;
 	const cobranca = liberada && modalidade === "paga";
 	const unitario = Number(campanha.valorUnitarioPlanejadoCentavos) || 0;
 	const mostrarValores = cobranca || (previa && unitario > 0 && modalidade !== "gratuita");
@@ -51,6 +58,7 @@
 	preencherTextos();
 	montarCartela();
 	montarRegulamento();
+	montarResultado();
 	if (previa) montarPrevia();
 	atualizar();
 	carregarStatus();
@@ -73,6 +81,17 @@
 		set("descricao", campanha.descricao || "");
 		set("faixa", `${fmtNum(1)} A ${fmtNum(total)}`);
 
+		// Data do sorteio (só a data; horário apenas quando configurado)
+		if (/^\d{4}-\d{2}-\d{2}$/.test(sorteio.data || "")) {
+			document.querySelectorAll('[data-rf="sorteio-data"]').forEach(el => {
+				el.textContent = dataPontos(sorteio.data);
+				el.setAttribute("datetime", sorteio.data);
+			});
+		}
+		if (/^\d{2}:\d{2}$/.test(sorteio.horario || "")) {
+			set("sorteio-hora", ` · ${sorteio.horario.replace(":", "H")} (BRASÍLIA)`);
+		}
+
 		if (campanha.imagem) {
 			const fig = $("#rfArt");
 			const img = new Image();
@@ -84,8 +103,13 @@
 			fig.appendChild(img);
 		}
 
-		$("#rfStatusText").textContent = liberada ? "CAMPANHA ABERTA" : "CAMPANHA EM PREPARAÇÃO";
+		$("#rfStatusText").textContent = encerrada ? "SORTEIO REALIZADO" : liberada ? "CAMPANHA ABERTA" : "CAMPANHA EM PREPARAÇÃO";
 		$("#rfStatus").classList.toggle("is-open", liberada);
+		if (encerrada) {
+			$("#rfDemoNote").innerHTML = "<strong>Campanha encerrada.</strong> O sorteio já foi realizado: veja o resultado oficial abaixo.";
+			$("#rfWaNote").textContent = "A campanha foi encerrada. O WhatsApp continua disponível para dúvidas.";
+			document.querySelectorAll(".rf-draw-note, .rf-result-wait-note").forEach(el => { el.textContent = "Resultado oficial publicado nesta página."; });
+		}
 
 		if (liberada) {
 			$("#rfDemoNote").hidden = true;
@@ -155,7 +179,7 @@
 			const st = statusDe(n);
 			const sel = selecionados.has(n);
 			b.className = "rf-cell is-" + st + (sel ? " is-picked" : "");
-			b.disabled = st !== "disponivel";
+			b.disabled = st !== "disponivel" || encerrada;
 			b.setAttribute("aria-pressed", String(sel));
 			b.setAttribute("aria-label", `Número ${fmtNum(n)}, ${sel ? "selecionado" : STATUS[st]}`);
 		});
@@ -266,7 +290,7 @@
 
 	// ---------------------------------------------------------------- regulamento
 	function montarRegulamento() {
-		if (!liberada) return;
+		if (!regular) return;
 		const c = campanha.conformidade;
 		const corpo = $("#rfRulesBody");
 		corpo.textContent = "";
@@ -293,6 +317,9 @@
 			wrap.append(dt, dd);
 			dl.appendChild(wrap);
 		}
+		const extra = document.createElement("div");
+		extra.innerHTML = "<dt>Divulgação do resultado</dt><dd>Nesta página, no site oficial da BLACK FORGE.</dd>";
+		dl.appendChild(extra);
 		corpo.appendChild(dl);
 	}
 
@@ -307,7 +334,12 @@
 				.filter(k => !(k === "autorizacao" && campanha.conformidade?.exigeAutorizacao === false))
 				.map(k => [ROTULOS[k], !pendencias.includes(k)]),
 			["Imagem de divulgação aprovada", Boolean(campanha.imagem)],
-			["Backend de controle dos números configurado", Boolean(cfg.api)]
+			["Backend de controle dos números configurado", Boolean(cfg.api)],
+			[`Data do sorteio (${sorteio.data ? dataBarras(sorteio.data) : "—"})`, Boolean(sorteio.data)],
+			[`Horário do sorteio (${sorteio.horario || "a definir"})`, Boolean(sorteio.horario)],
+			["Regra de apuração definida no regulamento (sorteio.regra)", Boolean(window.BF_APURACAO?.REGRAS[sorteio.regra])],
+			["Concurso da Loteria Federal definido (sorteio.concursoLoteria)", Boolean(sorteio.concursoLoteria)],
+			[campanha.resultado ? `Resultado publicado: ${conferencia.ok ? "confere" : "NÃO CONFERE — " + conferencia.erro}` : "Resultado ainda não publicado", conferencia.ok]
 		];
 		for (const [rotulo, ok] of itens) {
 			const li = document.createElement("li");
@@ -317,9 +349,81 @@
 		}
 		const resumo = document.createElement("li");
 		resumo.className = "rf-check-sum";
-		resumo.textContent = liberada
+		resumo.textContent = encerrada
+			? "Situação: sorteio realizado e resultado publicado."
+			: liberada
 			? `Situação: campanha liberada (${modalidade}).`
 			: "Situação: em preparação. Cobrança, reservas e Pix continuam desativados.";
 		ul.appendChild(resumo);
+	}
+
+	// ---------------------------------------------------------------- datas
+	function dataPontos(iso) { const [a, m, d] = iso.split("-"); return `${d}.${m}.${a}`; }
+	function dataBarras(iso) { const [a, m, d] = iso.split("-"); return `${d}/${m}/${a}`; }
+
+	// ---------------------------------------------------------------- resultado
+	// A página refaz a apuração com os dados publicados. Se a conta não bater
+	// com o número publicado, o resultado NÃO aparece (continua "aguardando").
+	function conferirResultado() {
+		const r = campanha.resultado;
+		if (!r) return { ok: false, erro: "sem resultado" };
+		const A = window.BF_APURACAO;
+		if (!A) return { ok: false, erro: "regra de apuração não carregada" };
+		if (!sorteio.regra || r.regra !== sorteio.regra) return { ok: false, erro: "regra diferente da definida no regulamento" };
+		if (!sorteio.concursoLoteria || String(r.concursoLoteria) !== String(sorteio.concursoLoteria)) return { ok: false, erro: "concurso diferente do previsto" };
+		if (r.dataSorteio !== sorteio.data) return { ok: false, erro: "data diferente da prevista" };
+		try {
+			const refeito = A.apurar({ regra: r.regra, premios: r.bilhetes, validos: r.numerosValidos, total });
+			if (refeito.contemplado === null || refeito.contemplado !== Number(r.numero)) return { ok: false, erro: "a conta não confere com o número publicado" };
+			return { ok: true, passos: refeito.passos };
+		} catch (e) {
+			return { ok: false, erro: e.message };
+		}
+	}
+
+	function montarResultado() {
+		if (!encerrada) return;
+		const r = campanha.resultado;
+		$("#rfResultWait").hidden = true;
+		$("#rfResultDone").hidden = false;
+		$("#rfResultDone").setAttribute("aria-labelledby", "rfResNum");
+		$("#rfResNum").textContent = fmtNum(Number(r.numero));
+		$("#rfResData").textContent = dataBarras(r.dataSorteio);
+		if (r.contempladoExibicao) {
+			$("#rfResWho").hidden = false;
+			$("#rfResWho").textContent = `Contemplado(a): ${r.contempladoExibicao}`;
+		}
+
+		const box = $("#rfAudit");
+		const p = (rotulo, texto) => {
+			const el = document.createElement("p");
+			const b = document.createElement("strong");
+			b.textContent = rotulo + " ";
+			el.append(b, document.createTextNode(texto));
+			box.appendChild(el);
+		};
+		p("Método:", window.BF_APURACAO.REGRAS[r.regra]);
+		p("Extração da Loteria Federal:", `concurso ${r.concursoLoteria}.`);
+		p("Apurado em:", r.apuradoEm || dataBarras(r.dataSorteio));
+		const ol = document.createElement("ol");
+		ol.className = "rf-audit-steps";
+		for (const s of conferencia.passos) {
+			const li = document.createElement("li");
+			li.textContent = `${s.premio}º prêmio ${s.bilhete} → dezena ${s.dezena} → número ${fmtNum(s.numero)} ${s.valido ? "✓ participação confirmada" : "✗ sem participação confirmada"}`;
+			ol.appendChild(li);
+		}
+		box.appendChild(ol);
+		p(`Números com participação confirmada (${r.numerosValidos.length}):`, [...r.numerosValidos].sort((a, b) => a - b).map(fmtNum).join(", ") + ".");
+		if (r.comprovanteUrl) {
+			const el = document.createElement("p");
+			const a = document.createElement("a");
+			a.href = r.comprovanteUrl;
+			a.target = "_blank";
+			a.rel = "noopener noreferrer";
+			a.textContent = "Ver o resultado oficial da Loteria Federal";
+			el.appendChild(a);
+			box.appendChild(el);
+		}
+		p("Conferência:", "esta página refez a conta com os dados acima e o resultado confere.");
 	}
 })();

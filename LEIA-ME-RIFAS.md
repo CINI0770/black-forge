@@ -41,6 +41,51 @@ Ao ativar: trocar `imagem` pela arte aprovada e remover `<meta name="robots" con
 
 Pela Lei nº 5.768/1971, sorteio feito por empresa como promoção depende de autorização prévia da Secretaria de Prêmios e Apostas (SPA/MF) e é **distribuição gratuita de prêmios**. A venda de números (rifa paga) por empresa comercial, em regra, não é a modalidade autorizada; a exceção prevista são entidades filantrópicas. A apuração é feita pela Loteria Federal. Confirmar com contador ou advogado. O caminho mais provável é a modalidade **gratuita** (por exemplo, sorteio vinculado a compras na loja, com autorização da SPA), e o site já está preparado para isso.
 
+## Data do sorteio e resultado (atualização 28/11/2026)
+
+**Sorteio: 10/12/2026**, no fuso America/Sao_Paulo. O horário fica em branco até ser definido (`sorteio.horario` no `rifas-config.js`, ex.: `"19:00"`).
+
+A data aparece em três pontos: no banner principal ("SORTEIO — 10.12.2026"), numa faixa logo acima da cartela e no regulamento. Antes da apuração, a área de resultado mostra **AGUARDANDO SORTEIO — 10.12.2026**.
+
+**Nada é sorteado automaticamente**, nem à meia-noite, nem em horário nenhum. Visitantes não têm como executar a apuração.
+
+### Como a apuração funciona
+
+Antes desta atualização não existia mecanismo de sorteio. Agora:
+
+- `rifas-apuracao.js` traz a regra. O número sai do **resultado oficial da Loteria Federal** (dezena final do 1º prêmio convertida para a cartela; se o número não tiver participação confirmada, segue para o 2º prêmio, e assim por diante até o 5º). Não há aleatoriedade no computador e não há como escolher o ganhador.
+  - Essa regra é uma **proposta**. Ela só vale se constar no regulamento aprovado. Enquanto `sorteio.regra` estiver `null`, nada pode ser apurado.
+- `ferramentas/apurar-rifa.mjs` é a ferramenta do administrador e roda no computador dele com Node.js. Ela recusa a apuração quando:
+  - a campanha não está regularizada (ativa, modalidade e conformidade completas);
+  - a regra ou o concurso da Loteria não estão definidos, ou o concurso informado é outro;
+  - ainda não chegou a data (e o horário, se definido) no fuso de Brasília;
+  - já existe resultado ou registro de apuração, para evitar repetição acidental;
+  - há número repetido, fora da cartela ou com status desconhecido.
+  - Só entram números com status **confirmado**.
+- Cada apuração gera um registro de auditoria em `ferramentas/registros/` com data e hora, quem apurou, método, concurso, bilhetes, passo a passo e a lista de números válidos. O registro não contém dados pessoais.
+- A ferramenta imprime o bloco `resultado` para colar no `rifas-config.js`. A publicação passa por Pull Request, então fica registrada no histórico do GitHub.
+
+### Publicação do resultado
+
+A página **refaz a conta** com os dados publicados. Se o número não conferir, ou se a regra, o concurso ou a data forem diferentes do previsto, o resultado **não aparece** e a página continua em "aguardando". Com resultado válido, a página mostra:
+
+- RESULTADO OFICIAL, NÚMERO CONTEMPLADO, PRÊMIO e SORTEIO REALIZADO EM 10/12/2026;
+- em "Como conferir", o método, o concurso, cada passo, os números válidos e o link do resultado da CAIXA;
+- a cartela travada.
+
+Dados do contemplado: no máximo primeiro nome e inicial (`--exibicao "Ana S."`). Telefone, CPF e endereço nunca aparecem.
+
+Exemplo de uso (no dia, depois do resultado oficial da Loteria):
+
+```
+node ferramentas/apurar-rifa.mjs --campanha vale-compras-250 \
+  --participacoes ferramentas/dados/participacoes.json \
+  --concurso <nº do concurso> --premios <1º>,<2º>,<3º>,<4º>,<5º> \
+  --admin "Seu nome" --exibicao "Primeiro nome e inicial"
+```
+
+A pasta `ferramentas/dados/` está no `.gitignore`: exportações com dados pessoais não vão para o repositório público.
+
 ## Próxima etapa: backend (não implementado neste PR)
 
 O Supabase do projeto fica no backend `black-forge-pagamentos` (Render), que este PR **não altera**. Para controle real dos números, a proposta é:

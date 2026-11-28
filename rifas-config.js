@@ -42,6 +42,25 @@ window.BF_RIFAS = {
 			// e só será usado publicamente se `modalidade` for "paga".
 			valorUnitarioPlanejadoCentavos: 500,
 
+			// Data do sorteio (fuso America/Sao_Paulo). O horário fica em branco até ser definido.
+			// Nada é sorteado automaticamente nesta data: a apuração é feita pelo administrador
+			// (ferramentas/apurar-rifa.mjs) e o resultado é publicado neste arquivo.
+			sorteio: {
+				data: "2026-12-10",
+				horario: null,            // ex.: "19:00" quando for definido
+				fuso: "America/Sao_Paulo",
+				// Regra de apuração. Fica null até o regulamento aprovado definir o método.
+				// Única regra implementada: "loteria-federal-dezena" (ver rifas-apuracao.js).
+				regra: null,
+				// Extração da Loteria Federal usada na apuração (nº do concurso). Definir no regulamento.
+				concursoLoteria: null
+			},
+
+			// Resultado oficial. Fica null até uma apuração válida.
+			// Preenchido com o bloco gerado por ferramentas/apurar-rifa.mjs — nunca à mão.
+			// Não colocar telefone, CPF, endereço ou nome completo do contemplado.
+			resultado: null,
+
 			// null | "gratuita" | "paga"
 			modalidade: null,
 
@@ -54,7 +73,7 @@ window.BF_RIFAS = {
 				autorizacao: "",              // nº do certificado/autorização, quando exigido
 				exigeAutorizacao: true,       // mude para false SOMENTE com parecer que dispense
 				regulamentoUrl: "",           // página do regulamento publicado
-				apuracaoData: "",             // data real da apuração (AAAA-MM-DD)
+				apuracaoData: "2026-12-10",   // data do sorteio informada pela Black Forge
 				apuracaoMetodo: "",           // ex.: extração da Loteria Federal de DD/MM/AAAA
 				condicoesPremio: "",          // como o vale-compras é entregue e usado
 				criteriosParticipacao: "",    // quem pode participar e como
