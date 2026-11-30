@@ -1,3 +1,5 @@
+> **ENCERRADO em 30/11/2026.** O BLACK5 foi desativado no servidor (`cupons.json`, `active: false`) e substituído pelo BLACK15. `black5.js` e `black5.css` deram lugar a `cupom.js` e `cupom.css`. Este arquivo fica só como histórico. Veja `LEIA-ME-CUPOM-BLACK15.md`.
+
 # BLACK FORGE — Atualização BLACK5 | 05/11/2026
 
 Os arquivos existentes do site foram mantidos e atualizados no lugar. A vitrine e o pagamento são serviços diferentes; publique o ZIP de pagamentos no Render antes de publicar o ZIP da loja no GitHub Pages.
