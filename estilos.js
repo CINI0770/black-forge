@@ -19,7 +19,9 @@
     { slug: 'y2k',      name: 'Y2K Alternativo',    short: 'Y2K',      line: 'Anos 2000 pelo lado escuro.',
       match: /\by2k\b/ },
     { slug: 'techwear', name: 'Techwear / Utility', short: 'TECHWEAR', line: 'Cargo, fivelas, funcional.',
-      match: /\b(techwear|utility|utilitari\w*|cargo|tatic\w*|militar\w*|harness)\b/ }
+      match: /\b(techwear|utility|utilitari\w*|cargo|tatic\w*|militar\w*|harness)\b/ },
+    { slug: 'streetwear', name: 'Streetwear alternativo', short: 'STREETWEAR', line: 'Rua, oversized e atitude.',
+      match: /\b(streetwear|street|urban\w*|oversized?|hip.?hop|skate\w*)\b/ }
   ];
 
   // BALCKER: apenas nomes das futuras linhas. Sem produtos, preços ou datas.
