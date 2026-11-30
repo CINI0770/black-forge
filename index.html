@@ -3,24 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0b0b">
-  <title>BLACK FORGE — Forge your style. Moda alternativa brasileira</title>
-  <meta name="description" content="BLACK FORGE: moda alternativa, underground e urbana. Peças gothic, punk, grunge, Y2K e techwear, acessórios e calçados com pagamento seguro.">
+  <meta name="theme-color" content="#090909">
+  <title>BLACK FORGE — Moda alternativa para quem vive fora do óbvio</title>
+  <meta name="description" content="BLACK FORGE: moda alternativa brasileira. Peças gothic, grunge, punk e streetwear, acessórios e calçados, com pagamento seguro.">
   <link rel="canonical" href="https://lojablackforge.com.br/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BLACK FORGE">
-  <meta property="og:title" content="BLACK FORGE — Forge your style.">
-  <meta property="og:description" content="Moda alternativa, underground e urbana. Gothic, punk, grunge, Y2K e techwear.">
-  <meta property="og:image" content="https://lojablackforge.com.br/BLACK_FORGE_HERO_PUNK.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" href="BLACK_FORGE_HERO_PUNK.jpg">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap">
+  <meta property="og:title" content="BLACK FORGE — Moda alternativa para quem vive fora do óbvio.">
+  <meta property="og:description" content="Gothic, grunge, punk e streetwear alternativo. Uma marca brasileira para quem escolhe o próprio caminho.">
+  <meta property="og:image" content="https://lojablackforge.com.br/marca/blackforge-compartilhamento-1200x630.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="marca/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="marca/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="fontes/cinzel-var.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fontes/cormorant-garamond-italic-var.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" as="image" type="image/webp" href="img/home/hero-esquerda.webp" imagesrcset="img/home/hero-esquerda.webp 1x, img/home/hero-esquerda@2x.webp 2x">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./legal.css">
   <link rel="stylesheet" href="./black5.css">
   <link rel="stylesheet" href="./black-friday.css">
-  <link rel="stylesheet" href="./forge.css?v=20261119b">
+  <link rel="stylesheet" href="./forge.css?v=20261130">
   <script src="./black5.js"></script>
   <script src="./black-friday.js?v=20261107-fix2"></script>
   <!-- anime-catalogo.js continua carregado só para carrinhos e pedidos antigos; a linha não aparece na vitrine. -->
@@ -28,13 +33,17 @@
   <script src="./anime-catalogo.js" defer></script>
   <script src="./descontinuados.js" defer></script>
   <script src="./variacoes.js" defer></script>
-  <script src="./estilos.js" defer></script>
-  <script src="./navbar-menu.js" defer></script>
+  <script src="./estilos.js?v=20261130" defer></script>
+  <script src="./navbar-menu.js?v=20261130" defer></script>
+  <script src="./selecao.js" defer></script>
   <script src="./carrinho.js" defer></script>
   <script src="./script.js" defer></script>
-  <script src="./bf-featured.js?v=20261119" defer></script>
-  <script src="./site-footer.js" defer></script>
+  <script src="./bf-featured.js?v=20261130" defer></script>
+  <script src="./home.js?v=20261130" defer></script>
+  <script src="./site-footer.js?v=20261130" defer></script>
   <script src="./privacidade-pixel.js" defer></script>
+  <script src="./meta-eventos.js?v=20261119" defer></script>
+  <script src="./gato.js?v=20261130" defer></script>
 </head>
 <body class="fx fx-home">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -44,53 +53,137 @@
 
 <main id="conteudo">
 
-  <!-- 01 · BANNER -->
-  <section class="fx-hero" aria-labelledby="heroTitle">
-    <div class="fx-hero-media">
-      <img src="BLACK_FORGE_HERO_PUNK.jpg" alt="Modelo com jaqueta escura, correntes e anéis em cenário industrial — editorial Black Forge" width="806" height="761" fetchpriority="high">
-    </div>
-    <div class="fx-hero-copy">
-      <p class="fx-eyebrow">BLACK FORGE · MODA ALTERNATIVA BRASILEIRA</p>
-      <h1 id="heroTitle" class="fx-display">FORGE<br>YOUR<br><em>STYLE.</em></h1>
-      <p class="fx-hero-text">Underground, urbano e sem pedir licença. Peças gothic, punk, grunge e techwear para quem veste a própria identidade.</p>
-      <div class="fx-actions">
-        <a class="fx-btn" href="produtos.html">EXPLORAR O CATÁLOGO <span aria-hidden="true">→</span></a>
-        <a class="fx-btn fx-btn-ghost" href="#estilos">ENCONTRAR MEU ESTILO</a>
+  <!-- 01 · BANNER (3 destaques) -->
+  <section class="fx-hero" data-hero aria-roledescription="carrossel" aria-label="Destaques da Black Forge">
+    <div class="fx-slides">
+      <div class="fx-slide is-active" role="group" aria-roledescription="slide" aria-label="1 de 3">
+        <figure class="fx-slide-art fx-slide-art--l" aria-hidden="true">
+          <picture>
+            <source type="image/webp" srcset="img/home/hero-esquerda.webp 1x, img/home/hero-esquerda@2x.webp 2x">
+            <img src="img/home/hero-esquerda.jpg" alt="" width="520" height="382" fetchpriority="high" decoding="async">
+          </picture>
+        </figure>
+        <figure class="fx-slide-art fx-slide-art--r" aria-hidden="true">
+          <picture>
+            <source type="image/webp" srcset="img/home/hero-direita.webp 1x, img/home/hero-direita@2x.webp 2x">
+            <img src="img/home/hero-direita.jpg" alt="" width="518" height="382" decoding="async">
+          </picture>
+        </figure>
+        <span class="fx-slide-glow" aria-hidden="true"></span>
+        <div class="fx-slide-center">
+          <h1 class="fx-hero-logo"><img src="marca/blackforge-logo-empilhado-claro.svg" alt="BLACK FORGE" width="280" height="265"></h1>
+          <p class="fx-hero-tagline">Moda alternativa para quem vive fora do óbvio.</p>
+          <a class="fx-btn-forge" href="produtos.html">Explorar coleção <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="fx-slide fx-slide--edit" role="group" aria-roledescription="slide" aria-label="2 de 3">
+        <figure class="fx-slide-art fx-slide-art--r" aria-hidden="true">
+          <img data-src="BLACK_FORGE_HERO_PUNK.jpg" alt="" width="806" height="761" decoding="async">
+        </figure>
+        <div class="fx-slide-center">
+          <p class="fx-slide-kicker">NOVIDADES BLACK FORGE</p>
+          <h2 class="fx-slide-title">Acabou de<br><em>chegar.</em></h2>
+          <p class="fx-slide-text">As peças mais recentes do catálogo: gothic, grunge, punk e streetwear para vestir a própria identidade.</p>
+          <a class="fx-btn-forge" href="produtos.html?ordem=novos#catalogSections">Ver novidades <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="fx-slide fx-slide--balcker" role="group" aria-roledescription="slide" aria-label="3 de 3">
+        <span class="fx-bk-ring" aria-hidden="true"></span>
+        <div class="fx-slide-center">
+          <p class="fx-bk-kicker">BLACK FORGE PRESENTS · NOVA MARCA</p>
+          <h2 class="fx-bk-word">BALCKER</h2>
+          <p class="fx-bk-claim">BEYOND THE ORDINARY</p>
+          <p class="fx-bk-date"><time datetime="2026-12-05T00:00:00-03:00">05.12.2026</time></p>
+          <a class="fx-bk-link" href="balcker.html">CONHECER O LANÇAMENTO</a>
+        </div>
       </div>
     </div>
-    <p class="fx-hero-caption" aria-hidden="true"><span>THE BLACK FORGE EDIT</span><span>NOT FOR EVERYONE</span></p>
-  </section>
 
-  <div class="fx-ticker" aria-hidden="true"><div><span>GOTHIC</span><span>PUNK</span><span>GRUNGE</span><span>EMO</span><span>Y2K</span><span>TECHWEAR</span><span>GOTHIC</span><span>PUNK</span><span>GRUNGE</span><span>EMO</span><span>Y2K</span><span>TECHWEAR</span></div></div>
-
-  <!-- 02 · NOVIDADES -->
-  <section class="fx-section" id="novidades" aria-labelledby="newTitle">
-    <div class="fx-head">
-      <div><p class="fx-eyebrow">01 / NOVIDADES</p><h2 id="newTitle" class="fx-title">ACABOU DE<br><em>CHEGAR.</em></h2></div>
-      <a class="fx-link" href="produtos.html">VER TUDO →</a>
+    <button class="fx-hero-arrow fx-hero-prev" type="button" aria-label="Destaque anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <button class="fx-hero-arrow fx-hero-next" type="button" aria-label="Próximo destaque"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+    <div class="fx-hero-dots">
+      <button type="button" data-go="0" aria-label="Mostrar destaque 1" aria-current="true"></button>
+      <button type="button" data-go="1" aria-label="Mostrar destaque 2" aria-current="false"></button>
+      <button type="button" data-go="2" aria-label="Mostrar destaque 3" aria-current="false"></button>
+      <button type="button" class="fx-hero-pause" aria-label="Pausar troca automática" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="fx-ico-pause" d="M3.5 2.5v7M8.5 2.5v7"/><path class="fx-ico-play" d="M3.5 2.2l6 3.8-6 3.8z"/></svg></button>
     </div>
-    <div class="fx-rail" id="newGrid" aria-live="polite"><p class="fx-state">Carregando novidades…</p></div>
+    <span class="bf-eyes" aria-hidden="true"><i class="bf-eye"></i><i class="bf-eye"></i></span>
   </section>
 
-  <!-- 03 · DESTAQUES -->
-  <section class="fx-section fx-section-alt" id="selecao" aria-labelledby="featuredTitle">
-    <div class="fx-head">
-      <div><p class="fx-eyebrow">02 / CURADORIA</p><h2 id="featuredTitle" class="fx-title">EM<br><em>DESTAQUE.</em></h2></div>
-      <p class="fx-head-text">Peças escolhidas pelo estilo, versatilidade e personalidade.</p>
+  <!-- 02 · ESTILOS -->
+  <nav class="fx-cats" aria-label="Comprar por estilo">
+    <a class="fx-cat" href="produtos.html?estilo=gothic#catalogSections" data-style-card="gothic">
+      <picture><source type="image/webp" srcset="img/home/estilo-gothic.webp 1x, img/home/estilo-gothic@2x.webp 2x"><img src="img/home/estilo-gothic.webp" alt="" width="338" height="118" loading="lazy" decoding="async"></picture>
+      <span class="fx-cat-label">GOTHIC <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg></span><span class="fx-cat-line" aria-hidden="true"></span>
+    </a>
+    <a class="fx-cat" href="produtos.html?estilo=grunge#catalogSections" data-style-card="grunge">
+      <picture><source type="image/webp" srcset="img/home/estilo-grunge.webp 1x, img/home/estilo-grunge@2x.webp 2x"><img src="img/home/estilo-grunge.webp" alt="" width="338" height="119" loading="lazy" decoding="async"></picture>
+      <span class="fx-cat-label">GRUNGE <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg></span><span class="fx-cat-line" aria-hidden="true"></span>
+    </a>
+    <a class="fx-cat" href="produtos.html?estilo=punk#catalogSections" data-style-card="punk">
+      <picture><source type="image/webp" srcset="img/home/estilo-punk.webp 1x, img/home/estilo-punk@2x.webp 2x"><img src="img/home/estilo-punk.webp" alt="" width="338" height="119" loading="lazy" decoding="async"></picture>
+      <span class="fx-cat-label">PUNK <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg></span><span class="fx-cat-line" aria-hidden="true"></span>
+    </a>
+    <a class="fx-cat" href="produtos.html?estilo=streetwear#catalogSections" data-style-card="streetwear">
+      <picture><source type="image/webp" srcset="img/home/estilo-streetwear.webp 1x, img/home/estilo-streetwear@2x.webp 2x"><img src="img/home/estilo-streetwear.webp" alt="" width="338" height="118" loading="lazy" decoding="async"></picture>
+      <span class="fx-cat-label">STREETWEAR <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4"/></svg></span><span class="fx-cat-line" aria-hidden="true"></span>
+    </a>
+  </nav>
+
+  <!-- 03 · FAIXA COM A CONDIÇÃO COMERCIAL VIGENTE (BLACK5 ou Black Friday, conforme black5.js / black-friday.js) -->
+  <section class="fx-strip" id="faixaPromo" aria-label="Condição comercial vigente">
+    <figure class="fx-strip-eyes" aria-hidden="true">
+      <img src="img/home/faixa-olhos.webp" srcset="img/home/faixa-olhos.webp 1x, img/home/faixa-olhos@2x.webp 2x" alt="" width="400" height="71" loading="lazy" decoding="async">
+      <span class="bf-eyes"><i class="bf-eye"></i><i class="bf-eye"></i></span>
+    </figure>
+    <a class="fx-strip-copy" href="produtos.html" data-strip="black5">
+      <span class="fx-strip-big">Frete <img class="fx-strip-brush" src="img/home/gratis.svg" alt="grátis" width="147" height="42"></span>
+      <span class="fx-star" aria-hidden="true"></span>
+      <span class="fx-strip-small">COM O CUPOM <b>BLACK5</b><br>+ 5% OFF EM TODO O SITE</span>
+      <svg class="fx-strip-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h16v13H3zM19 13h5.5l4.5 5v4h-10z"/><circle cx="9" cy="23.5" r="2.5"/><circle cx="24" cy="23.5" r="2.5"/><path d="M1 13h6M2 17h4"/></svg>
+    </a>
+    <a class="fx-strip-copy" href="produtos.html" data-strip="friday" hidden>
+      <span class="fx-strip-big">Black <em>Friday</em></span>
+      <span class="fx-star" aria-hidden="true"></span>
+      <span class="fx-strip-small"><b data-bf-discount>30%</b> OFF AUTOMÁTICO<br>EM TODO O SITE</span>
+    </a>
+    <figure class="fx-strip-tail" aria-hidden="true">
+      <img src="img/home/faixa-cauda.webp" srcset="img/home/faixa-cauda.webp 1x, img/home/faixa-cauda@2x.webp 2x" alt="" width="370" height="71" loading="lazy" decoding="async">
+    </figure>
+    <button class="fx-paw-btn" type="button" aria-label="Seguir as pegadas do gato"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5.4" cy="10.2" rx="2" ry="2.6"/><ellipse cx="9.4" cy="5.9" rx="2" ry="2.7"/><ellipse cx="14.6" cy="5.9" rx="2" ry="2.7"/><ellipse cx="18.6" cy="10.2" rx="2" ry="2.6"/></svg></button>
+  </section>
+
+  <!-- 04 · DESTAQUES -->
+  <section class="fx-featured" id="selecao" aria-labelledby="featuredTitle">
+    <h2 id="featuredTitle" class="fx-orn"><span class="fx-star" aria-hidden="true"></span><span>Destaques da coleção</span><svg class="fx-orn-tail" viewBox="0 0 30 18" aria-hidden="true"><path d="M2 14c6 2 12 1 16-3s4-9 9-8"/></svg></h2>
+    <div class="forge-product-grid is-list fx-featured-grid" id="featuredGrid" aria-busy="true">
+      <div class="forge-skeleton"></div><div class="forge-skeleton"></div><div class="forge-skeleton"></div><div class="forge-skeleton"></div>
     </div>
-    <div class="forge-product-grid" id="featuredGrid" aria-live="polite"><p class="fx-state">Carregando seleção…</p></div>
   </section>
 
-  <!-- 04 · ESTILOS -->
-  <section class="fx-section" id="estilos" aria-labelledby="stylesTitle">
-    <div class="fx-head">
-      <div><p class="fx-eyebrow">03 / ESTILOS ALTERNATIVOS</p><h2 id="stylesTitle" class="fx-title">ESCOLHA SUA<br><em>TRIBO.</em></h2></div>
-      <p class="fx-head-text">Seis caminhos dentro da Black Forge. Cada estilo reúne as peças do catálogo que carregam aquela identidade.</p>
+  <!-- 05 · BENEFÍCIOS (somente informações reais da loja) -->
+  <aside class="fx-benefits" aria-label="Comprar na Black Forge">
+    <ul>
+      <li><a href="produtos.html"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5.4" cy="10.2" rx="2" ry="2.6"/><ellipse cx="9.4" cy="5.9" rx="2" ry="2.7"/><ellipse cx="14.6" cy="5.9" rx="2" ry="2.7"/><ellipse cx="18.6" cy="10.2" rx="2" ry="2.6"/></svg>Coleções por estilo</a></li>
+      <li><a href="balcker.html"><span class="fx-star" aria-hidden="true"></span>Nova coleção BALCKER</a></li>
+      <li><a href="trocas-devolucoes.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7z"/><path d="M3.5 7 12 11.3 20.5 7M12 11.3v9.9M7.8 4.9l8.4 4.3"/></svg>Trocas e devoluções</a></li>
+      <li><a href="termos-de-compra.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg>Pagamento seguro</a></li>
+      <li><a href="https://wa.me/5549991729078" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 5.3 15.6A8 8 0 1 1 8.6 18.7z"/><path d="M9 9.5c.3 2.3 2.2 4.3 4.6 4.8l1-1.2 1.8.9"/></svg>Atendimento no WhatsApp</a></li>
+    </ul>
+  </aside>
+
+  <!-- 06 · NOVIDADES -->
+  <section class="fx-featured fx-new" id="novidades" aria-labelledby="newTitle">
+    <h2 id="newTitle" class="fx-orn"><span class="fx-star" aria-hidden="true"></span><span>Acabou de chegar</span></h2>
+    <div class="fx-rail" id="newGrid" aria-busy="true">
+      <div class="forge-skeleton"></div><div class="forge-skeleton"></div><div class="forge-skeleton"></div><div class="forge-skeleton"></div>
     </div>
-    <div class="fx-styles" id="stylesGrid"></div>
+    <div class="fx-featured-more"><a class="fx-btn-forge" href="produtos.html">Ver todos os produtos <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div>
   </section>
 
-  <!-- 05 · BALCKER -->
+  <!-- 07 · BALCKER (identidade própria — sem o gato) -->
   <section class="fx-balcker-teaser" aria-labelledby="balckerTitle">
     <div class="fx-bt-inner">
       <p class="fx-bt-kicker">BLACK FORGE PRESENTS · NOVA MARCA</p>
@@ -103,24 +196,18 @@
     <span class="fx-bt-soon" aria-hidden="true">EM BREVE</span>
   </section>
 
-  <!-- 06 · SOBRE -->
+  <!-- 08 · SOBRE -->
   <section class="fx-about" id="sobre" aria-labelledby="aboutTitle">
+    <img class="fx-about-cat" src="marca/blackforge-simbolo-gato.svg" alt="" width="64" height="67" loading="lazy">
     <p class="fx-eyebrow">A BLACK FORGE</p>
-    <h2 id="aboutTitle" class="fx-title">NÃO É SÓ ROUPA.<br><em>É IDENTIDADE.</em></h2>
+    <h2 id="aboutTitle" class="fx-title">Não é só roupa.<br><em>É identidade.</em></h2>
     <p>Uma marca brasileira de moda alternativa para quem encontra força no próprio estilo. Rock, rua, contraste e atitude: aqui o diferente tem espaço.</p>
   </section>
 
-  <!-- 07 · INFORMAÇÕES REAIS DE COMPRA -->
-  <section class="fx-info" aria-label="Informações de compra">
-    <div><span>01 / PAGAMENTO</span><strong>Checkout seguro</strong><p>Finalize pela Stripe, com confirmação do valor antes do pagamento.</p></div>
-    <div><span>02 / ENTREGA</span><strong>Prazos transparentes</strong><p>Consulte prazos e condições na <a href="politica-entrega.html">política de entregas</a>.</p></div>
-    <div><span>03 / SUPORTE</span><strong>Estamos por aqui</strong><p>Fale pelo <a href="mailto:blackforge.oficial@gmail.com">e-mail</a> ou <a href="https://wa.me/5549991729078" rel="noopener noreferrer" target="_blank">WhatsApp</a>.</p></div>
-  </section>
-
-  <!-- 08 · DÚVIDAS (conteúdo original preservado) -->
+  <!-- 09 · DÚVIDAS (conteúdo original preservado) -->
   <section class="fx-section fx-faq" id="duvidas" aria-labelledby="faqTitle">
     <div class="fx-faq-layout">
-      <div><p class="fx-eyebrow">DÚVIDAS FREQUENTES</p><h2 id="faqTitle" class="fx-title">TUDO O QUE<br><em>IMPORTA.</em></h2></div>
+      <div><p class="fx-eyebrow">DÚVIDAS FREQUENTES</p><h2 id="faqTitle" class="fx-title">Tudo o que<br><em>importa.</em></h2></div>
       <div class="faq-items">
         <details><summary>Como faço um pedido?</summary><p>Escolha suas peças, adicione ao carrinho, confira valores e prazos, informe os dados de entrega e prossiga para o pagamento processado pela Stripe.</p></details>
         <details><summary>Como funciona a entrega?</summary><p>Trabalhamos com fornecedores brasileiros e parceiros com produtos armazenados no Brasil. Os pedidos podem ser enviados diretamente pelos parceiros, após a confirmação do pagamento. O prazo geral estimado é de 15 a 20 dias corridos, sujeito à confirmação para cada item e CEP antes da compra. Veja nossa <a href="politica-entrega.html">Política de Entrega</a>.</p></details>
