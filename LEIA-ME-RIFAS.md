@@ -1,120 +1,39 @@
-# BLACK FORGE — RIFAS (campanhas)
+# BLACK FORGE — Área de rifas ENCERRADA (30/11/2026)
 
-Página nova: `rifas.html` (no GitHub Pages também abre como **/rifas**).
-Link **RIFAS** adicionado ao menu principal (`navbar-menu.js`) e ao rodapé (`site-footer.js`).
+A área de rifas foi removida do site. A loja volta a focar exclusivamente em moda alternativa, coleções e no lançamento da BALCKER.
 
-**Estado atual: CAMPANHA EM PREPARAÇÃO.** Não há cobrança, reserva, Pix nem sorteio.
+## O que existia (PR #5, de 27/11/2026)
+- `rifas.html` (também acessível como `/rifas`): página da campanha “RIFA BLACK FORGE”, com cartela de 01 a 50, seleção de números, botão de WhatsApp, regulamento e prévia interna (`?previa=1`).
+- `rifas.js`, `rifas.css`, `rifas-config.js`: lógica, visual e configuração exclusivos da página.
+- Links “RIFAS” no menu (`navbar-menu.js`) e “Rifas Black Forge” no rodapé (`site-footer.js`).
+- **Estado no momento da remoção:** “Campanha em preparação”, com `ativa: false` e `api: null`.
+  - O site **nunca** cobrou, reservou números, exibiu chave Pix, publicou data de sorteio ou mostrou resultados.
+  - O botão do WhatsApp só abria uma mensagem pedindo informações, sem números e sem valores.
+  - Nenhum dado era salvo no navegador.
 
-## Arquivos
-
-| Arquivo | Função |
+## O que foi feito nesta remoção (branch `chore/remover-rifas`)
+| Arquivo | Ação |
 |---|---|
-| `rifas.html` | Página da campanha (abertura, cartela, regulamento, prévia interna) |
-| `rifas.css` | Visual da página (preto, grafite, branco envelhecido, correntes, rebites) |
-| `rifas.js` | Cartela, seleção, cálculo, mensagem de WhatsApp, travas de conformidade |
-| `rifas-config.js` | Dados da campanha. **Arquivo público**: nunca colocar Pix, participantes ou chaves |
-| `navbar-menu.js`, `site-footer.js` | Só receberam o link RIFAS (e o destaque do menu aceita URL sem `.html`) |
+| `navbar-menu.js` | link RIFAS removido. A melhoria que destaca páginas sem `.html` (`/balcker`) foi mantida, porque vale para o site todo |
+| `site-footer.js` | link “Rifas Black Forge” removido |
+| `rifas.html` | trocado por uma **página informativa de encerramento**, para que links antigos para `/rifas` e `rifas.html` não quebrem: `noindex`, canonical para a home, links para catálogo, home e BALCKER, e contato de atendimento |
+| `rifas.js`, `rifas.css`, `rifas-config.js` | **removidos**: eram exclusivos da rifa e não são usados por nenhuma outra página |
+| Imagens | nenhuma imagem de rifa existia no repositório (`imagem: null`) |
 
-Nada da Stripe, do carrinho, do checkout, do catálogo, dos preços, do BALCKER, do Meta Pixel ou da API de Conversões foi alterado. A campanha não usa o checkout da loja.
+Os arquivos removidos continuam no histórico do Git (commit `dd2fb71`) e podem ser recuperados se um dia for necessário.
 
-## Como funciona hoje
+**Não alterados:** catálogo, carrinho, checkout Stripe, webhooks, pedidos, cupons, Black Friday, entrega, Meta Pixel/API de Conversões, BALCKER e SEO das páginas de produto.
 
-- Cartela 01–50: 10 colunas no desktop, 5 no celular. Seleção de um ou vários números, com teclado (setas) e leitores de tela.
-- **Público:** vê a quantidade escolhida, mas **nenhum valor em reais**. O botão **CONTINUAR PELO WHATSAPP** abre só uma mensagem pedindo informações, sem números nem compra.
-- **Prévia interna:** `rifas.html?previa=1` mostra valor unitário planejado (R$ 5,00), total, a mensagem final com números e valores, e o checklist do que falta para ativar.
-  - Atenção: essa prévia **não tem senha**. Ela só mostra o que já está no `rifas-config.js`, que é público. Não é um painel administrativo.
-- Todos os números aparecem como disponíveis. Nada fica salvo no navegador e nenhum participante é inventado.
+## Dados e Supabase
+- O backend (`black-forge-pagamentos`) **não tem** nenhuma rota, tabela ou código de rifa. As tabelas `rifa_campanhas`, `rifa_participantes`, `rifa_numeros` e `rifa_historico` existiam **só como proposta** neste documento e nunca foram criadas pelo código.
+- **Verificação recomendada (somente leitura):** se alguém criou essas tabelas manualmente, rode no SQL Editor do Supabase:
+  ```sql
+  select table_name from information_schema.tables
+  where table_schema = 'public' and table_name like 'rifa%';
+  ```
+  - **Nenhuma linha:** não há nada a preservar.
+  - **Se aparecer alguma tabela:** **não apague.** Exporte os dados (Table Editor > Export to CSV), mantenha o RLS ligado e sem políticas públicas, e decida a retenção com o contador ou advogado. Nenhum comando destrutivo foi executado.
+- Se houve participação combinada **fora do site** (por exemplo, por WhatsApp), essas conversas e comprovantes ficam no celular e no banco da loja. Guarde-os para eventual reembolso ou atendimento.
 
-## Travas de ativação
-
-A página só sai de "Campanha em preparação" quando, no `rifas-config.js`:
-
-1. `ativa: true`
-2. `modalidade: "gratuita"` ou `"paga"`
-3. Todos os campos de `conformidade` estão preenchidos com dados reais: organizadora, modalidade legal, autorização (se exigida), link do regulamento, data e método de apuração, condições do prêmio, critérios de participação, política de dados.
-
-Se faltar qualquer item, continua em preparação. Com `"gratuita"`, nenhum valor aparece em lugar nenhum. Com `"paga"`, os valores aparecem e a mensagem do WhatsApp inclui unitário e total.
-
-Ao ativar: trocar `imagem` pela arte aprovada e remover `<meta name="robots" content="noindex">` de `rifas.html`.
-
-## ⚠️ Antes de qualquer ativação: ponto legal
-
-Pela Lei nº 5.768/1971, sorteio feito por empresa como promoção depende de autorização prévia da Secretaria de Prêmios e Apostas (SPA/MF) e é **distribuição gratuita de prêmios**. A venda de números (rifa paga) por empresa comercial, em regra, não é a modalidade autorizada; a exceção prevista são entidades filantrópicas. A apuração é feita pela Loteria Federal. Confirmar com contador ou advogado. O caminho mais provável é a modalidade **gratuita** (por exemplo, sorteio vinculado a compras na loja, com autorização da SPA), e o site já está preparado para isso.
-
-## Próxima etapa: backend (não implementado neste PR)
-
-O Supabase do projeto fica no backend `black-forge-pagamentos` (Render), que este PR **não altera**. Para controle real dos números, a proposta é:
-
-### Tabelas (Supabase, novas, sem tocar nas atuais)
-
-```sql
-create table rifa_campanhas (
-  id uuid primary key default gen_random_uuid(),
-  slug text unique not null,
-  titulo text not null,
-  premio text not null,
-  descricao text,
-  imagem_url text,
-  total_numeros int not null check (total_numeros between 1 and 1000),
-  valor_unitario_centavos int,           -- null em modalidade gratuita
-  modalidade text check (modalidade in ('gratuita','paga')),
-  ativa boolean not null default false,
-  conformidade jsonb not null default '{}',
-  pix_chave text,                         -- só no servidor
-  encerrada_em timestamptz,
-  criado_em timestamptz not null default now()
-);
-
-create table rifa_participantes (
-  id uuid primary key default gen_random_uuid(),
-  campanha_id uuid not null references rifa_campanhas(id),
-  nome text not null,
-  whatsapp text not null,
-  criado_em timestamptz not null default now()
-);
-
-create table rifa_numeros (
-  campanha_id uuid not null references rifa_campanhas(id),
-  numero int not null,
-  status text not null default 'disponivel'
-    check (status in ('disponivel','reservado','confirmado','cancelado')),
-  participante_id uuid references rifa_participantes(id),
-  atualizado_em timestamptz not null default now(),
-  atualizado_por text,
-  primary key (campanha_id, numero)       -- impede duas pessoas com o mesmo número
-);
-
-create table rifa_historico (
-  id bigserial primary key,
-  campanha_id uuid not null,
-  numero int,
-  de text, para text,
-  feito_por text not null,
-  feito_em timestamptz not null default now()
-);
-
--- RLS ligado e SEM políticas públicas: só o backend (service role) lê e grava.
-alter table rifa_campanhas enable row level security;
-alter table rifa_participantes enable row level security;
-alter table rifa_numeros enable row level security;
-alter table rifa_historico enable row level security;
-```
-
-A troca de status deve ser atômica (por exemplo, `update rifa_numeros set status='confirmado' ... where status='reservado' and participante_id = $1`) para que dois administradores não confirmem o mesmo número. Confirmação de pagamento: só manual, por administrador autenticado, depois de conferir o Pix no extrato. Nunca automática por clique ou mensagem.
-
-### Rotas no backend
-
-| Rota | Acesso | Retorno |
-|---|---|---|
-| `GET /api/rifas/:slug/numeros` | público | `[{ "numero": 7, "status": "confirmado" }]`. Só número e status, sem dados pessoais |
-| `GET /api/rifas/:slug/pagamento` | público, **só se campanha paga e liberada** | `{ "chave": "...", "instrucoes": "..." }` |
-| `/api/admin/rifas/*` | login (Supabase Auth + lista de e-mails admin) | criar/editar campanha, registrar participante, mudar status, encerrar, histórico, ativar/desativar |
-
-O site já consome as duas rotas públicas: basta preencher `api` no `rifas-config.js`. O painel administrativo deve ficar no backend, com login, e nunca neste repositório público.
-
-## Testes feitos
-
-- Chrome headless, 1440×900 e 390×844: cartela 10×5 e 5×10, seleção 01/07/15/28 → quantidade 4; prévia → R$ 5,00 / R$ 20,00.
-- WhatsApp em preparação → só mensagem informativa. Simulação "paga" liberada → mensagem igual ao modelo, com valores; simulação "gratuita" → mesma mensagem sem valores; botão desativado sem números escolhidos.
-- Regulamento só aparece com todos os campos preenchidos.
-- Fontes externas não carregaram no ambiente de teste (sem internet). **Conferir o visual final no celular e no desktop após publicar.**
+## Pendências fora deste PR
+- **PR #6** (`feature/rifa-data-sorteio`, “data do sorteio 10/12/2026 e resultado auditável”) ficou sem função. Recomendação: **fechar sem merge**. A branch pode ser apagada depois, porque o conteúdo continua no histórico do PR.

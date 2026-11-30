@@ -20,7 +20,6 @@
       <a href="produtos.html">Catálogo Black Forge</a>
       <a href="produtos.html#estilos">Estilos alternativos</a>
       <a href="balcker.html">BALCKER <small>em breve</small></a>
-      <a href="rifas.html">Rifas Black Forge</a>
       <a href="pedido.html">Carrinho e pedido</a>
     </nav>
     <nav class="fx-footer-col" aria-label="Ajuda e políticas">

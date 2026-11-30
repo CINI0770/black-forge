@@ -29,7 +29,6 @@
     <a href="produtos.html" data-nav="catalogo">BLACK FORGE</a>
     <a href="produtos.html#estilos" data-nav="estilos">ESTILOS</a>
     <a href="balcker.html" class="fx-nav-balcker">BALCKER <small>— EM BREVE</small></a>
-    <a href="rifas.html">RIFAS</a>
     <a href="index.html#sobre">SOBRE</a>
   </nav>
   <div class="header-actions">
@@ -65,7 +64,7 @@
 
 	// Destaca o link da página em que o usuário está (aria-current="page")
 	function marcarPaginaAtual() {
-		// Aceita também URLs sem extensão (ex.: /rifas servido como rifas.html)
+		// Aceita também URLs sem extensão (ex.: /balcker servido como balcker.html)
 		const semExt = nome => nome.replace(/\.html$/, "");
 		const paginaAtual = semExt(location.pathname.split("/").pop() || "index.html");
 		for (const link of document.querySelectorAll(".fx-nav a")) {
