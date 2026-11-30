@@ -343,7 +343,7 @@ def main():
     files["blackforge-logo-horizontal-claro.svg"] = render_horizontal(els, parts, hl, "bfhc", "claro")
     files["blackforge-logo-compacto.svg"] = render_horizontal(els, parts, hl, "bfk", "escuro", with_tail=False, whiskers=False)
     files["blackforge-simbolo-gato.svg"] = render_symbol(outline, parts, "bfs")
-    files["favicon.svg"] = render_symbol(outline, parts, "bff", bg="red", rim=False, size_view="496 -34 448 448")
+    # o favicon oficial é gerado por gerar_favicon.py (arquivos na raiz do site)
     for name, svg in files.items():
         open(os.path.join(out, name), "w").write(svg)
     json.dump({k: els[k] for k in ("bbox_black", "bbox_forge")}, open(os.path.join(out, "_medidas.json"), "w"))
