@@ -1,7 +1,6 @@
 /* BLACK FORGE — comportamentos da página inicial.
    1) Banner em carrossel acessível (setas, pontos, toque, teclado, pausa).
-   2) Faixa promocional com a condição comercial VIGENTE: lê black5.js e black-friday.js;
-      não define descontos nem condições próprias. */
+   2) Faixa do cupom vigente: lê o cupom.js; não define descontos (o servidor valida no checkout). */
 (() => {
   'use strict';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -72,22 +71,17 @@
     setStopped(stopped);
   }
 
-  // ---------- 2. Faixa promocional ----------
+  // ---------- 2. Faixa do cupom ----------
+  // Código e percentual vêm do cupom.js (o mesmo usado no carrinho). Sem cupom ativo, a faixa fica só com o gato.
   const strip = document.getElementById('faixaPromo');
   if (strip) {
-    const black5 = strip.querySelector('[data-strip="black5"]');
-    const friday = strip.querySelector('[data-strip="friday"]');
-    const update = () => {
-      const bf = window.BFBlackFriday, promo = window.BFPromo;
-      const isFriday = !!(bf && bf.active());
-      const isBlack5 = !isFriday && !!(promo && promo.active());
-      friday.hidden = !isFriday;
-      black5.hidden = !isBlack5;
-      if (isFriday) friday.querySelector('[data-bf-discount]').textContent = bf.config.discount + '%';
-      // Sem condição vigente: a faixa fica só com o gato (sem texto promocional).
-      strip.classList.toggle('is-empty', !isFriday && !isBlack5);
-    };
-    update();
-    document.addEventListener('bf:campaign-updated', update);
+    const promo = window.BFPromo;
+    const on = !!(promo && promo.active());
+    strip.classList.toggle('is-empty', !on);
+    if (on) {
+      strip.querySelectorAll('[data-coupon-code]').forEach(n => { n.textContent = promo.code; });
+      strip.querySelectorAll('[data-coupon-percent]').forEach(n => { n.textContent = promo.percent + '%'; });
+      strip.querySelectorAll('[data-copy-coupon]').forEach(n => n.setAttribute('aria-label', 'Copiar o cupom ' + promo.code));
+    }
   }
 })();

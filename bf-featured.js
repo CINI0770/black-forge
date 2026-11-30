@@ -112,7 +112,6 @@
     info.append(group, name, price);
     const variable = Array.isArray(p.variantPrices) && p.variantPrices.length > 0;
     if (variable) info.append(el('small', 'forge-product-from', 'A partir deste valor, conforme o modelo'));
-    window.BFBlackFriday?.decorate(info, p.price, price, { variable });
     const fields = optionFields(p);
     if (fields.length) info.append(el('p', 'forge-product-opts', optionSummary(fields)));
     // Comprar

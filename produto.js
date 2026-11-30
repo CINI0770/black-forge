@@ -106,9 +106,7 @@ function mostrarProduto() {
 
 	precos.append(el("span", "produto-parcela", "PAGAMENTO SEGURO"));
 	info.append(precos);
-	const bf5Price = window.BFPromo?.decorate(info, produto.price,
-		{ variable: Array.isArray(produto.variantPrices) && produto.variantPrices.length > 0 });
-	const bfFridayPrice = window.BFBlackFriday?.decorate(info, produto.price, preco,
+	const cupomPreco = window.BFPromo?.decorate(info, produto.price,
 		{ variable: Array.isArray(produto.variantPrices) && produto.variantPrices.length > 0 });
 
 	if (produto.description) info.append(el("p", "produto-descricao", produto.description));
@@ -173,8 +171,7 @@ function mostrarProduto() {
 		if (Array.isArray(produto.variantPrices) && produto.variantPrices.length === produto.variants.length) {
 			const selectedPrice = i >= 0 ? produto.variantPrices[i] : produto.price;
 			preco.textContent = money(selectedPrice);
-			bf5Price?.update(selectedPrice);
-			bfFridayPrice?.update(selectedPrice);
+			cupomPreco?.update(selectedPrice);
 		}
 		saveOptions();
 	});
@@ -229,13 +226,10 @@ function mostrarProduto() {
 
 	// Vantagens da loja
 	const vantagens = el("ul", "produto-vantagens");
-	const promoBenefit=el("li", "", "Use BLACK5: 5% OFF + frete grátis");
-	const updateBenefit=()=>{promoBenefit.textContent=window.BFBlackFriday?.active()?
-		"BLACK FRIDAY: 30% OFF automático em todas as peças":"Use BLACK5: 5% OFF + frete grátis";};
-	vantagens.append(promoBenefit,el("li", "", "Pagamento seguro ao finalizar o pedido"),
+	const promo = window.BFPromo;
+	if (promo?.active()) vantagens.append(el("li", "", `Use ${promo.code}: ${promo.percent}% OFF nas peças (frete à parte)`));
+	vantagens.append(el("li", "", "Pagamento seguro ao finalizar o pedido"),
 		el("li", "", "Confira as fotos e opções antes de comprar"));
-	document.addEventListener("bf:campaign-updated", updateBenefit,{once:true});
-	updateBenefit();
 	info.append(vantagens);
 
 	area.append(visual, info);
