@@ -27,9 +27,9 @@
 				<div class="drawer-foot">
 					<div class="subtotal"><span>SUBTOTAL ANTES DO DESCONTO</span><strong id="cartSubtotal">R$ 0,00</strong></div>
 					<label for="cartCouponInput" class="bf-coupon-field-label">CÓDIGO DO CUPOM</label>
-					<div class="bf-coupon-form"><input id="cartCouponInput" placeholder="BLACK5" maxlength="40" autocomplete="off"><button id="cartCouponApply" type="button">APLICAR CUPOM</button><button id="cartCouponRemove" type="button" class="bf-coupon-clear" hidden>REMOVER</button></div>
+					<div class="bf-coupon-form"><input id="cartCouponInput" placeholder="${promo ? promo.code : "CUPOM"}" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="cartCouponApply" type="button">APLICAR CUPOM</button><button id="cartCouponRemove" type="button" class="bf-coupon-clear" hidden>REMOVER</button></div>
 					<p id="cartCouponMessage" class="bf-coupon-message" role="status" aria-live="polite"></p>
-					<div id="cartTotals" class="bf-coupon-totals"><div><span>FRETE</span><strong id="cartShipping">A calcular</strong></div><div id="cartDiscountRow" hidden><span id="cartDiscountLabel">CUPOM <span id="cartCouponCode">BLACK5</span> (5%)</span><strong id="cartDiscount">R$ 0,00</strong></div><div class="bf-coupon-total"><span>TOTAL</span><strong id="cartTotal">A calcular</strong></div></div>
+					<div id="cartTotals" class="bf-coupon-totals"><div id="cartDiscountRow" hidden><span id="cartDiscountLabel">CUPOM</span><strong id="cartDiscount">R$ 0,00</strong></div><div><span>FRETE</span><strong id="cartShipping">A calcular</strong></div><div class="bf-coupon-total"><span>TOTAL</span><strong id="cartTotal">A calcular</strong></div></div>
 					<a class="btn btn-light checkout" href="pedido.html">FINALIZAR COMPRA ↗</a>
 					<button id="continueShopping" class="continue" type="button">CONTINUAR COMPRANDO</button>
 				</div>
@@ -126,10 +126,7 @@
 
 				const linePrice = el("p", "", validation.valid ? money(validation.unitPrice) : "PREÇO PENDENTE");
 				info.append(el("h3", "", product.name), linePrice, el("p", "", variants), quantity);
-				if (validation.valid) {
-					window.BFBlackFriday?.decorate(info, validation.unitPrice, linePrice);
-					info.append(el("small", "bf-cart-quantity", `QUANTIDADE: ${item.qty}`));
-				}
+				if (validation.valid) info.append(el("small", "bf-cart-quantity", `QUANTIDADE: ${item.qty}`));
 				if (!validation.valid) info.append(el("p", "", validation.reason + " Revise este produto antes de pagar."));
 
 				const remove = el("button", "remove", "REMOVER");
@@ -163,43 +160,30 @@
 		if (checkout) checkout.textContent = invalidCount ? "REVISAR PEDIDO ↗" : "FINALIZAR COMPRA ↗";
 	}
 
-	function feedback(message, error = false) {
+	function feedback(message, error = false, ok = false) {
 		const status = $("#cartCouponMessage");
 		if (!status) return;
 		status.textContent = message;
 		status.dataset.error = String(error);
+		status.dataset.ok = String(ok);
 	}
-	// Calcula cada unidade em centavos, com o mesmo arredondamento do preço
-	// anunciado na etiqueta promocional. A cotação do servidor continua sendo
-	// a única fonte autorizada para o valor cobrado no checkout.
-	function estimatedDiscountCents(cart, subtotalCents, friday, code) {
-		if (friday) {
-			return products.reduce((sum, product) => sum + (cart[product.id]?.items || [])
-				.reduce((itemSum, item) => {
-					const validation = optionRules.validate(product, item);
-					if (!validation.valid) return itemSum;
-					const unitCents = Math.round(validation.unitPrice * 100);
-					const discountUnitCents = unitCents - window.BFBlackFriday.previewUnitCents(unitCents);
-					return itemSum + discountUnitCents * item.qty;
-				}, 0), 0);
-		}
-		return code === "BLACK5" && promo.active() ? Math.round(subtotalCents * 5 / 100) : 0;
-	}
+	// Prévia do desconto do cupom vigente (cupom.js). A cotação do servidor
+	// continua sendo a única fonte autorizada para o valor cobrado no checkout.
+	const discountLabel = (code, percent) => percent ? `CUPOM ${code} (${percent}% OFF)` : `CUPOM ${code}`;
 
 	function updateTotals(cart, subtotalCents, invalidCount) {
-		const friday = window.BFBlackFriday?.active() === true;
-		const code = friday ? "" : (promo?.get() || "");
+		const code = promo?.get() || "";
 		const input = $("#cartCouponInput");
 		if (input && document.activeElement !== input) input.value = code;
 		$("#cartCouponRemove").hidden = !code;
-		const discountCents = estimatedDiscountCents(cart, subtotalCents, friday, code);
+		const discountCents = promo ? promo.estimate(code, subtotalCents) : 0;
 		const partialCents = Math.max(0, subtotalCents - discountCents);
 		const totalLabel = $("#cartTotals .bf-coupon-total span");
-		$("#cartDiscountRow").hidden = !code && !friday;
-		$("#cartDiscountLabel").textContent = friday
-			? `BLACK FRIDAY (${window.BFBlackFriday.config.discount}% OFF)` : `CUPOM ${code} (5%)`;
+		$("#cartDiscountRow").hidden = !code;
+		$("#cartDiscountLabel").textContent = discountLabel(code, code === promo?.code ? promo.percent : 0);
 		$("#cartDiscount").textContent = "−" + money(discountCents / 100);
-		$("#cartShipping").textContent = !friday && discountCents ? "GRÁTIS (a confirmar)" : "A calcular";
+		// O cupom não dá frete grátis: o frete só aparece depois da cotação do servidor.
+		$("#cartShipping").textContent = "A calcular";
 		totalLabel.textContent = "TOTAL PARCIAL (SEM FRETE)";
 		$("#cartTotal").textContent = invalidCount || !subtotalCents
 			? "Revise seu carrinho" : money(partialCents / 100);
@@ -212,15 +196,15 @@
 			if (version !== activeQuote) return;
 			if (!Number.isSafeInteger(summary.total_cents) || !Number.isSafeInteger(summary.discount_cents) ||
 				!Number.isSafeInteger(summary.shipping_cents)) throw Error("Cotação inválida do servidor.");
-			$("#cartDiscountRow").hidden = !summary.coupon && !summary.campaign;
-			$("#cartDiscountLabel").textContent = summary.campaign
-				? `BLACK FRIDAY (${summary.percent_off}% OFF)` : `CUPOM ${summary.coupon} (${summary.percent_off}%)`;
+			$("#cartDiscountRow").hidden = !summary.discount_cents;
+			$("#cartDiscountLabel").textContent = summary.coupon
+				? discountLabel(summary.coupon, summary.percent_off) : `DESCONTO (${summary.percent_off}% OFF)`;
 			$("#cartDiscount").textContent = "−" + money(summary.discount_cents / 100);
 			$("#cartShipping").textContent = summary.shipping_cents === 0 ? "GRÁTIS" : money(summary.shipping_cents / 100);
 			$("#cartTotal").textContent = money(summary.total_cents / 100);
 			totalLabel.textContent = "TOTAL CONFIRMADO";
-			feedback(summary.coupon ? "Cupom " + summary.coupon + " aplicado: desconto e frete confirmados."
-				: "Valores confirmados pelo servidor de pagamentos.");
+			if (summary.coupon) feedback(promo.label(summary.coupon, summary.percent_off), false, true);
+			else feedback("Valores confirmados pelo servidor de pagamentos.");
 		}).catch(error => {
 			if (version !== activeQuote) return;
 			// Não apaga o valor parcial correto nem finge que o frete é grátis.
@@ -288,14 +272,13 @@
 			const summary = await promo.quote(promo.extractCart(selected), code);
 			if (!summary.coupon) throw Error("Cupom não aplicável.");
 			promo.set(summary.coupon);
-			feedback("Cupom " + summary.coupon + " aplicado! Frete grátis confirmado.");
+			feedback(promo.label(summary.coupon, summary.percent_off), false, true);
 		} catch (err) { feedback(err.message, true); }
 		finally { button.disabled = false; }
 	});
 	$("#cartCouponRemove").addEventListener("click", () => { promo.set(""); feedback("Cupom removido."); });
 	$("#cartCouponInput").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#cartCouponApply").click(); } });
 	document.addEventListener("bf:coupon-updated", renderCart);
-	document.addEventListener("bf:campaign-updated", renderCart);
 
 	document.addEventListener("keydown", event => {
 		if (event.key === "Escape" && $("#cartDrawer").classList.contains("open")) closeCart();

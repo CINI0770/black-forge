@@ -65,7 +65,6 @@ function render() {
         item.model && "Modelo: " + item.model
       ].filter(Boolean).join(" · ");
       info.append(title, priceLabel, sub);
-      if(validation.valid)window.BFBlackFriday?.decorate(info,validation.unitPrice,priceLabel);
       if (!validation.valid) {
         const warning = document.createElement("p");
         warning.textContent = validation.reason + " Remova este item e escolha novamente as opções.";
@@ -124,35 +123,26 @@ function render() {
     delete status.dataset.cartWarning;
   }
 }
-function couponFeedback(message, error = false) {
+function couponFeedback(message, error = false, ok = false) {
   $("orderCouponMessage").textContent = message;
   $("orderCouponMessage").dataset.error = String(error);
+  $("orderCouponMessage").dataset.ok = String(ok);
 }
-function previewSavingsCents(cart, subtotalCents, friday, code) {
-  if (friday) {
-    return catalog.reduce((sum, product) => sum + (cart[product.id]?.items || [])
-      .reduce((itemSum, item) => {
-        const validation = rules.validate(product, item);
-        if (!validation.valid) return itemSum;
-        const unitCents = Math.round(validation.unitPrice * 100);
-        return itemSum + (unitCents - window.BFBlackFriday.previewUnitCents(unitCents)) * item.qty;
-      }, 0), 0);
-  }
-  return code === "BLACK5" && promo.active() ? Math.round(subtotalCents * 5 / 100) : 0;
-}
+// Rótulo da linha de desconto: "CUPOM BLACK15 (15% OFF)".
+const discountLabel = (code, percent) => percent ? `CUPOM ${code} (${percent}% OFF)` : `CUPOM ${code}`;
 function updateQuote(cart, subtotalCents) {
-  const friday = window.BFBlackFriday?.active() === true;
-  const code = friday ? "" : promo.get();
+  const code = promo.get();
   if (document.activeElement !== $("orderCouponInput")) $("orderCouponInput").value = code;
   $("orderCouponRemove").hidden = !code;
   const items = promo.extractCart(cart);
-  const discountCents = previewSavingsCents(cart, subtotalCents, friday, code);
+  // Prévia do cupom vigente; o servidor confirma desconto, frete e total.
+  const discountCents = promo.estimate(code, subtotalCents);
   const partialCents = Math.max(0, subtotalCents - discountCents);
-  $("orderCouponRow").hidden = !code && !friday;
-  $("orderDiscountLabel").textContent = friday
-    ? `BLACK FRIDAY (${window.BFBlackFriday.config.discount}% OFF)` : `CUPOM ${code}`;
+  $("orderCouponRow").hidden = !code;
+  $("orderDiscountLabel").textContent = discountLabel(code, code === promo.code ? promo.percent : 0);
   $("orderDiscount").textContent = "−" + money(discountCents / 100);
-  $("orderShipping").textContent = !friday && discountCents ? "GRÁTIS (a confirmar)" : "A calcular";
+  // O cupom não dá frete grátis: o frete vem da cotação do servidor.
+  $("orderShipping").textContent = "A calcular";
   $("orderTotal").textContent = subtotalCents ? money(partialCents / 100) + " + frete" : "Revise os itens";
   const version = ++quoteCounter;
   if (!items.length || cartProblems(cart).length) {
@@ -163,13 +153,14 @@ function updateQuote(cart, subtotalCents) {
     if (version !== quoteCounter) return;
     if (!Number.isSafeInteger(data.total_cents) || !Number.isSafeInteger(data.discount_cents) ||
         !Number.isSafeInteger(data.shipping_cents)) throw Error("Cotação inválida do servidor.");
-    $("orderCouponRow").hidden = !data.coupon && !data.campaign;
-    $("orderDiscountLabel").textContent = data.campaign
-      ? `BLACK FRIDAY (${data.percent_off}% OFF)` : `CUPOM ${data.coupon}`;
+    $("orderCouponRow").hidden = !data.discount_cents;
+    $("orderDiscountLabel").textContent = data.coupon
+      ? discountLabel(data.coupon, data.percent_off) : `DESCONTO (${data.percent_off}% OFF)`;
     $("orderDiscount").textContent = "−" + money(data.discount_cents / 100);
     $("orderShipping").textContent = data.shipping_cents === 0 ? "GRÁTIS" : money(data.shipping_cents / 100);
     $("orderTotal").textContent = money(data.total_cents / 100);
-    couponFeedback(data.coupon ? "Cupom " + data.coupon + " confirmado no servidor." : "Valor final confirmado pelo servidor.");
+    if (data.coupon) couponFeedback(promo.label(data.coupon, data.percent_off), false, true);
+    else couponFeedback("Valor final confirmado pelo servidor.");
   }).catch(err => {
     if (version !== quoteCounter) return;
     $("orderShipping").textContent = "A confirmar";
@@ -188,20 +179,13 @@ $("orderCouponApply").addEventListener("click", async () => {
     const summary = await promo.quote(promo.extractCart(read()), code);
     if (!summary.coupon) throw Error("Cupom inválido.");
     promo.set(summary.coupon);
-    couponFeedback("BLACK5 aplicado: frete grátis + desconto confirmados.");
+    couponFeedback(promo.label(summary.coupon, summary.percent_off), false, true);
   } catch (error) { couponFeedback(error.message, true); }
   finally {button.disabled = false;}
 });
 $("orderCouponRemove").addEventListener("click", () => { promo.set(""); couponFeedback("Cupom removido."); });
 $("orderCouponInput").addEventListener("keydown", e => {if(e.key === "Enter"){e.preventDefault();$("orderCouponApply").click();}});
 document.addEventListener("bf:coupon-updated", render);
-document.addEventListener("bf:campaign-updated",()=>{
-  const banner=document.querySelector('.bf-order-mini-banner');
-  if(banner && window.BFBlackFriday?.active()){
-    banner.innerHTML='<span>BLACK FORGE / BLACK FRIDAY</span><strong>'+window.BFBlackFriday.config.discount+'% OFF<br>EM TODO O SITE<span>.</span></strong><small>DESCONTO AUTOMÁTICO / SEM CUPOM</small>';
-  }
-  render();
-});
 $("clearOrder").addEventListener("click", () => { save({}); render(); });
 $("checkoutForm").addEventListener("submit", async event => {
   event.preventDefault();
@@ -217,7 +201,6 @@ $("checkoutForm").addEventListener("submit", async event => {
     if (!items.length) throw Error("Seu carrinho está vazio.");
     const customer = Object.fromEntries(new FormData(event.currentTarget));
     if (!customer.consent) throw Error("Confirme o consentimento.");
-    await window.BFBlackFriday?.ready;
     const coupon = promo.get();
     // Pré-validação: o servidor recalcula tudo novamente ao criar o checkout.
     const quoteData = await promo.quote(items, coupon);

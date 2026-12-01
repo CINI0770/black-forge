@@ -90,7 +90,6 @@
     const price=el('strong','forge-dialog-price',money(p.price));
     info.append(el('p','forge-eyebrow',label(p.category)+' / '+p.id),title,price);
     window.BFPromo?.decorate(info,p.price);
-    window.BFBlackFriday?.decorate(info,p.price,price);
     if(p.description)info.append(el('p','forge-dialog-desc',p.description));
     const names=list=>Array.isArray(list)?list.map(x=>typeof x==='object'&&x?x.name:x).filter(Boolean):[];
     for(const [field,list] of [['TAMANHOS',p.sizes],['CORES',p.colors],['MODELOS',p.variants]]){

@@ -1,0 +1,19 @@
+/* BLACK FORGE — cupom da loja (BLACK15): prévia de preço, campo de cupom e totais.
+   A identidade visual (cores e fontes) vem do forge.css, carregado depois. */
+.bf-coupon-price{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:10px 0 14px;line-height:1.3}
+.bf-coupon-badge{display:inline-block;width:max-content;max-width:100%;padding:5px 8px;border:1px solid #A61924;color:#E0454F;font-size:10px;font-weight:700;letter-spacing:.08em}
+.bf-coupon-offer{font-size:clamp(15px,1.4vw,19px);color:#F2EDE5;font-weight:700}
+.bf-coupon-note,.bf-coupon-variable{color:#B3AEA7;font-size:11px}
+.bf-coupon-form{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 4px}
+.bf-coupon-form input{min-width:130px;flex:1;border:1px solid #3a3838;background:#0f0f0f;padding:11px 12px;color:#fff;text-transform:uppercase;font-size:12px}
+.bf-coupon-form button{border:1px solid #F2EDE5;background:#F2EDE5;padding:11px 14px;color:#090909;font-weight:700;letter-spacing:.06em;font-size:11px;cursor:pointer}
+.bf-coupon-form button[disabled]{opacity:.55;cursor:wait}
+.bf-coupon-message{font-size:12px;line-height:1.5;color:#dcd6cc;margin:9px 0;min-height:16px}
+.bf-coupon-message[data-error="true"]{color:#ffaeb1}
+.bf-coupon-message[data-ok="true"]{color:#F2EDE5;font-weight:600}
+.bf-coupon-clear{background:transparent!important;color:#eee!important;border:1px solid #777!important}
+.bf-coupon-totals{border-top:1px solid #3a3838;margin-top:12px;padding-top:8px}
+.bf-coupon-totals>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:8px 0;font-size:12px;color:#d6d0c7}
+.bf-coupon-totals .bf-coupon-total{padding-top:8px;border-top:1px solid #3a3838;font-size:16px;font-weight:700;color:#F2EDE5}
+.cart-drawer .bf-coupon-message{max-width:100%}
+@media(max-width:700px){.bf-coupon-form{flex-direction:column}.bf-coupon-form input,.bf-coupon-form button{width:100%;min-width:0}.bf-coupon-offer{font-size:15px}}

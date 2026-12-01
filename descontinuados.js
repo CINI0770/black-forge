@@ -41,7 +41,7 @@
       'ou pelo e-mail <a href="mailto:blackforge.oficial@gmail.com">blackforge.oficial@gmail.com</a>.';
     alvo.after(nota);
     // Remove o que sugere compra: cupom/promoção, seletores de opção e vantagens.
-    area.querySelectorAll('.produto-vantagens, .bf-black5-price, .bf-friday-priceblock').forEach(el => el.remove());
+    area.querySelectorAll('.produto-vantagens, .bf-coupon-price').forEach(el => el.remove());
     area.querySelectorAll('select[data-field]').forEach(sel => (sel.closest('label') || sel).remove());
   }
   const agendar = () => setTimeout(avisoProduto, 0);

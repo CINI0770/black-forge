@@ -85,7 +85,26 @@ body.fx{margin:0;background:var(--fx-ink) var(--fx-noise);color:var(--fx-bone);f
 .fx-link:hover{color:var(--fx-red-hi)}
 
 /* ---------- 3. Cabeçalho ---------- */
-.fx .announcement{display:none!important} /* mantido no HTML só por compatibilidade com black-friday.js */
+/* Faixa do cupom no topo (navbar-menu.js + cupom.js): rola com a página, o cabeçalho continua fixo */
+.fx .announcement{display:none}
+.fx .announcement.fx-coupon-bar{position:relative;z-index:61;display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px);min-height:36px;padding:5px var(--fx-pad);background:linear-gradient(90deg,#0d0607,#1c090c 30%,#24090d 50%,#1c090c 70%,#0d0607);border-bottom:1px solid #3a1418;color:var(--fx-bone);font-size:inherit;letter-spacing:0}
+.fx .fx-coupon-bar:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(166,25,36,.9),transparent)}
+.fx .fx-coupon-text{display:flex;align-items:center;gap:10px;margin:0;font:500 11.5px/1.3 var(--fx-display);letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.fx .fx-coupon-text span,.fx .fx-coupon-text b{display:inline}
+.fx .fx-coupon-text .fx-star{display:inline-block;width:11px;height:11px;flex:0 0 auto}
+.fx .fx-coupon-text strong{font-weight:700;color:#fff}
+.fx .fx-coupon-code{padding:2px 8px 2px 10px;border:1px dashed rgba(224,69,79,.75);color:var(--fx-red-hi);font-weight:700;letter-spacing:.2em}
+.fx .fx-coupon-copy{min-height:26px;padding:0 12px;border:1px solid rgba(242,237,229,.4);background:transparent;color:var(--fx-bone);font:600 10px/1 var(--fx-display);letter-spacing:.2em;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.fx .fx-coupon-copy:hover{border-color:var(--fx-red-hi);background:rgba(166,25,36,.25)}
+.fx .fx-coupon-copy.is-copied{border-color:var(--fx-red);background:var(--fx-red);color:#fff}
+@media (max-width:640px){
+  .fx .announcement.fx-coupon-bar{gap:10px;min-height:34px;padding:4px 10px}
+  .fx .fx-coupon-text{gap:7px;font-size:10px;letter-spacing:.1em}
+  .fx .fx-coupon-text .fx-star{display:none}
+  .fx .fx-coupon-code{padding:1px 5px 1px 6px;letter-spacing:.12em}
+  .fx .fx-coupon-copy{min-height:24px;padding:0 9px;font-size:9px;letter-spacing:.12em}
+}
+@media (max-width:350px){.fx .fx-coupon-text{font-size:9px;letter-spacing:.06em}}
 .fx .fx-header{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:250px 1fr auto;grid-template-rows:var(--fx-header);align-items:center;gap:24px;height:var(--fx-header);padding:0 var(--fx-pad);background:linear-gradient(180deg,rgba(9,9,9,.97),rgba(12,12,12,.93));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #1d1c1c;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .fx-header-chain{position:absolute;left:0;top:0;width:118px;height:140px;background:url(img/home/corrente.webp) no-repeat 0 0/118px 140px;opacity:.8;pointer-events:none;-webkit-mask:radial-gradient(118px 140px at 0 0,#000 45%,transparent 100%);mask:radial-gradient(118px 140px at 0 0,#000 45%,transparent 100%)}
 .fx-brand{position:relative;display:block;width:100%;height:var(--fx-header);text-decoration:none;color:var(--fx-bone);justify-self:start;z-index:2}
@@ -178,19 +197,12 @@ body.fx{margin:0;background:var(--fx-ink) var(--fx-noise);color:var(--fx-bone);f
 .fx .is-list .forge-product-title{font-size:18px}
 .fx .is-list .forge-quick{position:absolute;left:50%;right:8px;bottom:8px;z-index:4;margin:0;box-shadow:0 16px 40px rgba(0,0,0,.6)}
 
-/* Preços promocionais reais (black-friday.js / black5.js) */
-.fx .forge-product .bf-black5-price{display:none} /* o cupom aparece na faixa; o preço do card é o preço real */
-.fx .bf-black5-price :is(span,strong,small){color:inherit}
-.fx .bf-black5-badge{padding:3px 6px;border:1px solid var(--fx-red)!important;background:transparent!important;color:var(--fx-red-hi)!important;font:700 9px/1 var(--fx-text);letter-spacing:.14em}
-.fx .bf-black5-offer{color:var(--fx-bone)!important;font:600 12px/1.3 var(--fx-text)}
-.fx .bf-friday-priceblock{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0}
-.fx .forge-product .bf-friday-priceblock{flex-direction:row;justify-content:flex-start;align-self:stretch;width:100%;text-align:left;margin:0!important}
-.fx .forge-product .bf-friday-price-note{display:none}
-.fx .bf-friday-badge{padding:3px 6px;background:var(--fx-red)!important;color:#fff!important;border:0!important;font:700 9px/1 var(--fx-text);letter-spacing:.12em}
-.fx .bf-friday-price{color:var(--fx-bone)!important;font:600 19px/1.2 var(--fx-serif)!important}
-.fx .bf-friday-price-note,.fx .bf-friday-variable{color:var(--fx-stone)!important;font-size:10px}
-.fx .bf-friday-original{color:var(--fx-mute)!important;text-decoration:line-through;font-weight:500!important}
-.fx.bf-friday-active .bf-black5-price{display:none!important}
+/* Prévia do cupom (cupom.js): o preço do card continua sendo o preço real do catálogo */
+.fx .forge-product .bf-coupon-price{display:none}
+.fx .bf-coupon-price :is(span,strong,small){color:inherit}
+.fx .bf-coupon-badge{padding:4px 8px;border:1px solid var(--fx-red)!important;background:transparent!important;color:var(--fx-red-hi)!important;font:600 10px/1.2 var(--fx-display);letter-spacing:.16em}
+.fx .bf-coupon-offer{color:var(--fx-bone)!important;font:600 19px/1.25 var(--fx-serif)}
+.fx .bf-coupon-note,.fx .bf-coupon-variable{color:var(--fx-stone)!important;font-size:12px}
 
 /* ---------- 5. Seções base ---------- */
 .fx-section{padding:clamp(56px,7vw,104px) var(--fx-pad)}
@@ -429,7 +441,7 @@ a.fx-chip-soon:hover{color:var(--fx-bone);border-color:var(--fx-stone)}
 .fx.bf-product-page .produto-comprar{background:var(--fx-red);border-color:var(--fx-red);color:#fff;font-family:var(--fx-display);letter-spacing:.2em}
 .fx.bf-product-page .produto-comprar:hover{background:transparent;color:var(--fx-bone);border-color:var(--fx-red)}
 .fx.bf-product-page .produto-miniatura.active{border-color:var(--fx-red)}
-.fx.bf-product-page .bf-black5-badge{color:var(--fx-red-hi)!important}
+.fx.bf-product-page .bf-coupon-badge{color:var(--fx-red-hi)!important}
 
 /* ---------- 11. Checkout (pedido.html) ---------- */
 body.fx.order-punk{--bf-red:#A61924;--bf-paper:#e9e4da}
@@ -706,3 +718,23 @@ body.fx.order-punk{--bf-red:#A61924;--bf-paper:#e9e4da}
 .fx.order-punk .bf-order-mini-banner>strong{font:600 clamp(34px,3vw,46px)/1.02 var(--fx-display);letter-spacing:.04em}
 @media (max-width:760px){.fx.order-punk .bf-panel-header h2{font-size:24px}.fx.order-punk .bf-order-mini-banner>strong{font-size:36px}}
 .fx .forge-order-thumb{order:-1;flex:none;width:76px;height:96px;object-fit:cover;background:var(--fx-graphite);border:1px solid var(--fx-line-2)}
+/* Celular: sem desfoque no cabeçalho. O backdrop-filter faria do cabeçalho o "contêiner" do menu fixo,
+   e o painel do menu abriria com só ~50px de altura. */
+@media (max-width:960px){.fx .fx-header{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(9,9,9,.98)}}
+
+/* ---------- 22. Faixa da home com o cupom BLACK15 ---------- */
+.fx-strip-copy p{margin:0}
+.fx-strip-big span{font-style:italic}
+.fx-strip-copybtn{flex:0 0 auto;min-height:34px;padding:0 14px;border:1px solid rgba(242,237,229,.45);background:rgba(9,9,9,.35);color:var(--fx-bone);font:600 10.5px/1 var(--fx-display);letter-spacing:.18em;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.fx-strip-copybtn:hover{border-color:var(--fx-red-hi);background:rgba(166,25,36,.3)}
+.fx-strip-copybtn.is-copied{border-color:var(--fx-red);background:var(--fx-red);color:#fff}
+@media (max-width:640px){
+  .fx-strip-copy{padding:12px 46px 12px 37%}
+  .fx-strip-copybtn{min-height:30px;padding:0 10px;font-size:9.5px;letter-spacing:.12em}
+}
+.fx-strip-big span{font-variant-numeric:lining-nums}
+/* Carrinho lateral: nome da peça na tipografia da marca */
+.fx .cart-drawer .cart-items h3{font:600 19px/1.15 var(--fx-serif);letter-spacing:.01em}
+.fx .cart-drawer #cartDiscountRow strong{color:var(--fx-red-hi)}
+.fx.order-punk #orderDiscount{color:var(--fx-red-hi)}
+.fx .bf-coupon-offer,.fx .fx-strip-small,.fx .bf-order-mini-banner{font-variant-numeric:lining-nums}

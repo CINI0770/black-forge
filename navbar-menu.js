@@ -29,9 +29,18 @@
 		: `<img class="fx-brand-full" src="marca/blackforge-logo-oficial-240.webp" srcset="marca/blackforge-logo-oficial-120.webp 120w, marca/blackforge-logo-oficial-240.webp 240w, marca/blackforge-logo-oficial-360.webp 360w" sizes="(max-width: 960px) 54px, 160px" alt="BLACK FORGE" width="160" height="160">
     <img class="fx-brand-compact" src="marca/blackforge-logo-oficial-120.webp" srcset="marca/blackforge-logo-oficial-120.webp 120w, marca/blackforge-logo-oficial-240.webp 240w, marca/blackforge-logo-oficial-360.webp 360w" sizes="54px" alt="" width="54" height="54" aria-hidden="true">`;
 
+	// Faixa do cupom vigente (cupom.js). Sem cupom ativo, a faixa não aparece.
+	const promo = window.BFPromo;
+	const faixaCupom = promo && promo.active() ? `
+<div class="announcement fx-coupon-bar" role="region" aria-label="Cupom da loja">
+  <p class="fx-coupon-text"><span class="fx-star" aria-hidden="true"></span><span class="fx-coupon-words"><strong>${promo.percent}% OFF</strong> COM O CUPOM <b class="fx-coupon-code">${promo.code}</b></span></p>
+  <button class="fx-coupon-copy" type="button" data-copy-coupon aria-label="Copiar o cupom ${promo.code}">COPIAR</button>
+  <span class="fx-sr" id="bfCouponStatus" role="status" aria-live="polite"></span>
+</div>` : "";
+
 	const navbarHTML = `
 <div class="bf-navbar fx-navbar">
-<div class="announcement" aria-hidden="true"><span></span><span></span><span></span></div>
+${faixaCupom}
 <header class="header fx-header" id="topo">
   <span class="fx-header-chain" aria-hidden="true"></span>
   <button id="menuToggle" class="fx-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
@@ -127,7 +136,10 @@
 		const botao = document.getElementById("menuToggle");
 		const menu = document.getElementById("mainNav");
 		if (!botao || !menu) return;
+		const header = document.getElementById("topo");
 		const abrir = aberto => {
+			// O menu abre logo abaixo do cabeçalho (a faixa do cupom pode estar visível acima dele).
+			menu.style.top = aberto && header ? Math.max(0, Math.round(header.getBoundingClientRect().bottom)) + "px" : "";
 			botao.setAttribute("aria-expanded", String(aberto));
 			botao.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
 			menu.classList.toggle("is-open", aberto);

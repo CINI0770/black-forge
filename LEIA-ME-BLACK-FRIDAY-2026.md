@@ -1,3 +1,5 @@
+> **ENCERRADA em 30/11/2026.** A Black Friday foi desativada no servidor (`black-friday.json`, `active: false`) e removida do site (`black-friday.js` e `black-friday.css` apagados). Este arquivo fica só como histórico. Cupom vigente: veja `LEIA-ME-CUPOM-BLACK15.md`.
+
 # BLACK FORGE — BLACK FRIDAY 2026
 
 ## Publicação do site
