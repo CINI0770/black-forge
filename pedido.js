@@ -204,7 +204,8 @@ $("checkoutForm").addEventListener("submit", async event => {
     const coupon = promo.get();
     // Pré-validação: o servidor recalcula tudo novamente ao criar o checkout.
     const quoteData = await promo.quote(items, coupon);
-    const response = await fetch(promo.API + "/api/checkout/preference", {
+    // Sem nova tentativa automática aqui: esta chamada cria o pedido (evita pedido duplicado).
+    const response = await promo.request("/api/checkout/preference", {
       method:"POST", headers:{"Content-Type":"application/json"},
       body:JSON.stringify({items, customer, coupon})
     });
