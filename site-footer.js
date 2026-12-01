@@ -12,7 +12,7 @@
 	const semGato = document.body.classList.contains("bk");
 	const logo = semGato
 		? '<span class="fx-brand-word fx-footer-word">BLACK FORGE</span>'
-		: '<img src="marca/blackforge-logo-horizontal.svg" alt="BLACK FORGE" width="300" height="92" loading="lazy">';
+		: '<img src="marca/blackforge-logo-oficial-240.webp" srcset="marca/blackforge-logo-oficial-240.webp 240w, marca/blackforge-logo-oficial-360.webp 360w" sizes="140px" alt="BLACK FORGE" width="140" height="140" loading="lazy">';
 	const gato = semGato ? "" : `
     <button class="bf-hidden-cat" type="button" aria-label="Um gato está escondido aqui">
       <svg viewBox="0 0 44 22" aria-hidden="true"><path d="M4 22C4 14 7 9 10 6L9 0l6 4c2-.6 4.2-.9 7-.9s5 .3 7 .9l6-4-1 6c3 3 6 8 6 16Z"/><ellipse cx="16" cy="14" rx="2.4" ry="1.3" fill="#d9d08f"/><ellipse cx="28" cy="14" rx="2.4" ry="1.3" fill="#d9d08f"/></svg>

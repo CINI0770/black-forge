@@ -109,8 +109,8 @@ body.fx{margin:0;background:var(--fx-ink) var(--fx-noise);color:var(--fx-bone);f
 .fx-header-chain{position:absolute;left:0;top:0;width:118px;height:140px;background:url(img/home/corrente.webp) no-repeat 0 0/118px 140px;opacity:.8;pointer-events:none;-webkit-mask:radial-gradient(118px 140px at 0 0,#000 45%,transparent 100%);mask:radial-gradient(118px 140px at 0 0,#000 45%,transparent 100%)}
 .fx-brand{position:relative;display:block;width:100%;height:var(--fx-header);text-decoration:none;color:var(--fx-bone);justify-self:start;z-index:2}
 .fx-brand img{display:block;height:auto}
-.fx-brand-full{position:absolute;left:0;top:50%;width:66px;transform:translateY(-50%);transition:width .35s var(--fx-ease),top .35s var(--fx-ease),left .35s var(--fx-ease),transform .35s var(--fx-ease)}
-.fx-brand-compact{display:none!important;position:absolute;left:50%;top:50%;width:170px;transform:translate(-50%,-50%)}
+.fx-brand-full{position:absolute;left:0;top:50%;width:68px;transform:translateY(-50%);transition:width .35s var(--fx-ease),top .35s var(--fx-ease),left .35s var(--fx-ease),transform .35s var(--fx-ease)}
+.fx-brand-compact{display:none!important;position:absolute;left:50%;top:50%;width:54px;transform:translate(-50%,-50%)}
 /* Na home, no topo da página, a logo fica grande e "transborda" sobre o banner (como na referência) */
 .fx-home .fx-header:not(.is-scrolled) .fx-brand-full{top:4px;left:clamp(0px,5.4vw,80px);width:160px;transform:none}
 .fx-nav{display:flex;align-items:center;justify-content:center}
@@ -338,7 +338,7 @@ body.fx{margin:0;background:var(--fx-ink) var(--fx-noise);color:var(--fx-bone);f
 /* ---------- 7. Rodapé ---------- */
 .fx .fx-footer{position:relative;padding:clamp(52px,6vw,84px) var(--fx-pad) 26px;background:#070707 var(--fx-noise);color:var(--fx-bone);border-top:1px solid #1d1c1c;overflow:hidden}
 .fx-footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:clamp(28px,4vw,64px);padding-bottom:clamp(36px,5vw,56px)}
-.fx-footer-logo{display:inline-block;width:min(300px,100%)}
+.fx-footer-logo{display:inline-block;width:140px}
 .fx-footer-logo img{display:block;width:100%;height:auto}
 .fx-footer-claim{margin:18px 0 8px;font:italic 500 22px/1.2 var(--fx-serif);color:var(--fx-bone)}
 .fx-footer-text,.fx-footer-note{max-width:330px;margin:0;color:var(--fx-stone);font-size:14px;line-height:1.7}
@@ -464,7 +464,7 @@ body.fx.order-punk{--bf-red:#A61924;--bf-paper:#e9e4da}
 .fx .bf-policy-header{border-bottom:1px solid var(--fx-line);background:var(--fx-ink)}
 .fx .bf-policy-wrap{width:min(860px,100% - 2*var(--fx-pad));margin:0 auto}
 .fx .bf-policy-header .bf-policy-wrap{display:flex;justify-content:space-between;align-items:center;min-height:var(--fx-header)}
-.fx .bf-policy-brand{display:inline-block;width:150px;height:50px;background:url(marca/blackforge-logo-compacto.svg) no-repeat left center/contain;font-size:0;color:transparent;text-decoration:none}
+.fx .bf-policy-brand{display:inline-block;width:150px;height:50px;background:url(marca/blackforge-logo-oficial-120.webp) no-repeat left center/contain;font-size:0;color:transparent;text-decoration:none}
 .fx .bf-policy-back{font:600 11px/1 var(--fx-display);letter-spacing:.18em;color:var(--fx-stone);text-decoration:none}
 .fx .bf-policy-main{padding:clamp(44px,6vw,84px) 0}
 .fx .bf-policy-kicker{font:600 11px/1.4 var(--fx-display);letter-spacing:.24em;color:var(--fx-red-hi)}
@@ -529,7 +529,7 @@ body.fx.order-punk{--bf-red:#A61924;--bf-paper:#e9e4da}
   .fx-slide-art--r img{object-position:10% 0}
   .fx-slide-glow{top:auto;bottom:0;transform:translateX(-50%);width:130vw;height:480px;aspect-ratio:auto}
   .fx-slide-center{justify-content:flex-end;min-height:610px;padding:0 18px 52px}
-  .fx-hero-logo img{width:min(66vw,250px)}
+  .fx-hero-logo img{width:min(62vw,240px)}
   .fx-hero-tagline{font-size:20px;max-width:300px;margin:6px 0 16px}
   .fx-slide--edit .fx-slide-art--r{width:100%;height:360px}
   .fx-slide--edit .fx-slide-art--r:after{background:linear-gradient(0deg,#0b0b0b 4%,rgba(11,11,11,0) 60%)}
@@ -584,7 +584,7 @@ body.fx.order-punk{--bf-red:#A61924;--bf-paper:#e9e4da}
   .fx-orn:before,.fx-orn:after{display:none}
 }
 @media (max-width:380px){
-  .fx-brand-compact{width:140px}
+  .fx-brand-compact{width:50px}
   .fx .header-actions{gap:0}
   .fx .header-actions .icon-btn{width:40px}
   .fx .fx-menu-toggle{width:40px}

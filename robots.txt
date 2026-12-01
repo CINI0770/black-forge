@@ -1,0 +1,3 @@
+# BLACK FORGE: acesso liberado para todos os buscadores, inclusive ao favicon e às imagens.
+User-agent: *
+Allow: /

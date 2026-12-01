@@ -26,8 +26,8 @@
 	const semGato = document.body && document.body.classList.contains("bk");
 	const marca = semGato
 		? '<span class="fx-brand-word">BLACK FORGE</span>'
-		: `<img class="fx-brand-full" src="marca/blackforge-logo-empilhado.svg" alt="BLACK FORGE" width="150" height="142">
-    <img class="fx-brand-compact" src="marca/blackforge-logo-compacto.svg" alt="" width="170" height="56" aria-hidden="true">`;
+		: `<img class="fx-brand-full" src="marca/blackforge-logo-oficial-240.webp" srcset="marca/blackforge-logo-oficial-120.webp 120w, marca/blackforge-logo-oficial-240.webp 240w, marca/blackforge-logo-oficial-360.webp 360w" sizes="(max-width: 960px) 54px, 160px" alt="BLACK FORGE" width="160" height="160">
+    <img class="fx-brand-compact" src="marca/blackforge-logo-oficial-120.webp" srcset="marca/blackforge-logo-oficial-120.webp 120w, marca/blackforge-logo-oficial-240.webp 240w, marca/blackforge-logo-oficial-360.webp 360w" sizes="54px" alt="" width="54" height="54" aria-hidden="true">`;
 
 	// Faixa do cupom vigente (cupom.js). Sem cupom ativo, a faixa não aparece.
 	const promo = window.BFPromo;
