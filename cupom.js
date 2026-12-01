@@ -5,8 +5,25 @@
    Expõe window.BFPromo (usado por carrinho.js, pedido.js, produto.js, render_catalogo.js e retorno.js). */
 (() => {
   "use strict";
+  // Quem chega por http:// (ex.: link dos Stories) vai para https:// antes de tudo: o servidor de
+  // pagamentos e a Stripe trabalham com o site seguro, e carrinho/cupom ficam guardados no mesmo lugar.
+  // Parâmetros de rastreamento (fbclid, UTM) são mantidos.
+  if (location.protocol === "http:" && /(^|\.)lojablackforge\.com\.br$/i.test(location.hostname)) {
+    location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+  }
   const STORAGE = "blackforge-coupon-v1";
   const API = "https://black-forge-pagamentos.onrender.com";
+  // Mensagem amigável no lugar de "Failed to fetch" / "Load failed" (falha de rede ou servidor acordando).
+  const NETWORK_MESSAGE = "Não conseguimos conectar ao sistema de pagamento agora. Verifique sua internet e tente novamente em alguns segundos.";
+  // Chamada ao servidor de pagamentos. Em falha de rede, tenta de novo (retries) e depois mostra a mensagem amigável.
+  async function request(path, options = {}, retries = 0) {
+    try { return await fetch(API + path, options); }
+    catch (error) {
+      if (error && error.name === "AbortError") throw error;
+      if (retries > 0) { await new Promise(r => setTimeout(r, 2500)); return request(path, options, retries - 1); }
+      const friendly = new Error(NETWORK_MESSAGE); friendly.network = true; throw friendly;
+    }
+  }
   // Cupom divulgado no site. Ao trocar de cupom, atualize também o servidor (cupons.json).
   const PROMO = { code: "BLACK15", percent: 15, startsAt: null, endsAt: null };
   // Cupons encerrados: removidos do navegador de quem ainda os tinha salvos, para não travar o checkout.
@@ -58,7 +75,8 @@
   function extractCart(cart) { return Object.entries(cart).flatMap(([id, group]) => (group.items || []).map(item => ({ id, qty: item.qty, size: item.size || "", color: item.color || "", model: item.model || "" }))); }
   // Cotação oficial do servidor (subtotal, desconto, frete e total em centavos).
   async function quote(items, code = get(), signal) {
-    const response = await fetch(API + "/api/checkout/quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items, coupon: code }), signal });
+    // Cotação não cria pedido: pode repetir com segurança (1 nova tentativa).
+    const response = await request("/api/checkout/quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items, coupon: code }), signal }, 1);
     let data;
     try { data = await response.json(); } catch { throw new Error("Servidor de pagamentos sem resposta válida."); }
     if (!response.ok) throw new Error(data.error || "Não foi possível validar o pedido.");
@@ -91,6 +109,6 @@
     if (button) copy(button);
   });
 
-  window.BFPromo = Object.freeze({ money, cents, active, get, set, preview, estimate, label, decorate, quote, extractCart, copy, API,
+  window.BFPromo = Object.freeze({ money, cents, active, get, set, preview, estimate, label, decorate, quote, extractCart, copy, request, NETWORK_MESSAGE, API,
     code: PROMO.code, percent: PROMO.percent });
 })();
