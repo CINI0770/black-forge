@@ -1,8 +1,25 @@
 /* BLACK FORGE — BLACK5. Previsão visual; o backend é a autoridade no checkout. */
 (() => {
   "use strict";
+  // Quem chega por http:// (ex.: link dos Stories) vai para https:// antes de tudo: o servidor de
+  // pagamentos e a Stripe trabalham com o site seguro, e carrinho/cupom ficam guardados no mesmo lugar.
+  // Parâmetros de rastreamento (fbclid, UTM) são mantidos.
+  if (location.protocol === "http:" && /(^|\.)lojablackforge\.com\.br$/i.test(location.hostname)) {
+    location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+  }
   const STORAGE = "blackforge-coupon-v1";
   const API = "https://black-forge-pagamentos.onrender.com";
+  // Mensagem amigável no lugar de "Failed to fetch" / "Load failed" (falha de rede ou servidor acordando).
+  const NETWORK_MESSAGE = "Não conseguimos conectar ao sistema de pagamento agora. Verifique sua internet e tente novamente em alguns segundos.";
+  // Chamada ao servidor de pagamentos. Em falha de rede, tenta de novo (retries) e depois mostra a mensagem amigável.
+  async function request(path, options = {}, retries = 0) {
+    try { return await fetch(API + path, options); }
+    catch (error) {
+      if (error && error.name === "AbortError") throw error;
+      if (retries > 0) { await new Promise(r => setTimeout(r, 2500)); return request(path, options, retries - 1); }
+      const friendly = new Error(NETWORK_MESSAGE); friendly.network = true; throw friendly;
+    }
+  }
   const PROMO = { code: "BLACK5", percent: 5, startsAt: "2026-11-05T00:00:00-03:00", endsAt: null };
   const money = value => Number(value).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const cents = n => Math.round(Number(n) * 100);
@@ -38,7 +55,8 @@
     // Aguarda a campanha ser confirmada pelo servidor, evitando reenviar BLACK5 durante BF.
     if (window.BFBlackFriday?.ready) await window.BFBlackFriday.ready;
     if (window.BFBlackFriday?.active()) code = "";
-    const response = await fetch(API + "/api/checkout/quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({items, coupon:code}), signal });
+    // Cotação não cria pedido: pode repetir com segurança (1 nova tentativa).
+    const response = await request("/api/checkout/quote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({items, coupon:code}), signal }, 1);
     let data;
     try { data = await response.json(); } catch { throw new Error("Servidor de pagamentos sem resposta válida."); }
     if (!response.ok) throw new Error(data.error || "Não foi possível validar o pedido.");
@@ -57,5 +75,5 @@
     return data;
   }
   // Preços finais sem cupom permanecem os preços do catálogo; a oferta só vale com BLACK5.
-  window.BFPromo = Object.freeze({ money, cents, active, get, set, preview, decorate, quote, extractCart, API, code: PROMO.code });
+  window.BFPromo = Object.freeze({ money, cents, active, get, set, preview, decorate, quote, extractCart, request, NETWORK_MESSAGE, API, code: PROMO.code });
 })();
