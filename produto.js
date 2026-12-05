@@ -51,8 +51,10 @@ function mostrarProduto() {
 	}
 
 	document.title = produto.name + " | BLACK FORGE";
+	const ehDrop = produto.collection === "drop-original";
+	area.classList.toggle("is-drop", ehDrop);
 	const trilha = document.getElementById("produtoTrilha");
-	if (trilha) trilha.textContent = "PRODUTOS / " + produto.category + " / " + produto.id;
+	if (trilha) trilha.textContent = (ehDrop ? "DROP ORIGINAL / " : "PRODUTOS / ") + produto.category + " / " + produto.id;
 
 	// ---------- Fotos: uma grande + miniaturas ----------
 	const fotos = (Array.isArray(produto.images) ? produto.images : []).filter(Boolean);
@@ -102,7 +104,13 @@ function mostrarProduto() {
 	// Bloco de preço: preço atual + preço antigo (promoção) + "pagamento seguro"
 	const precos = el("div", "produto-precos");
 	const preco = el("strong", "produto-preco", money(produto.price));
-	precos.append(preco);
+	// Preço original cadastrado (riscado) + selo com o percentual real do desconto.
+	const precoOriginal = Number(produto.compareAtPrice);
+	if (precoOriginal > Number(produto.price)) {
+		const antes = el("s", "produto-preco-original", money(precoOriginal));
+		antes.setAttribute("aria-label", "Preço original " + money(precoOriginal));
+		precos.append(antes, preco, el("span", "produto-selo-off", Math.round((1 - Number(produto.price) / precoOriginal) * 100) + "% OFF"));
+	} else precos.append(preco);
 
 	precos.append(el("span", "produto-parcela", "PAGAMENTO SEGURO"));
 	info.append(precos);
@@ -110,6 +118,7 @@ function mostrarProduto() {
 		{ variable: Array.isArray(produto.variantPrices) && produto.variantPrices.length > 0 });
 
 	if (produto.description) info.append(el("p", "produto-descricao", produto.description));
+	if (ehDrop) info.append(el("p", "produto-modelagem", "Modelagem oversized · Coleção DROP ORIGINAL"));
 
 	// ---------- Seletores: tamanho, cor e modelo ----------
 	const seletores = [];
@@ -132,6 +141,8 @@ function mostrarProduto() {
 			select.append(opt);
 		}
 
+		// DROP ORIGINAL: opção única (ex.: só uma cor) já vem escolhida.
+		if (ehDrop && opcoes.length === 1) select.value = opcoes[0];
 		label.append(select);
 		info.append(label);
 		seletores.push(select);
@@ -184,8 +195,30 @@ function mostrarProduto() {
 		}
 	} catch {}
 
+	// ---------- Tabela de medidas (quando o produto tem uma; obrigatória no DROP ORIGINAL) ----------
+	if (ehDrop || produto.sizeChart) {
+		const medidas = el("details", "produto-medidas");
+		medidas.append(el("summary", "", "TABELA DE MEDIDAS"));
+		const tabela = produto.sizeChart;
+		if (tabela && tabela.colunas && tabela.linhas) {
+			const t = el("table");
+			const cab = el("tr"); cab.append(el("th", "", "Tamanho"), ...tabela.colunas.map(c => el("th", "", c + " (cm)")));
+			const thead = el("thead"); thead.append(cab); t.append(thead);
+			const corpo = el("tbody");
+			for (const [tam, valores] of Object.entries(tabela.linhas)) {
+				const tr = el("tr"); tr.append(el("th", "", tam), ...valores.map(v => el("td", "", String(v)))); corpo.append(tr);
+			}
+			t.append(corpo); medidas.append(t);
+		} else {
+			// Sem medidas confirmadas não publicamos números (e o modelo não abre para venda).
+			medidas.append(el("p", "", "As medidas desta modelagem estão sendo confirmadas com o fornecedor e serão publicadas antes da abertura das vendas."));
+		}
+		info.append(medidas);
+	}
+
 	// ---------- Botão adicionar ao carrinho ----------
 	const disponivel = produto.active === true && !produto.placeholder && Number(produto.price) > 0;
+	if (!disponivel) for (const s of seletores) s.disabled = true;
 
 	if (disponivel) {
 		const botao = el("button", "produto-comprar", "ADICIONAR AO CARRINHO +");
@@ -217,9 +250,32 @@ function mostrarProduto() {
 			setTimeout(() => { botao.textContent = "ADICIONAR AO CARRINHO +"; }, 1400);
 		});
 
+		// Comprar agora: o mesmo caminho do botão acima (o carrinho valida) e segue direto para o pedido.
+		const comprar = el("button", "produto-comprar-agora", "COMPRAR AGORA");
+		comprar.type = "button";
+		comprar.addEventListener("click", () => {
+			const faltando = seletores.find(s => !s.value);
+			if (faltando) {
+				aviso.textContent = "Escolha todas as opções antes de comprar.";
+				faltando.focus();
+				return;
+			}
+			const dados = { id: produto.id };
+			for (const s of seletores) dados[s.dataset.field] = s.value;
+			if (modelosEspelhados) dados.model = dados.color;
+			if (!document.dispatchEvent(new CustomEvent("bf:add-to-cart", { detail: dados, cancelable: true }))) {
+				aviso.textContent = "Não foi possível adicionar. Confira as opções selecionadas.";
+				return;
+			}
+			location.href = "pedido.html";
+		});
+
 		const carrinho = el("a", "produto-ver-carrinho", "VER CARRINHO ↗");
 		carrinho.href = "pedido.html";
-		info.append(botao, aviso, carrinho);
+		info.append(botao, comprar, aviso, carrinho);
+	} else if (ehDrop) {
+		info.append(el("p", "produto-indisponivel", "EM BREVE"),
+			el("p", "produto-em-breve", "Este modelo ainda não está liberado para compra. As vendas abrem assim que a produção for confirmada."));
 	} else {
 		info.append(el("p", "produto-indisponivel", "PRODUTO INDISPONÍVEL"));
 	}
