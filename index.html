@@ -40,12 +40,13 @@
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./legal.css">
   <link rel="stylesheet" href="./cupom.css?v=20261130">
-  <link rel="stylesheet" href="./forge.css?v=20261205">
+  <link rel="stylesheet" href="./forge.css?v=20261206">
   <script src="./cupom.js?v=20261130"></script>
   <!-- anime-catalogo.js continua carregado só para carrinhos e pedidos antigos; a linha não aparece na vitrine. -->
   <script src="./catalogo.js" defer></script>
   <script src="./anime-catalogo.js" defer></script>
-  <script src="./drop-original.js?v=20261205" defer></script>
+  <script src="./drop-original.js?v=20261206" defer></script>
+  <script src="./guia-tamanhos.js?v=20261206" defer></script>
   <script src="./descontinuados.js" defer></script>
   <script src="./variacoes.js" defer></script>
   <script src="./estilos.js?v=20261130" defer></script>
@@ -53,8 +54,8 @@
   <script src="./selecao.js" defer></script>
   <script src="./carrinho.js" defer></script>
   <script src="./script.js" defer></script>
-  <script src="./bf-featured.js?v=20261205" defer></script>
-  <script src="./drop.js?v=20261205" defer></script>
+  <script src="./bf-featured.js?v=20261206" defer></script>
+  <script src="./drop.js?v=20261206" defer></script>
   <script src="./home.js?v=20261130" defer></script>
   <script src="./site-footer.js?v=20261130" defer></script>
   <script src="./privacidade-pixel.js" defer></script>
@@ -69,10 +70,10 @@
 
 <main id="conteudo">
 
-  <!-- 01 · BANNER (3 destaques) -->
+  <!-- 01 · BANNER (4 destaques) -->
   <section class="fx-hero" data-hero aria-roledescription="carrossel" aria-label="Destaques da Black Forge">
     <div class="fx-slides">
-      <div class="fx-slide is-active" role="group" aria-roledescription="slide" aria-label="1 de 3">
+      <div class="fx-slide is-active" role="group" aria-roledescription="slide" aria-label="1 de 4">
         <figure class="fx-slide-art fx-slide-art--l" aria-hidden="true">
           <picture>
             <source type="image/webp" srcset="img/home/hero-esquerda.webp 1x, img/home/hero-esquerda@2x.webp 2x">
@@ -93,7 +94,7 @@
         </div>
       </div>
 
-      <div class="fx-slide fx-slide--edit" role="group" aria-roledescription="slide" aria-label="2 de 3">
+      <div class="fx-slide fx-slide--edit" role="group" aria-roledescription="slide" aria-label="2 de 4">
         <figure class="fx-slide-art fx-slide-art--r" aria-hidden="true">
           <img data-src="BLACK_FORGE_HERO_PUNK.jpg" alt="" width="806" height="761" decoding="async">
         </figure>
@@ -105,7 +106,7 @@
         </div>
       </div>
 
-      <div class="fx-slide fx-slide--balcker" role="group" aria-roledescription="slide" aria-label="3 de 3">
+      <div class="fx-slide fx-slide--balcker" role="group" aria-roledescription="slide" aria-label="3 de 4">
         <span class="fx-bk-ring" aria-hidden="true"></span>
         <div class="fx-slide-center">
           <p class="fx-bk-kicker">BLACK FORGE PRESENTS · NOVA MARCA</p>
@@ -113,6 +114,20 @@
           <p class="fx-bk-claim">BEYOND THE ORDINARY</p>
           <p class="fx-bk-date"><time datetime="2026-12-05T00:00:00-03:00">05.12.2026</time></p>
           <a class="fx-bk-link" href="balcker.html">CONHECER O LANÇAMENTO</a>
+        </div>
+      </div>
+
+      <!-- DROP ORIGINAL: mockups reais da coleção até a arte da campanha existir (drop.js → CAMPANHA) -->
+      <div class="fx-slide fx-slide--drop" role="group" aria-roledescription="slide" aria-label="4 de 4">
+        <div class="fx-drop-shirts" aria-hidden="true" data-drop-campaign-art>
+          <img class="fx-drop-shirt fx-drop-shirt--front" data-src="imagens/campanha/drop-whisker-cross-frente.webp" alt="" width="550" height="709" decoding="async">
+          <img class="fx-drop-shirt fx-drop-shirt--back" data-src="imagens/campanha/drop-shadow-scratch-costas.webp" alt="" width="675" height="811" decoding="async">
+        </div>
+        <div class="fx-slide-center">
+          <p class="fx-slide-kicker">NOVA COLEÇÃO · CAMISETAS OVERSIZED</p>
+          <h2 class="fx-slide-title">Drop<br><em>Original</em></h2>
+          <p class="fx-slide-text">Forjados na escuridão.</p>
+          <a class="fx-btn-forge" href="drop-original.html">Explorar coleção <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
       </div>
     </div>
@@ -123,6 +138,7 @@
       <button type="button" data-go="0" aria-label="Mostrar destaque 1" aria-current="true"></button>
       <button type="button" data-go="1" aria-label="Mostrar destaque 2" aria-current="false"></button>
       <button type="button" data-go="2" aria-label="Mostrar destaque 3" aria-current="false"></button>
+      <button type="button" data-go="3" aria-label="Mostrar destaque 4" aria-current="false"></button>
       <button type="button" class="fx-hero-pause" aria-label="Pausar troca automática" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="fx-ico-pause" d="M3.5 2.5v7M8.5 2.5v7"/><path class="fx-ico-play" d="M3.5 2.2l6 3.8-6 3.8z"/></svg></button>
     </div>
     <span class="bf-eyes" aria-hidden="true"><i class="bf-eye"></i><i class="bf-eye"></i></span>
@@ -240,6 +256,21 @@
         <details><summary>Posso cancelar ou devolver uma compra?</summary><p>Nas compras feitas pela internet, você pode exercer o direito de arrependimento em até 7 dias após o recebimento do produto, conforme a legislação. Confira a <a href="trocas-devolucoes.html">Política de Trocas e Devoluções</a>.</p></details>
         <details><summary>Como entro em contato com a loja?</summary><p>Fale com a Black Forge pelo e-mail <a href="mailto:blackforge.oficial@gmail.com">blackforge.oficial@gmail.com</a> ou pelo <a href="https://wa.me/5549991729078" rel="noopener noreferrer" target="_blank">WhatsApp (49) 99172-9078</a>. Nunca envie dados completos do cartão nem senhas por mensagens.</p></details>
       </div>
+    </div>
+  </section>
+
+  <!-- 10 · CAMPANHA DROP ORIGINAL (antes do rodapé). A arte da campanha entra por drop.js → CAMPANHA;
+       até lá aparecem os mockups reais de Whisker Cross (frente) e Shadow Scratch (costas). -->
+  <section class="fx-campaign" id="campanha-drop" aria-labelledby="campaignTitle">
+    <div class="fx-campaign-art" data-drop-campaign-art>
+      <img class="fx-campaign-shirt fx-campaign-shirt--front" src="imagens/campanha/drop-whisker-cross-frente.webp" alt="Camiseta oversized Whisker Cross preta, vista de frente (imagem ilustrativa)" width="550" height="709" loading="lazy" decoding="async">
+      <img class="fx-campaign-shirt fx-campaign-shirt--back" src="imagens/campanha/drop-shadow-scratch-costas.webp" alt="Camiseta oversized Shadow Scratch off-white, vista de costas (imagem ilustrativa)" width="675" height="811" loading="lazy" decoding="async">
+    </div>
+    <div class="fx-campaign-copy">
+      <img class="fx-campaign-logo" src="marca/blackforge-logo-oficial-360.webp" alt="" width="88" height="88" loading="lazy" decoding="async">
+      <h2 class="fx-campaign-title" id="campaignTitle">DROP ORIGINAL</h2>
+      <p class="fx-campaign-sub">Forjados na escuridão.</p>
+      <a class="fx-btn-forge" href="drop-original.html">Explorar coleção <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
     </div>
   </section>
 </main>

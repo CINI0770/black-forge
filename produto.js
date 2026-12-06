@@ -71,7 +71,9 @@ function mostrarProduto() {
 	function mostrarFoto(i) {
 		if (i < 0 || i >= fotos.length) return;
 		fotoGrande.src = fotos[i];
-		fotoGrande.alt = produto.name + " — foto " + (i + 1);
+		// Texto alternativo descritivo quando a foto pertence a uma cor cadastrada (ex.: DROP ORIGINAL).
+		const daCor = Array.isArray(produto.variants) ? produto.variants.find(v => v && typeof v === "object" && v.image === fotos[i] && v.alt) : null;
+		fotoGrande.alt = daCor ? daCor.alt : produto.name + " — foto " + (i + 1);
 		[...miniaturas.children].forEach((b, j) => b.classList.toggle("active", j === i));
 	}
 
@@ -89,6 +91,8 @@ function mostrarProduto() {
 
 	if (fotos.length) {
 		visual.append(fotoGrande, miniaturas);
+		// Mockups não são fotos reais: o aviso aparece junto da imagem.
+		if (produto.imageNote) visual.append(el("p", "produto-foto-nota", produto.imageNote));
 		mostrarFoto(0);
 	} else {
 		visual.append(el("div", "produto-sem-foto", "FOTO NÃO DISPONÍVEL"));
@@ -119,6 +123,7 @@ function mostrarProduto() {
 
 	if (produto.description) info.append(el("p", "produto-descricao", produto.description));
 	if (ehDrop) info.append(el("p", "produto-modelagem", "Modelagem oversized · Coleção DROP ORIGINAL"));
+	if (ehDrop && Array.isArray(produto.specs) && produto.specs.length) info.append(el("p", "produto-ficha", produto.specs.slice(0, 4).join(" · ")));
 
 	// ---------- Seletores: tamanho, cor e modelo ----------
 	const seletores = [];
@@ -149,7 +154,12 @@ function mostrarProduto() {
 		return select;
 	}
 
-	criarSeletor("TAMANHO", "size", produto.sizes);
+	const seletorTamanho = criarSeletor("TAMANHO", "size", produto.sizes);
+	// Guia de tamanhos ao lado do seletor (modelagem oversized do DROP ORIGINAL).
+	const guia = window.BFGuiaTamanhos;
+	if (seletorTamanho && guia && guia.disponivel(produto)) {
+		seletorTamanho.closest("label").after(guia.botao(produto, () => seletorTamanho.value));
+	}
 	const seletorCor = criarSeletor("COR", "color", produto.colors);
 
 	// Quando "variants" são objetos {name, image}, elas são as próprias cores (com foto).
@@ -195,25 +205,9 @@ function mostrarProduto() {
 		}
 	} catch {}
 
-	// ---------- Tabela de medidas (quando o produto tem uma; obrigatória no DROP ORIGINAL) ----------
-	if (ehDrop || produto.sizeChart) {
-		const medidas = el("details", "produto-medidas");
-		medidas.append(el("summary", "", "TABELA DE MEDIDAS"));
-		const tabela = produto.sizeChart;
-		if (tabela && tabela.colunas && tabela.linhas) {
-			const t = el("table");
-			const cab = el("tr"); cab.append(el("th", "", "Tamanho"), ...tabela.colunas.map(c => el("th", "", c + " (cm)")));
-			const thead = el("thead"); thead.append(cab); t.append(thead);
-			const corpo = el("tbody");
-			for (const [tam, valores] of Object.entries(tabela.linhas)) {
-				const tr = el("tr"); tr.append(el("th", "", tam), ...valores.map(v => el("td", "", String(v)))); corpo.append(tr);
-			}
-			t.append(corpo); medidas.append(t);
-		} else {
-			// Sem medidas confirmadas não publicamos números (e o modelo não abre para venda).
-			medidas.append(el("p", "", "As medidas desta modelagem estão sendo confirmadas com o fornecedor e serão publicadas antes da abertura das vendas."));
-		}
-		info.append(medidas);
+	// ---------- Medidas: sem tabela confirmada, nenhum número é publicado (e o modelo não abre para venda) ----------
+	if (ehDrop && !(guia && guia.disponivel(produto))) {
+		info.append(el("p", "produto-medidas-aviso", "As medidas desta modelagem estão sendo confirmadas com o fornecedor e serão publicadas antes da abertura das vendas."));
 	}
 
 	// ---------- Botão adicionar ao carrinho ----------

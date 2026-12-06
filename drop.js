@@ -7,6 +7,25 @@
   const V = window.BFStoreVisual;
   if (!D || !V) return;
   const { el, money, card, available } = V;
+
+  /* ARTE DA CAMPANHA (banner da home e slide do carrossel). Pendente: ainda não existe a foto da campanha.
+     Quando existir, salve os arquivos em imagens/campanha/ e preencha abaixo. A arte não deve ter texto nem
+     botão desenhados: "DROP ORIGINAL", "Forjados na escuridão" e o botão continuam em HTML por cima dela,
+     então deixe o centro da imagem livre.
+       desktop: ~1920 × 475 px (ex.: "imagens/campanha/drop-original-1920.webp")
+       mobile:  enquadramento próprio, ~800 × 1000 px (ex.: "imagens/campanha/drop-original-mobile.webp")
+       alt:     descrição da foto (quem aparece e quais camisetas). */
+  const CAMPANHA = { desktop: '', mobile: '', alt: '' };
+  if (CAMPANHA.desktop) document.querySelectorAll('[data-drop-campaign-art]').forEach(n => {
+    const pic = el('picture');
+    if (CAMPANHA.mobile) {
+      const src = el('source'); src.media = '(max-width: 760px)'; src.srcset = CAMPANHA.mobile; pic.append(src);
+    }
+    const img = el('img'); img.src = CAMPANHA.desktop; img.alt = CAMPANHA.alt || ''; img.decoding = 'async'; img.loading = 'lazy';
+    pic.append(img);
+    n.replaceChildren(pic);
+    n.closest('.fx-campaign, .fx-slide')?.classList.add('has-art');
+  });
   const itens = D.itens;
   const porLinha = slug => itens.filter(p => p.line === slug);
   const off = Math.round((1 - D.info.preco / D.info.precoOriginal) * 100);
@@ -19,7 +38,7 @@
   });
   document.querySelectorAll('[data-drop-status]').forEach(n => {
     if (aVenda) return;
-    n.textContent = 'Vendas abrem em breve: os modelos estão em fase final de produção.';
+    n.textContent = 'Vendas abrem em breve: cada modelo é liberado assim que a produção é confirmada com o fornecedor.';
     n.hidden = false;
   });
 
@@ -67,11 +86,52 @@
       h.append(star, el('span', '', l.nome));
       head.append(h, el('p', '', l.texto));
       const grid = el('div', 'forge-product-grid fx-drop-grid');
-      grid.append(...porLinha(l.slug).map(p => card(p, { details: false })));
-      sec.append(head, grid);
+      grid.append(...porLinha(l.slug).map(p => {
+        const c = card(p, { details: false });
+        c.dataset.colors = (p.colors || []).join('|');
+        return c;
+      }));
+      const vazio = el('p', 'fx-drop-empty', 'Nenhum modelo desta linha na cor escolhida.'); vazio.hidden = true;
+      sec.append(head, grid, vazio);
       return sec;
     }));
     pagina.removeAttribute('aria-busy');
+
+    // Filtro por cor (cores cadastradas nos modelos publicados).
+    const filtro = document.querySelector('[data-drop-colors]');
+    const cores = [...new Set(itens.flatMap(p => p.colors || []))];
+    if (filtro && cores.length > 1) {
+      const botoes = [['', 'Todas as cores', itens.length], ...cores.map(c => [c, c, itens.filter(p => (p.colors || []).includes(c)).length])]
+        .map(([valor, nome, n]) => {
+          const b = el('button', 'fx-drop-color', nome); b.type = 'button'; b.dataset.color = valor;
+          b.setAttribute('aria-pressed', String(valor === ''));
+          b.append(el('small', '', String(n)));
+          if (valor) {
+            const sw = el('span', 'fx-drop-swatch fx-drop-swatch--' + valor.toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''));
+            sw.setAttribute('aria-hidden', 'true'); b.prepend(sw);
+          }
+          return b;
+        });
+      const aviso = el('p', 'fx-sr'); aviso.setAttribute('role', 'status');
+      filtro.replaceChildren(el('span', 'fx-drop-colors-label', 'Cor:'), ...botoes, aviso);
+      filtro.hidden = false;
+      filtro.addEventListener('click', e => {
+        const b = e.target.closest('.fx-drop-color'); if (!b) return;
+        const cor = b.dataset.color;
+        botoes.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        let total = 0;
+        pagina.querySelectorAll('.fx-drop-section').forEach(sec => {
+          let n = 0;
+          sec.querySelectorAll('.forge-product').forEach(c => {
+            const ok = !cor || c.dataset.colors.split('|').includes(cor);
+            c.hidden = !ok; if (ok) n++;
+          });
+          sec.querySelector('.fx-drop-empty').hidden = n > 0;
+          total += n;
+        });
+        aviso.textContent = total + (total === 1 ? ' modelo' : ' modelos') + (cor ? ' na cor ' + cor : '');
+      });
+    }
     // Âncora (#feline-cult) depois que a grade existe.
     if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   }

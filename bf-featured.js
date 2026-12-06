@@ -59,6 +59,10 @@
       const empty = el('option', '', 'Selecione'); empty.value = ''; sel.append(empty);
       list.forEach(v => { const o = el('option', '', v); o.value = v; sel.append(o); });
       lab.append(sel); form.append(lab);
+      // Guia de tamanhos junto ao tamanho (modelagem oversized do DROP ORIGINAL).
+      if (field === 'size' && window.BFGuiaTamanhos && window.BFGuiaTamanhos.disponivel(p)) {
+        form.append(window.BFGuiaTamanhos.botao(p, () => sel.value));
+      }
     }
     const msg = el('p', 'forge-quick-msg'); msg.setAttribute('role', 'status');
     const actions = el('div', 'forge-quick-actions');
@@ -93,7 +97,7 @@
     const art = el('article', 'forge-product' + (isDrop ? ' is-drop' : '')); art.dataset.productId = p.id;
     const figure = el('a', 'forge-product-photo'); figure.href = productUrl(p); figure.setAttribute('aria-label', 'Ver ' + p.name);
     figure.tabIndex = -1;
-    const pic = el('img', 'forge-product-img'); pic.src = photos[0]; pic.alt = p.name; pic.loading = 'lazy'; pic.decoding = 'async'; pic.width = 480; pic.height = 600;
+    const pic = el('img', 'forge-product-img'); pic.src = photos[0]; pic.alt = p.imageAlt || p.name; pic.loading = 'lazy'; pic.decoding = 'async'; pic.width = 480; pic.height = 600;
     pic.addEventListener('error', () => { pic.remove(); figure.append(el('span', 'forge-image-fallback', 'BLACK FORGE')); }, { once: true });
     figure.append(pic);
     // Segunda foto real do produto aparece ao passar o mouse (apenas se existir).
