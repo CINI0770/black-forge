@@ -49,6 +49,7 @@ ${faixaCupom}
   <a class="brand fx-brand" href="index.html" aria-label="BLACK FORGE — página inicial">${marca}</a>
   <nav class="nav fx-nav" id="mainNav" aria-label="Navegação principal">
     <ul class="fx-nav-list">
+      <li class="fx-nav-item"><a class="fx-nav-link fx-nav-drop" href="drop-original.html" data-nav="drop">Drop Original</a></li>
       <li class="fx-nav-item"><a class="fx-nav-link" href="produtos.html?ordem=novos#catalogSections" data-nav="novos">Novidades</a></li>
       ${estilosMenu.map(itemEstilo).join("")}
       <li class="fx-nav-item"><a class="fx-nav-link fx-nav-balcker" href="balcker.html" data-nav="balcker">BALCKER</a></li>
@@ -126,6 +127,7 @@ ${faixaCupom}
 		let atual = null;
 		if (pagina === "produtos") atual = params.get("estilo") || (params.get("ordem") === "novos" ? "novos" : null);
 		if (pagina === "balcker") atual = "balcker";
+		if (pagina === "drop-original") atual = "drop";
 		if (!atual) return;
 		const link = document.querySelector(`.fx-nav a[data-nav="${atual}"]`);
 		if (link) link.setAttribute("aria-current", "page");

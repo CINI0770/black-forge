@@ -87,20 +87,27 @@
   function card(p, options = {}) {
     const opts = typeof options === 'boolean' ? { compact: options } : options;
     const photos = p.images.filter(Boolean);
-    const art = el('article', 'forge-product'); art.dataset.productId = p.id;
+    // DROP ORIGINAL: miniatura otimizada da frente e costas, sem corte (proporção 4:3).
+    if (p.cardImage) photos[0] = p.cardImage;
+    const isDrop = p.collection === 'drop-original';
+    const art = el('article', 'forge-product' + (isDrop ? ' is-drop' : '')); art.dataset.productId = p.id;
     const figure = el('a', 'forge-product-photo'); figure.href = productUrl(p); figure.setAttribute('aria-label', 'Ver ' + p.name);
     figure.tabIndex = -1;
     const pic = el('img', 'forge-product-img'); pic.src = photos[0]; pic.alt = p.name; pic.loading = 'lazy'; pic.decoding = 'async'; pic.width = 480; pic.height = 600;
     pic.addEventListener('error', () => { pic.remove(); figure.append(el('span', 'forge-image-fallback', 'BLACK FORGE')); }, { once: true });
     figure.append(pic);
     // Segunda foto real do produto aparece ao passar o mouse (apenas se existir).
-    if (photos[1] && !opts.compact) {
+    if (photos[1] && !opts.compact && !isDrop) {
       const alt = el('img', 'forge-product-img-alt'); alt.src = photos[1]; alt.alt = ''; alt.loading = 'lazy'; alt.decoding = 'async'; alt.setAttribute('aria-hidden', 'true');
       alt.addEventListener('error', () => alt.remove(), { once: true });
       figure.append(alt); figure.classList.add('has-alt');
     }
+    // Preço promocional real: selo com o percentual calculado do preço original cadastrado.
+    const was = Number(p.compareAtPrice);
+    const hasWas = was > Number(p.price);
+    if (hasWas) figure.append(el('span', 'forge-product-off', Math.round((1 - Number(p.price) / was) * 100) + '% OFF'));
     art.append(figure);
-    if (opts.details !== false && !opts.list) {
+    if (opts.details !== false && !opts.list && !isDrop) {
       const detail = el('button', 'forge-product-details', 'ESPIAR'); detail.type = 'button'; detail.dataset.details = p.id;
       detail.setAttribute('aria-label', 'Ver detalhes rápidos de ' + p.name);
       art.append(detail);
@@ -109,11 +116,23 @@
     const group = el('p', 'forge-product-category', label(p.category));
     const name = el('a', 'forge-product-title', p.name); name.href = productUrl(p);
     const price = el('strong', 'forge-product-price', money(p.price));
-    info.append(group, name, price);
+    if (hasWas) {
+      const row = el('p', 'forge-product-prices');
+      const old = el('s', 'forge-product-was', money(was)); old.setAttribute('aria-label', 'Preço original ' + money(was));
+      row.append(old, price);
+      info.append(group, name, row);
+    } else info.append(group, name, price);
     const variable = Array.isArray(p.variantPrices) && p.variantPrices.length > 0;
     if (variable) info.append(el('small', 'forge-product-from', 'A partir deste valor, conforme o modelo'));
     const fields = optionFields(p);
     if (fields.length) info.append(el('p', 'forge-product-opts', optionSummary(fields)));
+    // Ainda não liberado para compra (ex.: DROP ORIGINAL aguardando a produção): botão desativado, sem formulário.
+    if (!available(p)) {
+      const soon = el('button', 'forge-add is-soon', 'Em breve'); soon.type = 'button'; soon.disabled = true;
+      soon.setAttribute('aria-label', p.name + ': em breve');
+      info.append(soon); art.append(info);
+      return art;
+    }
     // Comprar
     const button = el('button', 'forge-add'); button.type = 'button';
     button.innerHTML = cartIcon + '<span>Adicionar</span>';
