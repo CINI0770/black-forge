@@ -187,6 +187,23 @@ $("orderCouponRemove").addEventListener("click", () => { promo.set(""); couponFe
 $("orderCouponInput").addEventListener("keydown", e => {if(e.key === "Enter"){e.preventDefault();$("orderCouponApply").click();}});
 document.addEventListener("bf:coupon-updated", render);
 $("clearOrder").addEventListener("click", () => { save({}); render(); });
+// CPF: máscara 000.000.000-00 e conferência dos dígitos verificadores (o servidor confere de novo).
+function cpfValido(valor) {
+  const d = String(valor || "").replace(/\D/g, "");
+  if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+  for (const n of [9, 10]) {
+    let soma = 0;
+    for (let i = 0; i < n; i++) soma += Number(d[i]) * (n + 1 - i);
+    if ((soma * 10) % 11 % 10 !== Number(d[n])) return false;
+  }
+  return true;
+}
+const campoCpf = $("checkoutForm").elements.cpf;
+if (campoCpf) campoCpf.addEventListener("input", () => {
+  const d = campoCpf.value.replace(/\D/g, "").slice(0, 11);
+  campoCpf.value = d.replace(/^(\d{3})(\d)/, "$1.$2").replace(/^(\d{3})\.(\d{3})(\d)/, "$1.$2.$3").replace(/\.(\d{3})(\d{1,2})$/, ".$1-$2");
+  campoCpf.setCustomValidity(d.length === 11 && !cpfValido(d) ? "CPF inválido. Confira os números." : "");
+});
 $("checkoutForm").addEventListener("submit", async event => {
   event.preventDefault();
   const button = $("payButton"), status = $("checkoutStatus");
@@ -201,6 +218,7 @@ $("checkoutForm").addEventListener("submit", async event => {
     if (!items.length) throw Error("Seu carrinho está vazio.");
     const customer = Object.fromEntries(new FormData(event.currentTarget));
     if (!customer.consent) throw Error("Confirme o consentimento.");
+    if ("cpf" in customer && !cpfValido(customer.cpf)) { event.currentTarget.elements.cpf.focus(); throw Error("CPF inválido. Confira os números."); }
     const coupon = promo.get();
     // Pré-validação: o servidor recalcula tudo novamente ao criar o checkout.
     const quoteData = await promo.quote(items, coupon);

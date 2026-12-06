@@ -943,3 +943,6 @@ body.fx.order-punk{--bf-red:#A61924;--bf-paper:#e9e4da}
   .fx-nav a.fx-nav-link{font-size:14px;letter-spacing:.01em}
   .fx-nav-list .fx-nav-link svg{width:9px}
 }
+
+/* ---------- 29. CHECKOUT: ajuda do campo CPF ---------- */
+.order-punk #checkoutForm .bf-field-help{display:block;margin-top:6px;color:var(--fx-stone,#b3aea7);font-size:12px;font-weight:400;letter-spacing:.02em;text-transform:none}

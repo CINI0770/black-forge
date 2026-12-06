@@ -26,7 +26,7 @@
   <script src="./navbar-menu.js?v=20261205" defer></script>
   <script src="./site-footer.js?v=20261130" defer></script>
   <script src="./carrinho.js" defer></script>
-  <script src="./pedido.js?v=20261119" defer></script>
+  <script src="./pedido.js?v=20261206" defer></script>
   <script src="./privacidade-pixel.js" defer></script>
   <script src="./meta-eventos.js?v=20261119" defer></script>
   <script src="./gato.js?v=20261130" defer></script>
@@ -94,6 +94,11 @@
               <span class="bf-label-text">TELEFONE COM DDD <b aria-hidden="true">*</b></span>
               <input name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="(00) 00000-0000">
             </label>
+            <label class="bf-field">
+              <span class="bf-label-text">CPF <b aria-hidden="true">*</b></span>
+              <input name="cpf" required inputmode="numeric" maxlength="14" pattern="[0-9]{3}\.?[0-9]{3}\.?[0-9]{3}-?[0-9]{2}" placeholder="000.000.000-00" autocomplete="off" aria-describedby="cpfAjuda">
+              <small class="bf-field-help" id="cpfAjuda">Usado só para a nota e a etiqueta de envio.</small>
+            </label>
             <div class="bf-form-divider"><span>ENDEREÇO PARA ENTREGA</span><span aria-hidden="true">✳</span></div>
             <label class="bf-field">
               <span class="bf-label-text">CEP <b aria-hidden="true">*</b></span>
@@ -104,8 +109,12 @@
               <input name="state" required maxlength="2" placeholder="SC" autocomplete="address-level1">
             </label>
             <label class="bf-field bf-field-wide">
-              <span class="bf-label-text">RUA E NÚMERO <b aria-hidden="true">*</b></span>
-              <input name="street" required maxlength="180" autocomplete="street-address" placeholder="Rua, número">
+              <span class="bf-label-text">RUA / AVENIDA <b aria-hidden="true">*</b></span>
+              <input name="street" required maxlength="180" autocomplete="address-line1" placeholder="Nome da rua ou avenida">
+            </label>
+            <label class="bf-field">
+              <span class="bf-label-text">NÚMERO <b aria-hidden="true">*</b></span>
+              <input name="number" required maxlength="12" autocomplete="address-line2" placeholder="Ex.: 120 ou S/N">
             </label>
             <label class="bf-field bf-field-wide">
               <span class="bf-label-text">COMPLEMENTO <i class="bf-optional">OPCIONAL</i></span>
