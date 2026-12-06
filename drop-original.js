@@ -1,15 +1,16 @@
-/* BLACK FORGE — coleção DROP ORIGINAL (26 camisetas oversized).
+/* BLACK FORGE — coleção DROP ORIGINAL (40 modelos de camisetas oversized produzidas sob demanda pela Gubo).
    ESTE MESMO ARQUIVO roda no site e no servidor de pagamentos (black-forge-pagamentos/drop-original.js):
    preço, tamanhos, cores e vínculo de produção nunca divergem. Ao editar, copie para os dois repositórios.
 
    COMO LIBERAR UM MODELO PARA VENDA (somente depois de conferir na Gubo):
-     1. Preencha producao.produto_id com o ID real do produto na Gubo.
-     2. Preencha producao.variantes com o ID real de CADA tamanho × cor oferecido, no formato
-        "M|Preto": "id-da-variante". Tamanho/cor sem variante cadastrada não pode ficar na lista.
+     1. producao.produto_id = código do produto no Gubo Studio (ex.: "P261210312").
+     2. producao.variantes = SKU de CADA tamanho × cor na Gubo, no formato "M|Preto": "SKU-DA-VARIANTE"
+        (o SKU que a API Gubo aceita em POST /pedidos/por-variante: o padrão da Gubo ou o "SKU da loja"
+        vinculado no Studio). Tamanho/cor sem variante na Gubo não pode ficar na lista de tamanhos/cores.
      3. Ajuste "tamanhos" e "cores" para exatamente o que existe na Gubo.
-     4. Troque status para "venda".
-   O item só fica comprável quando os quatro passos estão completos; o servidor recusa o resto.
-   A tabela de medidas (TABELA_MEDIDAS) também precisa estar preenchida para abrir as vendas.
+     4. Confirme a arte final (DTF) aprovada na Gubo: os mockups do site são ilustrativos.
+     5. Troque status para "venda".
+   O item só fica comprável quando tudo isso está completo; o servidor recusa o resto.
 
    status: "venda" (comprável) · "em_breve" (aparece no site, sem compra) · "rascunho" (não aparece). */
 (function () {
@@ -31,12 +32,29 @@
     ]
   };
 
-  // Medidas por tamanho, em cm (largura, comprimento, manga). Preencher com as medidas da modelagem
-  // confirmada na Gubo. Enquanto estiver vazia, nenhum modelo abre para venda.
-  var TABELA_MEDIDAS = null;
-  /* Exemplo de formato:
-  TABELA_MEDIDAS = { colunas: ["Largura", "Comprimento", "Manga"],
-    linhas: { "P": [0, 0, 0], "M": [0, 0, 0] } }; */
+  // Medidas da modelagem "Camiseta Oversized" da Gubo, em cm (peça pronta, esticada numa mesa).
+  // Conferidas na ficha técnica dos produtos P261210312 e P261210290 no Gubo Studio em 06/12/2026.
+  var TABELA_MEDIDAS = {
+    fonte: "ficha técnica do fornecedor (Gubo), modelo Camiseta Oversized",
+    unidade: "cm",
+    tolerancia: 2,
+    colunas: [
+      { chave: "altura", letra: "A", nome: "Altura", como: "Do ponto mais alto do ombro, junto à gola, até a barra." },
+      { chave: "torax", letra: "B", nome: "Tórax", como: "Com a peça esticada numa mesa, de axila a axila (não é a circunferência)." },
+      { chave: "manga", letra: "C", nome: "Manga", como: "Da costura do ombro até a barra da manga." }
+    ],
+    linhas: {
+      "P": [78.5, 60, 26], "M": [79, 62, 27], "G": [79.5, 66, 28],
+      "GG": [82, 68, 30], "XG": [83, 69, 31], "XGG": [84, 71, 32]
+    }
+  };
+
+  // Especificações da mesma ficha técnica da Gubo. Só aparecem no site com confirmadas: true.
+  var ESPECIFICACOES = {
+    confirmadas: true,
+    fonte: "Ficha técnica da Gubo · Camiseta Oversized (06/12/2026)",
+    itens: ["100% algodão", "Malha de 240 g/m²", "Peso aproximado de 250 g por peça", "Estampa em DTF", "Modelagem ampla, mangas até o cotovelo"]
+  };
 
   var IMG = "imagens/drop-original/";
   var producaoPendente = function () { return { fornecedor: "Gubo", produto_id: null, variantes: {} }; };
@@ -45,22 +63,19 @@
     // ---------- FELINE CULT ----------
     { n: 1, slug: "whisker-cross", nome: "Whisker Cross", linha: "feline-cult", cores: ["Preto", "Cinza"],
       fotos: { "Preto": "whisker-cross", "Cinza": "whisker-cross-cinza" }, status: "em_breve",
+      producao: { fornecedor: "Gubo", produto_id: "P261210312", variantes: {} },
+      pendencia: "Produto existe na Gubo (P261210312) com a arte desta foto; o pacote de expansão trouxe outra versão (olhos acima da cruz), não usada. Na Gubo, as artes da frente e das costas estão com resolução baixa e as variantes ainda não têm SKU vinculado.",
       descricao: "Uma cruz alongada atravessa as costas, cercada por olhos vermelhos e bigodes felinos que surgem do escuro. Na frente, a assinatura BLACK FORGE discreta no peito. Modelagem oversized para quem veste o próprio culto." },
-    { n: 2, slug: "burning-eyes", nome: "Burning Eyes", linha: "feline-cult", cores: ["Off-white"], status: "rascunho",
-      pendencia: "Imagem recortada de prancha conceitual; substituir pelo mockup aprovado antes de publicar.",
-      descricao: "Chamas vermelhas sobem pelas costas com a frase BORN IN THE FLAMES e um gato no centro do fogo. Assinatura BLACK FORGE no peito." },
-    { n: 3, slug: "shadow-scratch", nome: "Shadow Scratch", linha: "feline-cult", cores: ["Off-white"], status: "rascunho",
-      pendencia: "Imagem recortada de prancha conceitual; substituir pelo mockup aprovado antes de publicar.",
-      descricao: "Três garras rasgam as costas abaixo do nome BLACK FORGE, como se a camiseta tivesse sido marcada por um felino." },
-    { n: 4, slug: "tail-sigil", nome: "Tail Sigil", linha: "feline-cult", cores: ["Preto"], status: "rascunho",
-      pendencia: "Imagem recortada de prancha conceitual; substituir pelo mockup aprovado antes de publicar.",
-      descricao: "BLACK FORGE em letras góticas envolvidas por uma cauda felina que se transforma em sigilo." },
-    { n: 5, slug: "chain-ghost", nome: "Chain Ghost", linha: "feline-cult", cores: ["Preto"], status: "rascunho",
-      pendencia: "Imagem recortada de prancha conceitual; substituir pelo mockup aprovado antes de publicar.",
-      descricao: "Uma corrente partida ao redor de olhos felinos e a frase NO GODS. NO MASTERS. nas costas." },
-    { n: 6, slug: "night-ember", nome: "Night Ember", linha: "feline-cult", cores: ["Preto"], status: "rascunho",
-      pendencia: "Imagem recortada de prancha conceitual; substituir pelo mockup aprovado antes de publicar.",
-      descricao: "Um anel vermelho em brasa envolve a silhueta de um gato, com BLACK FORGE abaixo." },
+    { n: 2, slug: "burning-eyes", nome: "Burning Eyes", linha: "feline-cult", cores: ["Off-white"], status: "em_breve",
+      descricao: "Chamas vermelhas sobem pelas costas e desenham olhos felinos ao redor da frase BORN IN THE FLAMES, com um pequeno gato na base do fogo. Assinatura BLACK FORGE no peito." },
+    { n: 3, slug: "shadow-scratch", nome: "Shadow Scratch", linha: "feline-cult", cores: ["Off-white"], status: "em_breve",
+      descricao: "Três garras rasgam as costas abaixo do nome BLACK FORGE e revelam um gato de olhos vermelhos escondido no escuro. No peito, a assinatura marcada por arranhões vermelhos; na barra, uma pequena pegada." },
+    { n: 4, slug: "tail-sigil", nome: "Tail Sigil", linha: "feline-cult", cores: ["Preto"], status: "em_breve",
+      descricao: "BLACK FORGE em letras góticas envolvidas por uma cauda felina que termina em vermelho, com olhos que espiam entre as letras. Assinatura no peito e pegada discreta na nuca." },
+    { n: 5, slug: "chain-ghost", nome: "Chain Ghost", linha: "feline-cult", cores: ["Preto"], status: "em_breve",
+      descricao: "Uma corrente partida forma um círculo ao redor de olhos felinos vermelhos e da frase NO GODS. NO MASTERS., com uma cauda vermelha escapando do elo. Assinatura BLACK FORGE no peito." },
+    { n: 6, slug: "night-ember", nome: "Night Ember", linha: "feline-cult", cores: ["Preto"], status: "em_breve",
+      descricao: "Uma lua em brasa vermelha guarda a silhueta de um gato, sob uma estrela e acima do nome BLACK FORGE. Assinatura discreta no peito." },
     { n: 7, slug: "silent-fang", nome: "Silent Fang", linha: "feline-cult", cores: ["Off-white"], status: "em_breve",
       descricao: "Um rosto felino emerge da névoa nas costas, presas à mostra e olhar fixo, sob o nome BLACK FORGE em letras góticas. Contraste do preto com o off-white e assinatura vermelha no peito." },
     { n: 8, slug: "ninth-life", nome: "Ninth Life", linha: "feline-cult", cores: ["Preto"], status: "em_breve",
@@ -112,7 +127,40 @@
       descricao: "Um gato negro abraça o globo cercado por um anel vermelho, com AGAINST THE NIGHT nas costas. Na frente, o logo BLACK FORGE em selo oval." },
     { n: 26, slug: "ember-script", nome: "Ember Script", linha: "forge-originals", cores: ["Off-white"], status: "em_breve",
       pendencia: "Validar a escala da estampa na área útil de impressão da Gubo; substituir o mockup se a impressão real for menor.",
-      descricao: "BLACK FORGE em grafia pincelada toma a frente, com respingos vermelhos e um gato no alto do letreiro. Nas costas, um pequeno gato negro na nuca." }
+      descricao: "BLACK FORGE em grafia pincelada toma a frente, com respingos vermelhos e um gato no alto do letreiro. Nas costas, um pequeno gato negro na nuca." },
+    // ---------- EXPANSÃO (pacote de 06/12/2026) ----------
+    { n: 27, slug: "paw-sigil", nome: "Paw Sigil", linha: "feline-cult", cores: ["Off-white"], status: "em_breve",
+      producao: { fornecedor: "Gubo", produto_id: "P261210290", variantes: {} },
+      pendencia: "Produto existe na Gubo (P261210290), mas lá aparece em Preto e a arte tem letras pretas que somem no tecido preto: confirmar a cor Off-white. Duas das quatro artes estão com resolução baixa e as variantes ainda não têm SKU vinculado.",
+      descricao: "Quatro garras em chamas pretas e vermelhas formam uma pegada ritual ao redor de uma estrela, com um pequeno gato na base e a frase FOR THOSE WHO LEAVE TRACES. Nas costas, o nome BLACK FORGE; no peito, a assinatura com a pata vermelha." },
+    { n: 28, slug: "fallen-sakura", nome: "Fallen Sakura", linha: "eastern-forge", cores: ["Off-white"], status: "em_breve",
+      descricao: "Uma jovem com máscara de raposa entre galhos de cerejeira, com um portal torii ao fundo e um gato negro ao lado, sob o letreiro vermelho FALLEN SAKURA. Assinatura BLACK FORGE com flores no peito." },
+    { n: 29, slug: "hannya-forge", nome: "Hannya Forge", linha: "eastern-forge", cores: ["Preto"], status: "em_breve",
+      descricao: "Metade gato, metade máscara Hannya: um rosto dividido sob a lua vermelha, envolto em fumaça, com HANNYA FORGE em letreiro pincelado. Assinatura BLACK FORGE no peito." },
+    { n: 30, slug: "crimson-shrine", nome: "Crimson Shrine", linha: "eastern-forge", cores: ["Off-white"], status: "em_breve",
+      descricao: "Um portal torii vermelho com lanternas acesas guarda uma sacerdotisa e um gato negro sentado ao seu lado, com CRIMSON SHRINE em letreiro vermelho. Assinatura BLACK FORGE no peito." },
+    { n: 31, slug: "lunar-chapel", nome: "Lunar Chapel", linha: "forge-originals", cores: ["Preto"], status: "em_breve",
+      descricao: "Uma capela gótica de pináculos afiados sob a lua rubra, com olhos felinos vermelhos que observam da escuridão logo abaixo. Assinatura BLACK FORGE no peito." },
+    { n: 32, slug: "twin-eclipse", nome: "Twin Eclipse", linha: "eastern-forge", cores: ["Off-white"], status: "em_breve",
+      descricao: "Um guerreiro felino de costas, com duas lâminas e a capa ao vento, diante de um eclipse vermelho, sob o nome BLACK FORGE. Assinatura com espadas cruzadas no peito." },
+    { n: 33, slug: "gothic-torii", nome: "Gothic Torii", linha: "eastern-forge", cores: ["Preto"], status: "em_breve",
+      descricao: "Um gato solitário sentado sob um portal torii de pedra, entre névoa e lua vermelha, numa cena noturna. Assinatura BLACK FORGE no peito." },
+    { n: 34, slug: "crimson-veil", nome: "Crimson Veil", linha: "eastern-forge", cores: ["Preto"], status: "em_breve",
+      descricao: "Uma jovem com máscara de raposa e fita vermelha ao vento segura um gato negro, sob o nome BLACK FORGE. Detalhes em vermelho sobre o preto e assinatura no peito." },
+    { n: 35, slug: "broken-chain", nome: "Broken Chain", linha: "feline-cult", cores: ["Preto"], status: "em_breve",
+      descricao: "Olhos felinos vermelhos surgem dentro de um elo de correntes partidas, cortado ao meio por uma estrela vermelha. Assinatura BLACK FORGE com corrente no peito." },
+    { n: 36, slug: "hannya-cat", nome: "Hannya Cat", linha: "eastern-forge", cores: ["Off-white"], status: "rascunho",
+      pendencia: "Mesma composição de Hannya Forge (rosto dividido entre gato e máscara Hannya, lua vermelha): confirmar se é um produto separado ou outra versão do mesmo modelo antes de publicar.",
+      descricao: "Rosto felino e máscara Hannya divididos ao meio diante da lua vermelha, com ideogramas e o nome BLACK FORGE." },
+    { n: 37, slug: "moonlit-sakura", nome: "Moonlit Sakura", linha: "eastern-forge", cores: ["Preto"], status: "em_breve",
+      descricao: "Uma cerejeira de flores vermelhas sob a lua cheia, com um pequeno portal torii e um gato sentado à beira da água, abaixo do nome BLACK FORGE. Assinatura discreta no peito." },
+    { n: 38, slug: "sakura-hex", nome: "Sakura Hex", linha: "feline-cult", cores: ["Preto"], status: "em_breve",
+      descricao: "Uma flor de cerejeira estilizada em traço fino forma um sigilo com olhos felinos escondidos, cercada por pequenas estrelas. Assinatura BLACK FORGE no peito." },
+    { n: 39, slug: "lantern-moon", nome: "Lantern Moon", linha: "eastern-forge", cores: ["Off-white"], status: "em_breve",
+      descricao: "Lanternas japonesas pendem de galhos de folhas vermelhas diante da lua rubra, com a silhueta de um gato sobre a água, sob o nome BLACK FORGE. Assinatura no peito." },
+    { n: 40, slug: "gothic-revenant", nome: "Gothic Revenant", linha: "forge-originals", cores: ["Preto"], status: "rascunho",
+      pendencia: "Composição muito próxima de Cult Nocturne (figura encapuzada entre pináculos góticos e lua vermelha): confirmar se é um produto separado antes de publicar.",
+      descricao: "Um gato encapuzado entre arcos góticos e a lua rubra, dentro de um círculo ritual, com o nome BLACK FORGE abaixo." }
   ];
 
   // Um modelo só é comprável com tudo confirmado: status "venda", produto e variantes reais da Gubo
@@ -134,7 +182,8 @@
     m.fotos = m.fotos || (function () { var f = {}; f[m.cores[0]] = m.slug; return f; })();
     if (m.status === "rascunho") return; // rascunhos ficam só aqui no cadastro
     var cores = m.cores.map(function (c) {
-      return { name: c, image: IMG + m.fotos[c] + ".webp", thumb: IMG + m.fotos[c] + "-640.webp" };
+      return { name: c, image: IMG + m.fotos[c] + ".webp", thumb: IMG + m.fotos[c] + "-640.webp",
+        alt: "Camiseta oversized " + m.nome + " na cor " + c.toLowerCase() + ", frente e costas (imagem ilustrativa)" };
     });
     itens.push({
       id: m.sku,
@@ -147,6 +196,9 @@
       images: cores.map(function (c) { return c.image; }),
       cardImage: cores[0].thumb,
       description: m.descricao,
+      imageAlt: cores[0].alt,
+      imageNote: "Imagem ilustrativa (mockup digital). A peça é produzida sob encomenda e pode ter pequenas variações de cor e posição da estampa.",
+      specs: ESPECIFICACOES.confirmadas ? ESPECIFICACOES.itens.slice() : [],
       sizes: m.tamanhos.slice(),
       colors: m.cores.slice(),
       variants: cores,
@@ -160,7 +212,7 @@
   });
 
   var root = typeof window !== "undefined" ? window : this;
-  root.BLACK_FORGE_DROP_ORIGINAL = { info: DROP, modelos: MODELOS, tabelaMedidas: TABELA_MEDIDAS, itens: itens };
+  root.BLACK_FORGE_DROP_ORIGINAL = { info: DROP, modelos: MODELOS, tabelaMedidas: TABELA_MEDIDAS, especificacoes: ESPECIFICACOES, itens: itens };
   // Itens publicados entram no catálogo da loja (mesma lista usada pelo carrinho e pelo servidor).
   root.BLACK_FORGE_ITEMS = (root.BLACK_FORGE_ITEMS || []).concat(itens);
 })();
