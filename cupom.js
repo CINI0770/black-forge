@@ -2,6 +2,8 @@
    Apenas PRÉVIA no navegador: quem decide se o cupom vale e quanto é cobrado é o servidor
    de pagamentos (cupons.json + /api/checkout/quote). Regras: 15% sobre o subtotal dos produtos,
    sem desconto no frete, um cupom por pedido, não cumulativo.
+   Durante uma campanha automática (campanha.js, ex.: FECHA A FORJA) o cupom fica fora do ar: não aparece,
+   não é enviado ao servidor e o servidor também o recusa (sem desconto duplo). Volta sozinho quando a campanha acabar.
    Expõe window.BFPromo (usado por carrinho.js, pedido.js, produto.js, render_catalogo.js e retorno.js). */
 (() => {
   "use strict";
@@ -30,10 +32,14 @@
   const RETIRED = ["BLACK5"];
   const money = value => Number(value).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const cents = n => Math.round(Number(n) * 100);
-  const active = () => (!PROMO.startsAt || Date.now() >= Date.parse(PROMO.startsAt)) &&
+  // Campanha automática ligada (campanha.js): cupons não valem enquanto ela durar.
+  const campaign = () => !!(window.BLACK_FORGE_CAMPANHA && window.BLACK_FORGE_CAMPANHA.ativa());
+  const active = () => !campaign() && (!PROMO.startsAt || Date.now() >= Date.parse(PROMO.startsAt)) &&
     (!PROMO.endsAt || Date.now() <= Date.parse(PROMO.endsAt));
 
   function get() {
+    // Durante a campanha o cupom salvo fica guardado, mas não é usado (o servidor recusaria o pedido).
+    if (campaign()) return "";
     let code = "";
     try { code = String(localStorage.getItem(STORAGE) || "").trim().toUpperCase(); } catch { }
     if (RETIRED.includes(code)) {
@@ -43,6 +49,7 @@
     return code;
   }
   function set(value) {
+    if (campaign()) return;
     const code = String(value || "").trim().toUpperCase();
     try { if (code) localStorage.setItem(STORAGE, code); else localStorage.removeItem(STORAGE); } catch { }
     document.dispatchEvent(new CustomEvent("bf:coupon-updated", { detail: { code } }));
@@ -109,6 +116,6 @@
     if (button) copy(button);
   });
 
-  window.BFPromo = Object.freeze({ money, cents, active, get, set, preview, estimate, label, decorate, quote, extractCart, copy, request, NETWORK_MESSAGE, API,
+  window.BFPromo = Object.freeze({ money, cents, active, campaign, get, set, preview, estimate, label, decorate, quote, extractCart, copy, request, NETWORK_MESSAGE, API,
     code: PROMO.code, percent: PROMO.percent });
 })();

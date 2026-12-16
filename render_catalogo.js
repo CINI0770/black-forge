@@ -87,9 +87,10 @@
       const img=el('img');img.src=src;img.alt='';img.loading='lazy';b.append(img);b.addEventListener('click',()=>{primary.src=src;primary.alt=p.name+' — fotografia '+(index+1);thumbs.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));});thumbs.append(b);
     });gallery.append(thumbs);}
     const info=el('div','forge-dialog-info');const title=el('h2','',p.name);title.id='catalogDialogTitle';
-    const price=el('strong','forge-dialog-price',money(p.price));
+    const camp=window.BFCampanha?.bloco(p,undefined,{large:true});
+    const price=camp?camp.el:el('strong','forge-dialog-price',money(p.price));
     info.append(el('p','forge-eyebrow',label(p.category)+' / '+p.id),title,price);
-    window.BFPromo?.decorate(info,p.price);
+    if(!camp)window.BFPromo?.decorate(info,p.price);
     if(p.description)info.append(el('p','forge-dialog-desc',p.description));
     const names=list=>Array.isArray(list)?list.map(x=>typeof x==='object'&&x?x.name:x).filter(Boolean):[];
     for(const [field,list] of [['TAMANHOS',p.sizes],['CORES',p.colors],['MODELOS',p.variants]]){

@@ -106,10 +106,14 @@
       alt.addEventListener('error', () => alt.remove(), { once: true });
       figure.append(alt); figure.classList.add('has-alt');
     }
+    // Campanha (campanha-site.js): preço anterior verdadeiro + preço com desconto. Durante ela, o "de" das
+    // coleções (compareAtPrice) não aparece: um único desconto por vez.
+    const camp = window.BFCampanha ? window.BFCampanha.bloco(p, undefined, { compact: true, off: false }) : null;
     // Preço promocional real: selo com o percentual calculado do preço original cadastrado.
     const was = Number(p.compareAtPrice);
-    const hasWas = was > Number(p.price);
-    if (hasWas) figure.append(el('span', 'forge-product-off', Math.round((1 - Number(p.price) / was) * 100) + '% OFF'));
+    const hasWas = !camp && was > Number(p.price);
+    if (camp) figure.append(el('span', 'forge-product-off ff-card-off', '−' + window.BFCampanha.info().percentual + '%'));
+    else if (hasWas) figure.append(el('span', 'forge-product-off', Math.round((1 - Number(p.price) / was) * 100) + '% OFF'));
     art.append(figure);
     if (opts.details !== false && !opts.list && !isDrop) {
       const detail = el('button', 'forge-product-details', 'ESPIAR'); detail.type = 'button'; detail.dataset.details = p.id;
@@ -120,7 +124,8 @@
     const group = el('p', 'forge-product-category', label(p.category));
     const name = el('a', 'forge-product-title', p.name); name.href = productUrl(p);
     const price = el('strong', 'forge-product-price', money(p.price));
-    if (hasWas) {
+    if (camp) info.append(group, name, camp.el);
+    else if (hasWas) {
       const row = el('p', 'forge-product-prices');
       const old = el('s', 'forge-product-was', money(was)); old.setAttribute('aria-label', 'Preço original ' + money(was));
       row.append(old, price);

@@ -1,0 +1,2663 @@
+{
+  "gerado_em": "2026-12-16",
+  "fonte": "catalogo.js, anime-catalogo.js e drop-original.js (campo price = preço praticado)",
+  "observacao": "Backup feito antes da campanha FECHA A FORJA. Nenhum preço do catálogo foi alterado pela campanha.",
+  "total_produtos": 321,
+  "vendendo": 202,
+  "produtos": [
+    {
+      "id": "BF-001",
+      "nome": "Colar Espinhos Noturnos",
+      "categoria": "COLARES",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 29.9
+    },
+    {
+      "id": "BF-002",
+      "nome": "Colar Cruz Sombria",
+      "categoria": "COLARES",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 32.9
+    },
+    {
+      "id": "BF-003",
+      "nome": "Kit Relíquias Sombrias",
+      "categoria": "COLARES",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 59.9
+    },
+    {
+      "id": "BF-004",
+      "nome": "Colar Sangue da Noite",
+      "categoria": "COLARES",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 29.9
+    },
+    {
+      "id": "BF-005",
+      "nome": "Colar Asas do Abismo",
+      "categoria": "COLARES",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 59.9
+    },
+    {
+      "id": "BF-006",
+      "nome": "Colar Rosário Vampírico",
+      "categoria": "COLARES",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 39.9
+    },
+    {
+      "id": "BF-007",
+      "nome": "Kit Trindade Sombria",
+      "categoria": "COLARES",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 54.9
+    },
+    {
+      "id": "BF-008",
+      "nome": "Kit Anéis da Meia-Noite",
+      "categoria": "ANÉIS E PULSEIRAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 33.9
+    },
+    {
+      "id": "BF-009",
+      "nome": "Anel Asas da Noite",
+      "categoria": "ANÉIS E PULSEIRAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 29.9
+    },
+    {
+      "id": "BF-010",
+      "nome": "Correntes do Abismo",
+      "categoria": "ANÉIS E PULSEIRAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 24.9
+    },
+    {
+      "id": "BF-011",
+      "nome": "Coleção Ossuário — 24 Anéis Góticos",
+      "categoria": "ANÉIS E PULSEIRAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 49.9
+    },
+    {
+      "id": "BF-012",
+      "nome": "Jaqueta Corvo Negro",
+      "categoria": "MOLETONS E CASACOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 239.9
+    },
+    {
+      "id": "BF-013",
+      "nome": "Segunda Pele Espectro",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 99.9
+    },
+    {
+      "id": "BF-014",
+      "nome": "Cinto Selo do Eclipse",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-015",
+      "nome": "Gorro Black Ritual",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-016",
+      "nome": "Cinto Marca do Abismo",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-017",
+      "nome": "Óculos Visão do Abismo",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 39.9
+    },
+    {
+      "id": "BF-018",
+      "nome": "Quepe Espinhos da Noite",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 59.9
+    },
+    {
+      "id": "BF-019",
+      "nome": "Meias Teias do Submundo",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 29.9
+    },
+    {
+      "id": "BF-020",
+      "nome": "Pulseiras Arsenal Sombrio",
+      "categoria": "ANÉIS E PULSEIRAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 29.9,
+      "precos_por_variante": [
+        {
+          "nome": "HY-7 — Pulseira com estrelas e correntes",
+          "preco": 29.9
+        },
+        {
+          "nome": "HY-9 — Kit com 9 pulseiras",
+          "preco": 119.9
+        },
+        {
+          "nome": "HY-10 — Kit com 10 pulseiras",
+          "preco": 99.9
+        }
+      ]
+    },
+    {
+      "id": "BF-021",
+      "nome": "Choker Estrela Profana",
+      "categoria": "COLARES",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 24.9
+    },
+    {
+      "id": "BF-022",
+      "nome": "Corrente Constelação Profana",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 29.9
+    },
+    {
+      "id": "BF-023",
+      "nome": "Correntes do Abismo",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 39.9
+    },
+    {
+      "id": "BF-025",
+      "nome": "Saia Rebites do Abismo",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 139.9
+    },
+    {
+      "id": "BF-026",
+      "nome": "Corrente Espinhos do Abismo",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-027",
+      "nome": "Meia-Calça Dark Romance",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-028",
+      "nome": "Boina Xadrez Rebelde",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 59.9
+    },
+    {
+      "id": "BF-029",
+      "nome": "Conjunto Ritual Urbano",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 139.9
+    },
+    {
+      "id": "BF-030",
+      "nome": "Tênis Eclipse Street",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 209.9
+    },
+    {
+      "id": "BF-031",
+      "nome": "Tênis Phantom Rose",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 429.9
+    },
+    {
+      "id": "BF-032",
+      "nome": "Tênis Chaos Street",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 189.9
+    },
+    {
+      "id": "BF-033",
+      "nome": "Tênis Rebel Star",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 299.9
+    },
+    {
+      "id": "BF-034",
+      "nome": "Tênis Dark Requiem",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 224.9
+    },
+    {
+      "id": "BF-035",
+      "nome": "Tênis Cat Claw",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 219.9
+    },
+    {
+      "id": "BF-036",
+      "nome": "Tênis Urban Rebellion",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 229.9
+    },
+    {
+      "id": "BF-037",
+      "nome": "Tênis Cloud Phantom",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 199.9
+    },
+    {
+      "id": "BF-038",
+      "nome": "Tênis Midnight Star",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 254.9
+    },
+    {
+      "id": "BF-039",
+      "nome": "Tênis Rebel Riot",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 229.9
+    },
+    {
+      "id": "BF-040",
+      "nome": "Tênis Shadow Pulse",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 189.9
+    },
+    {
+      "id": "BF-041",
+      "nome": "Tênis Tsunami Street",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 234.9
+    },
+    {
+      "id": "BF-042",
+      "nome": "Tênis Rebel Canvas",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 349.9
+    },
+    {
+      "id": "BF-043",
+      "nome": "Calça Dark Requiem",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 139.9
+    },
+    {
+      "id": "BF-044",
+      "nome": "Calça Fallen Angel",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 139.9
+    },
+    {
+      "id": "BF-045",
+      "nome": "Calça Thorn Ritual",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 119.9
+    },
+    {
+      "id": "BF-046",
+      "nome": "Calça Dark Cathedral",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 119.9
+    },
+    {
+      "id": "BF-047",
+      "nome": "Calça Crimson Ritual",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 119.9
+    },
+    {
+      "id": "BF-048",
+      "nome": "Calça Reaper's Blade",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 119.9
+    },
+    {
+      "id": "BF-049",
+      "nome": "Calça Blood Omen",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 119.9
+    },
+    {
+      "id": "BF-050",
+      "nome": "Saia Midnight Doll",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 89.9
+    },
+    {
+      "id": "BF-051",
+      "nome": "Blusa Gothic Cross",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 69.9
+    },
+    {
+      "id": "BF-052",
+      "nome": "Calça Fallen Stars",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 199.9
+    },
+    {
+      "id": "BF-053",
+      "nome": "Calça Abyss Tribal",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 139.9
+    },
+    {
+      "id": "BF-054",
+      "nome": "Calça Cross Requiem",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 159.9
+    },
+    {
+      "id": "BF-055",
+      "nome": "Blusa Midnight Melody",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 109.9
+    },
+    {
+      "id": "BF-056",
+      "nome": "Calça Wasteland Chains",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 249.9
+    },
+    {
+      "id": "BF-057",
+      "nome": "Calça Phantom Web",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 249.9
+    },
+    {
+      "id": "BF-058",
+      "nome": "Calça Crimson Riot",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 259.9
+    },
+    {
+      "id": "BF-059",
+      "nome": "Calça Raven Flare",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 299.9
+    },
+    {
+      "id": "BF-060",
+      "nome": "Jaqueta Infernal",
+      "categoria": "MOLETONS E CASACOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 349.9
+    },
+    {
+      "id": "BF-061",
+      "nome": "Manguito Ritual Sombrio",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 24.9
+    },
+    {
+      "id": "BF-062",
+      "nome": "Moletom Frost Rebellion",
+      "categoria": "MOLETONS E CASACOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 279.9
+    },
+    {
+      "id": "BF-063",
+      "nome": "Jaqueta Winter Rose",
+      "categoria": "MOLETONS E CASACOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 334.9
+    },
+    {
+      "id": "BF-064",
+      "nome": "Gorro Crucifix Y2K",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 39.9
+    },
+    {
+      "id": "BF-065",
+      "nome": "Moletom Eclipse Sombrio",
+      "categoria": "MOLETONS E CASACOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 159.9
+    },
+    {
+      "id": "BF-066",
+      "nome": "Suéter Olhos do Abismo",
+      "categoria": "MOLETONS E CASACOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 159.9
+    },
+    {
+      "id": "BF-067",
+      "nome": "Moletom Asas do Abismo",
+      "categoria": "MOLETONS E CASACOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 169.9
+    },
+    {
+      "id": "BF-068",
+      "nome": "Suéter Fragmentos do Caos",
+      "categoria": "MOLETONS E CASACOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 149.9
+    },
+    {
+      "id": "BF-069",
+      "nome": "Camiseta Correntes do Abismo",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 89.9
+    },
+    {
+      "id": "BF-070",
+      "nome": "Camiseta Ritual Noturno",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 89.9
+    },
+    {
+      "id": "BF-071",
+      "nome": "Camiseta Olhos da Escuridão",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 89.9
+    },
+    {
+      "id": "BF-072",
+      "nome": "Camiseta Sombras Eternas",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 89.9
+    },
+    {
+      "id": "BF-073",
+      "nome": "Camiseta Natureza Profana",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 89.9
+    },
+    {
+      "id": "BF-074",
+      "nome": "Camiseta Anjo Caído",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 89.9
+    },
+    {
+      "id": "BF-075",
+      "nome": "Camiseta Relíquias da Morte",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 89.9
+    },
+    {
+      "id": "BF-076",
+      "nome": "Camiseta Eclipse das Almas",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 89.9
+    },
+    {
+      "id": "BF-077",
+      "nome": "Camiseta Anjo das Trevas",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 129.9
+    },
+    {
+      "id": "BF-078",
+      "nome": "Camiseta Eclipse Sombrio",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 109.9
+    },
+    {
+      "id": "BF-079",
+      "nome": "Camiseta Anjo Caído Y2K",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 49.9
+    },
+    {
+      "id": "BF-080",
+      "nome": "Camiseta Asas da Redenção",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-081",
+      "nome": "Camiseta Catedral Antiga",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-082",
+      "nome": "Camiseta Nocturne",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-083",
+      "nome": "Camiseta Blue Rebellion",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-084",
+      "nome": "Camiseta Relíquia Urbana",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-085",
+      "nome": "Camiseta Serafim Azul",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-086",
+      "nome": "Camiseta Azure Ritual",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-087",
+      "nome": "Camiseta Violet Ashes",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-088",
+      "nome": "Camiseta Phantom Crest",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-089",
+      "nome": "Camiseta Grafite Rebelde",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-090",
+      "nome": "Camiseta Angel Dust",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-091",
+      "nome": "Camiseta Black Testament",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-092",
+      "nome": "Camiseta Winged Legacy",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-093",
+      "nome": "Camiseta Midnight Archive",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-094",
+      "nome": "Camiseta Concrete Wings",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-095",
+      "nome": "Camiseta Urban Cathedral",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-096",
+      "nome": "Camiseta Silver Requiem",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-097",
+      "nome": "Camiseta Electric Heritage",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-098",
+      "nome": "Camiseta Turquoise Riot",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-099",
+      "nome": "Camisa Tokyo Noir",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 89.9
+    },
+    {
+      "id": "BF-100",
+      "nome": "Camiseta Centopeia Abissal",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 69.9
+    },
+    {
+      "id": "BF-101",
+      "nome": "Suéter Teia do Abismo",
+      "categoria": "MOLETONS E CASACOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 159.9
+    },
+    {
+      "id": "BF-102",
+      "nome": "Cinto Cruz Profana",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-103",
+      "nome": "Cinto Herança Sombria",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-104",
+      "nome": "Cinto Relíquia de Ferro",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-105",
+      "nome": "Cinto Noite Imperial",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-106",
+      "nome": "Cinto Insígnia Rebelde",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-107",
+      "nome": "Cinto Brasão Esquecido",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-108",
+      "nome": "Cinto Trono das Sombras",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-109",
+      "nome": "Vestido Eclipse de Renda",
+      "categoria": "VESTIDOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 169.92,
+      "originalPrice": 199.9
+    },
+    {
+      "id": "BF-110",
+      "nome": "Vestido Nocturne de Babados",
+      "categoria": "VESTIDOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 223.8,
+      "originalPrice": 263.29
+    },
+    {
+      "id": "BF-111",
+      "nome": "Vestido Véu Sombrio",
+      "categoria": "VESTIDOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 223.8,
+      "originalPrice": 263.29
+    },
+    {
+      "id": "BF-112",
+      "nome": "Vestido Crepúsculo Gótico",
+      "categoria": "VESTIDOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 223.8,
+      "originalPrice": 263.29
+    },
+    {
+      "id": "BF-113",
+      "nome": "Vestido Corvo Imperial",
+      "categoria": "VESTIDOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 223.8,
+      "originalPrice": 263.29
+    },
+    {
+      "id": "BF-114",
+      "nome": "Vestido Eclipse Y2K",
+      "categoria": "VESTIDOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 223.8,
+      "originalPrice": 263.29
+    },
+    {
+      "id": "BF-115",
+      "nome": "Meia-Calça Gótica Cruz Noturna",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 39.9,
+      "originalPrice": 46.94
+    },
+    {
+      "id": "BF-116",
+      "nome": "Meia-Calça Véu Sombrio",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 39.9,
+      "originalPrice": 46.94
+    },
+    {
+      "id": "BF-117",
+      "nome": "Meia-Calça Eclipse Alternativo",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 39.9,
+      "originalPrice": 46.94
+    },
+    {
+      "id": "BF-118",
+      "nome": "Meia-Calça Ritual Urbano",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 39.9,
+      "originalPrice": 46.94
+    },
+    {
+      "id": "BF-119",
+      "nome": "Meia-Calça Dark Lace",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 39.9,
+      "originalPrice": 46.94
+    },
+    {
+      "id": "BF-120",
+      "nome": "Meia-Calça Noite Rebelde",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 39.9,
+      "originalPrice": 46.94
+    },
+    {
+      "id": "BF-121",
+      "nome": "Meia-Calça Lolita Underground",
+      "categoria": "CINTOS E ACESSÓRIOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 39.9,
+      "originalPrice": 46.94
+    },
+    {
+      "id": "BF-122",
+      "nome": "Bota Plataforma Sombra Negra",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 286.65,
+      "originalPrice": 337.24
+    },
+    {
+      "id": "BF-123",
+      "nome": "Bota Punk Reino Unido Preta",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 251.73,
+      "originalPrice": 296.15
+    },
+    {
+      "id": "BF-124",
+      "nome": "Bota Punk Reino Unido Branca",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 251.73,
+      "originalPrice": 296.15
+    },
+    {
+      "id": "BF-125",
+      "nome": "Bota Combat Black Steel",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 439.6,
+      "originalPrice": 517.18
+    },
+    {
+      "id": "BF-126",
+      "nome": "Bota Punk Correntes da Noite",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 220.08,
+      "originalPrice": 258.92
+    },
+    {
+      "id": "BF-127",
+      "nome": "Bota Moto Rebel Black",
+      "categoria": "CALÇADOS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 311.2,
+      "originalPrice": 366.12
+    },
+    {
+      "id": "BF-128",
+      "nome": "Saia Assimétrica Noite Eterna",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 229.9,
+      "originalPrice": 270.47
+    },
+    {
+      "id": "BF-130",
+      "nome": "Camisa Black Ritual",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 203.75,
+      "originalPrice": 239.71
+    },
+    {
+      "id": "BF-131",
+      "nome": "Camisa Shadow Scripture",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 203.75,
+      "originalPrice": 239.71
+    },
+    {
+      "id": "BF-132",
+      "nome": "Camisa Gothic Testament",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 203.75,
+      "originalPrice": 239.71
+    },
+    {
+      "id": "BF-133",
+      "nome": "Camisa Fallen Angel",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 203.75,
+      "originalPrice": 239.71
+    },
+    {
+      "id": "BF-134",
+      "nome": "Camisa Crimson Cross",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 203.75,
+      "originalPrice": 239.71
+    },
+    {
+      "id": "BF-135",
+      "nome": "Camisa Silent Requiem",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 203.75,
+      "originalPrice": 239.71
+    },
+    {
+      "id": "BF-136",
+      "nome": "Camisa Scarlet Rebellion",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": null,
+      "vendendo": true,
+      "preco": 203.75,
+      "originalPrice": 239.71
+    },
+    {
+      "id": "BF-138",
+      "nome": "Suéter Ossos da Meia-Noite",
+      "categoria": "MOLETONS E CASACOS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 159.9
+    },
+    {
+      "id": "BF-139",
+      "nome": "Tênis Ivory Rebellion",
+      "categoria": "CALÇADOS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 199.9
+    },
+    {
+      "id": "BF-140",
+      "nome": "Camisa Tokyo Harness Branca",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 149.9,
+      "originalPrice": 179.9
+    },
+    {
+      "id": "BF-141",
+      "nome": "Conjunto Tokyo Harness Branco",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 249.9,
+      "originalPrice": 289.9
+    },
+    {
+      "id": "BF-142",
+      "nome": "Calça Cargo Nocturne Strap",
+      "categoria": "CALÇAS E SAIAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 189.9,
+      "originalPrice": 229.9
+    },
+    {
+      "id": "BF-143",
+      "nome": "Camisa Tokyo Harness Preta",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 159.9,
+      "originalPrice": 189.9
+    },
+    {
+      "id": "BF-144",
+      "nome": "Conjunto Tokyo Harness Preto",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 249.9,
+      "originalPrice": 289.9
+    },
+    {
+      "id": "BF-145",
+      "nome": "Vestido Eclipse da Bruxa",
+      "categoria": "VESTIDOS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 249.9
+    },
+    {
+      "id": "BF-146",
+      "nome": "Kit Trindade Sombria — 3 Camisetas",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 199.9
+    },
+    {
+      "id": "BF-147",
+      "nome": "Bota Plataforma Estelar Preta",
+      "categoria": "CALÇADOS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 299.9
+    },
+    {
+      "id": "BF-148",
+      "nome": "Corset Dark Romance",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 159.9
+    },
+    {
+      "id": "BF-149",
+      "nome": "Regata Gothic Cross",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 179.9
+    },
+    {
+      "id": "BF-150",
+      "nome": "Corset Midnight Crucifix",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 199.9
+    },
+    {
+      "id": "BF-151",
+      "nome": "Top Fallen Angel Y2K",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 49.9
+    },
+    {
+      "id": "BF-152",
+      "nome": "Meia-Calça Chaos Web Punk",
+      "categoria": "ACESSÓRIOS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 39.9
+    },
+    {
+      "id": "BF-153",
+      "nome": "Vestido Midnight Siren",
+      "categoria": "VESTIDOS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 129.9
+    },
+    {
+      "id": "BF-154",
+      "nome": "Cinto Corset Dark Lace",
+      "categoria": "CINTOS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 29.9
+    },
+    {
+      "id": "BF-155",
+      "nome": "Top Gothic White Angel",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 139.9
+    },
+    {
+      "id": "BF-156",
+      "nome": "Top Midnight Gothic",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 139.9
+    },
+    {
+      "id": "BF-157",
+      "nome": "Top Dark Requiem Y2K",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 49.9
+    },
+    {
+      "id": "BF-158",
+      "nome": "Corset Crimson Ritual",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 159.9
+    },
+    {
+      "id": "BF-159",
+      "nome": "Corset Dark Cathedral",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 129.9
+    },
+    {
+      "id": "BF-160",
+      "nome": "Corset Black Widow",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 149.9
+    },
+    {
+      "id": "BF-161",
+      "nome": "Top Crimson Star Punk",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 129.9
+    },
+    {
+      "id": "BF-162",
+      "nome": "Camiseta Fallen Seraph Black",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 59.9
+    },
+    {
+      "id": "BF-163",
+      "nome": "Camiseta Fallen Seraph Ivory",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 59.9
+    },
+    {
+      "id": "BF-164",
+      "nome": "Baby Tee Skull Bloom Black",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 49.9
+    },
+    {
+      "id": "BF-165",
+      "nome": "Baby Tee Skull Bloom White",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "october-drop",
+      "vendendo": true,
+      "preco": 49.9
+    },
+    {
+      "id": "BF-AN-001",
+      "nome": "Regata Dark Duality Y2K",
+      "categoria": "REGATAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 89.9
+    },
+    {
+      "id": "BF-AN-002",
+      "nome": "Brincos Ronin Triple",
+      "categoria": "JOIAS E BIJUTERIAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 59.9
+    },
+    {
+      "id": "BF-AN-003",
+      "nome": "Camiseta Hunter Manga Noir",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-AN-004",
+      "nome": "Camiseta Hunter Gon Vintage",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-AN-005",
+      "nome": "Camiseta Hunter Eclipse Blue",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-AN-006",
+      "nome": "Camiseta Hunter Retro Panels",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-AN-007",
+      "nome": "Camiseta Hunter Manga Frames",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-AN-008",
+      "nome": "Camiseta Hunter Phantom Violet",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-AN-009",
+      "nome": "Camiseta Hunter Mystic Eye",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-AN-010",
+      "nome": "Camiseta Hunter Pop Art",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-AN-011",
+      "nome": "Camiseta Hunter Street Orange",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-AN-012",
+      "nome": "Camiseta Hunter Shadow Duo",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-AN-013",
+      "nome": "Camiseta Hunter Silent Gaze",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-AN-014",
+      "nome": "Camiseta Hunter Dark Scene",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-AN-015",
+      "nome": "Camiseta Hunter Violet Echo",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-AN-016",
+      "nome": "Camiseta Hunter Electric Blue",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 79.9
+    },
+    {
+      "id": "BF-AN-017",
+      "nome": "Caneta Katana Névoa Azul",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-018",
+      "nome": "Caneta Katana Relâmpago Dourado",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-019",
+      "nome": "Caneta Katana Caçador Verde",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-020",
+      "nome": "Caneta Katana Chama Carmesim",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-021",
+      "nome": "Caneta Katana Coração Rosa",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-022",
+      "nome": "Caneta Katana Borboleta Violeta",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-023",
+      "nome": "Caneta Katana Água Silenciosa",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-024",
+      "nome": "Caneta Katana Som Prateado",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-025",
+      "nome": "Caneta Katana Caçador Esmeralda",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-026",
+      "nome": "Caneta Katana Fera Prateada",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-027",
+      "nome": "Caneta Katana Serpente Sombria",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-028",
+      "nome": "Caneta Katana Jornada do Caçador",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-029",
+      "nome": "Caneta Katana Duelo Elemental",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-030",
+      "nome": "Caneta Katana Lâmina Noturna",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-031",
+      "nome": "Caneta Katana Flor Noturna",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-032",
+      "nome": "Caneta Katana Marca Carmesim",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-033",
+      "nome": "Caneta Katana Instinto Selvagem",
+      "categoria": "PAPELARIA",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-034",
+      "nome": "Mini Figura L Lawliet",
+      "categoria": "FIGURAS E COLECIONÁVEIS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 49.9
+    },
+    {
+      "id": "BF-AN-035",
+      "nome": "Mini Figura Misa Amane",
+      "categoria": "FIGURAS E COLECIONÁVEIS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 49.9
+    },
+    {
+      "id": "BF-AN-036",
+      "nome": "Mini Figura Ryuk",
+      "categoria": "FIGURAS E COLECIONÁVEIS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 49.9
+    },
+    {
+      "id": "BF-AN-037",
+      "nome": "Mini Figura Light Yagami",
+      "categoria": "FIGURAS E COLECIONÁVEIS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 49.9
+    },
+    {
+      "id": "BF-AN-038",
+      "nome": "Mini Figura Bulbasaur",
+      "categoria": "FIGURAS E COLECIONÁVEIS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 109.9
+    },
+    {
+      "id": "BF-AN-039",
+      "nome": "Laço Borboleta Shinobu",
+      "categoria": "ACESSÓRIOS DE CABELO",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 49.9
+    },
+    {
+      "id": "BF-AN-040",
+      "nome": "Figura Chainsaw Man Denji Sentado",
+      "categoria": "FIGURAS E COLECIONÁVEIS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 109.9
+    },
+    {
+      "id": "BF-AN-041",
+      "nome": "Figura Chainsaw Man Denji Sentado Box",
+      "categoria": "FIGURAS E COLECIONÁVEIS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 139.9
+    },
+    {
+      "id": "BF-AN-042",
+      "nome": "Figura Chainsaw Man Berserker Box",
+      "categoria": "FIGURAS E COLECIONÁVEIS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 179.9
+    },
+    {
+      "id": "BF-AN-043",
+      "nome": "Figura Chainsaw Man Berserker",
+      "categoria": "FIGURAS E COLECIONÁVEIS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 159.9
+    },
+    {
+      "id": "BF-AN-044",
+      "nome": "Figura Chainsaw Man Dual Blades Box",
+      "categoria": "FIGURAS E COLECIONÁVEIS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 149.9
+    },
+    {
+      "id": "BF-AN-045",
+      "nome": "Figura Chainsaw Man Dual Blades",
+      "categoria": "FIGURAS E COLECIONÁVEIS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 129.9
+    },
+    {
+      "id": "BF-AN-046",
+      "nome": "Mini Figura Hollow Knight — Cavaleiro Sombrio",
+      "categoria": "FIGURAS E COLECIONÁVEIS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 89.9
+    },
+    {
+      "id": "BF-AN-047",
+      "nome": "Mousepad Anime District Neon Cosmos",
+      "categoria": "MOUSEPADS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 54.9
+    },
+    {
+      "id": "BF-AN-048",
+      "nome": "Mousepad Anime District Manga Eclipse",
+      "categoria": "MOUSEPADS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 54.9
+    },
+    {
+      "id": "BF-AN-049",
+      "nome": "Mousepad Anime District Hypnotic Eyes",
+      "categoria": "MOUSEPADS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 54.9
+    },
+    {
+      "id": "BF-AN-050",
+      "nome": "Mousepad Anime District Crimson Shadow",
+      "categoria": "MOUSEPADS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 54.9
+    },
+    {
+      "id": "BF-AN-051",
+      "nome": "Mousepad Anime District Black Impact",
+      "categoria": "MOUSEPADS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 54.9
+    },
+    {
+      "id": "BF-AN-052",
+      "nome": "Mousepad Anime District Grey Chapters",
+      "categoria": "MOUSEPADS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 54.9
+    },
+    {
+      "id": "BF-AN-053",
+      "nome": "Mousepad Anime District Pastel Panels",
+      "categoria": "MOUSEPADS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 54.9
+    },
+    {
+      "id": "BF-AN-054",
+      "nome": "Mousepad Anime District Electric Pop",
+      "categoria": "MOUSEPADS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 54.9
+    },
+    {
+      "id": "BF-AN-055",
+      "nome": "Mousepad Anime District Red Phantom",
+      "categoria": "MOUSEPADS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 54.9
+    },
+    {
+      "id": "BF-AN-056",
+      "nome": "Mousepad Anime District Crimson Rush",
+      "categoria": "MOUSEPADS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 54.9
+    },
+    {
+      "id": "BF-AN-057",
+      "nome": "Mousepad Anime District Monochrome Motion",
+      "categoria": "MOUSEPADS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 54.9
+    },
+    {
+      "id": "BF-AN-058",
+      "nome": "Mousepad Anime District Dark Rebellion",
+      "categoria": "MOUSEPADS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 54.9
+    },
+    {
+      "id": "BF-AN-059",
+      "nome": "Mousepad Anime District Orange Manga",
+      "categoria": "MOUSEPADS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 54.9
+    },
+    {
+      "id": "BF-AN-060",
+      "nome": "Mousepad Anime District Inkstorm",
+      "categoria": "MOUSEPADS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 54.9
+    },
+    {
+      "id": "BF-AN-061",
+      "nome": "Mousepad Anime District Emerald Chaos",
+      "categoria": "MOUSEPADS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 54.9
+    },
+    {
+      "id": "BF-AN-062",
+      "nome": "Chaveiro Kirby Sleepy",
+      "categoria": "CHAVEIROS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 19.9
+    },
+    {
+      "id": "BF-AN-063",
+      "nome": "Chaveiro Kirby Star Rider",
+      "categoria": "CHAVEIROS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 19.9
+    },
+    {
+      "id": "BF-AN-064",
+      "nome": "Chaveiro Kirby Chef",
+      "categoria": "CHAVEIROS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 19.9
+    },
+    {
+      "id": "BF-AN-065",
+      "nome": "Chaveiro Kirby Cloud Dash",
+      "categoria": "CHAVEIROS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 19.9
+    },
+    {
+      "id": "BF-AN-066",
+      "nome": "Chaveiro Kirby Apple",
+      "categoria": "CHAVEIROS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 19.9
+    },
+    {
+      "id": "BF-AN-067",
+      "nome": "Chaveiro Kirby Classic",
+      "categoria": "CHAVEIROS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 19.9
+    },
+    {
+      "id": "BF-AN-068",
+      "nome": "Pantufas Gengar Shadow",
+      "categoria": "PANTUFAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 129.9
+    },
+    {
+      "id": "BF-AN-069",
+      "nome": "Bolsa Hatsune Miku Kawaii",
+      "categoria": "BOLSAS E MOCHILAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 109.9
+    },
+    {
+      "id": "BF-AN-070",
+      "nome": "Pelúcia Pochita Chainsaw Man",
+      "categoria": "PELÚCIAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 89.9
+    },
+    {
+      "id": "BF-AN-071",
+      "nome": "Brincos Kurapika Scarlet Chain",
+      "categoria": "JOIAS E BIJUTERIAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-072",
+      "nome": "Porta-Moedas Gama-chan Naruto",
+      "categoria": "PORTA-MOEDAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 39.9
+    },
+    {
+      "id": "BF-AN-073",
+      "nome": "Anel Kaneki Dark Thorn",
+      "categoria": "JOIAS E BIJUTERIAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 34.9
+    },
+    {
+      "id": "BF-AN-074",
+      "nome": "Colar L Lawliet Death Note",
+      "categoria": "JOIAS E BIJUTERIAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 19.9
+    },
+    {
+      "id": "BF-AN-075",
+      "nome": "Moletom Luffy Gear 5 Shadow Black",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 239.9
+    },
+    {
+      "id": "BF-AN-076",
+      "nome": "Moletom Luffy Gear 5 White Awakening",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 239.9
+    },
+    {
+      "id": "BF-AN-077",
+      "nome": "Moletom Luffy Gear 5 Crimson",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 239.9
+    },
+    {
+      "id": "BF-AN-078",
+      "nome": "Moletom Luffy Gear 5 Ash Gray",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 239.9
+    },
+    {
+      "id": "BF-AN-079",
+      "nome": "Camiseta Higuruma Dark Justice",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 99.9
+    },
+    {
+      "id": "BF-AN-080",
+      "nome": "Camiseta Rengoku Flame Ash",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 119.9
+    },
+    {
+      "id": "BF-AN-081",
+      "nome": "Camiseta Akaza Upper Moon",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 119.9
+    },
+    {
+      "id": "BF-AN-082",
+      "nome": "Camiseta Tengen Uzui Sound Hashira",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 119.9
+    },
+    {
+      "id": "BF-AN-083",
+      "nome": "Camiseta Akaza Dark Moon",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 119.9
+    },
+    {
+      "id": "BF-AN-084",
+      "nome": "Camiseta Rengoku Eternal Flame",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 119.9
+    },
+    {
+      "id": "BF-AN-085",
+      "nome": "Camiseta Tanjiro Demon Slayer",
+      "categoria": "CAMISETAS E CAMISAS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 119.9
+    },
+    {
+      "id": "BF-AN-086",
+      "nome": "Moletom Dark Blade Ivory",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 149.9
+    },
+    {
+      "id": "BF-AN-087",
+      "nome": "Moletom Dark Blade Obsidian",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 149.9
+    },
+    {
+      "id": "BF-AN-088",
+      "nome": "Moletom Dark Blade Midnight",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 149.9
+    },
+    {
+      "id": "BF-AN-089",
+      "nome": "Moletom Dark Blade Crimson",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 149.9
+    },
+    {
+      "id": "BF-AN-090",
+      "nome": "Moletom Spiderweb Ivory",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 149.9
+    },
+    {
+      "id": "BF-AN-091",
+      "nome": "Moletom Spiderweb Ash",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 149.9
+    },
+    {
+      "id": "BF-AN-092",
+      "nome": "Moletom Spiderweb Obsidian",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 149.9
+    },
+    {
+      "id": "BF-AN-093",
+      "nome": "Moletom Spiderweb Pink",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 149.9
+    },
+    {
+      "id": "BF-AN-094",
+      "nome": "Moletom California Teddy Sand",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 159.9
+    },
+    {
+      "id": "BF-AN-095",
+      "nome": "Moletom California Teddy Ivory",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 159.9
+    },
+    {
+      "id": "BF-AN-096",
+      "nome": "Moletom California Teddy Midnight",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 159.9
+    },
+    {
+      "id": "BF-AN-097",
+      "nome": "Moletom California Teddy Ocean",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 159.9
+    },
+    {
+      "id": "BF-AN-098",
+      "nome": "Moletom Tokyo Underground Onyx",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 219.9
+    },
+    {
+      "id": "BF-AN-099",
+      "nome": "Moletom Tokyo Underground Snow",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 219.9
+    },
+    {
+      "id": "BF-AN-100",
+      "nome": "Moletom Tokyo Underground Ash",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 219.9
+    },
+    {
+      "id": "BF-AN-101",
+      "nome": "Moletom Tokyo Underground Midnight",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 219.9
+    },
+    {
+      "id": "BF-AN-102",
+      "nome": "Moletom Tokyo Underground Mocha",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 219.9
+    },
+    {
+      "id": "BF-AN-103",
+      "nome": "Moletom Tokyo Underground Forest",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 219.9
+    },
+    {
+      "id": "BF-AN-104",
+      "nome": "Moletom Sakura Blossom Cream",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 189.9
+    },
+    {
+      "id": "BF-AN-105",
+      "nome": "Moletom Sakura Blossom Snow",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 189.9
+    },
+    {
+      "id": "BF-AN-106",
+      "nome": "Moletom Sakura Cherry Blossom White",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 199.9
+    },
+    {
+      "id": "BF-AN-107",
+      "nome": "Moletom Sakura Cherry Blossom Cream",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 199.9
+    },
+    {
+      "id": "BF-AN-108",
+      "nome": "Moletom Gothic Sigil Obsidian",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 149.9
+    },
+    {
+      "id": "BF-AN-109",
+      "nome": "Moletom Gothic Sigil Rose",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 149.9
+    },
+    {
+      "id": "BF-AN-110",
+      "nome": "Moletom Vinland Saga Thorfinn Red",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 144.9
+    },
+    {
+      "id": "BF-AN-111",
+      "nome": "Moletom Vinland Saga Nordic Portrait",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 144.9
+    },
+    {
+      "id": "BF-AN-112",
+      "nome": "Moletom Vinland Saga Warrior Legacy",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 144.9
+    },
+    {
+      "id": "BF-AN-113",
+      "nome": "Moletom Vinland Saga Manga Panels",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 144.9
+    },
+    {
+      "id": "BF-AN-114",
+      "nome": "Moletom Vinland Saga Nordic Shadows",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 144.9
+    },
+    {
+      "id": "BF-AN-115",
+      "nome": "Moletom Vinland Saga Viking Spirit",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 144.9
+    },
+    {
+      "id": "BF-AN-116",
+      "nome": "Moletom Vinland Saga Thorfinn Ink",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 144.9
+    },
+    {
+      "id": "BF-AN-117",
+      "nome": "Moletom Vinland Saga Crimson Sun",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 144.9
+    },
+    {
+      "id": "BF-AN-118",
+      "nome": "Moletom Vinland Saga Battle Sketch",
+      "categoria": "MOLETONS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 144.9
+    },
+    {
+      "id": "BF-AN-119",
+      "nome": "Vestido Dark Siren Lace-Up",
+      "categoria": "VESTIDOS",
+      "colecao": "anime-district",
+      "vendendo": false,
+      "preco": 129.9
+    },
+    {
+      "id": "BF-ORIG-001",
+      "nome": "Camiseta Oversized Whisker Cross",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-002",
+      "nome": "Camiseta Oversized Burning Eyes",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-003",
+      "nome": "Camiseta Oversized Shadow Scratch",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-004",
+      "nome": "Camiseta Oversized Tail Sigil",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-005",
+      "nome": "Camiseta Oversized Chain Ghost",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-006",
+      "nome": "Camiseta Oversized Night Ember",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-007",
+      "nome": "Camiseta Oversized Silent Fang",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-008",
+      "nome": "Camiseta Oversized Ninth Life",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-009",
+      "nome": "Camiseta Oversized Cathedral",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-010",
+      "nome": "Camiseta Oversized Phantom Trace",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-011",
+      "nome": "Camiseta Oversized Kuro Neko",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-012",
+      "nome": "Camiseta Oversized Oni Seal",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-013",
+      "nome": "Camiseta Oversized Crimson Ronin",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-014",
+      "nome": "Camiseta Oversized Shinigami",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-015",
+      "nome": "Camiseta Oversized Broken Katana",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-016",
+      "nome": "Camiseta Oversized Black Koi",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-017",
+      "nome": "Camiseta Oversized Moon Watcher",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-018",
+      "nome": "Camiseta Oversized Akane Requiem",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-019",
+      "nome": "Camiseta Oversized Shadow Yamato",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-020",
+      "nome": "Camiseta Oversized Crimson Miko",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-021",
+      "nome": "Camiseta Oversized Iron Oni",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-022",
+      "nome": "Camiseta Oversized Forged Ronin",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-023",
+      "nome": "Camiseta Oversized Twin Blades",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-024",
+      "nome": "Camiseta Oversized Cult Nocturne",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-025",
+      "nome": "Camiseta Oversized Against the Night",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-026",
+      "nome": "Camiseta Oversized Ember Script",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-027",
+      "nome": "Camiseta Oversized Paw Sigil",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-028",
+      "nome": "Camiseta Oversized Fallen Sakura",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-029",
+      "nome": "Camiseta Oversized Hannya Forge",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-030",
+      "nome": "Camiseta Oversized Crimson Shrine",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-031",
+      "nome": "Camiseta Oversized Lunar Chapel",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-032",
+      "nome": "Camiseta Oversized Twin Eclipse",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-033",
+      "nome": "Camiseta Oversized Gothic Torii",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-034",
+      "nome": "Camiseta Oversized Crimson Veil",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-035",
+      "nome": "Camiseta Oversized Broken Chain",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-036",
+      "nome": "Camiseta Oversized Hannya Cat",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-037",
+      "nome": "Camiseta Oversized Moonlit Sakura",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-038",
+      "nome": "Camiseta Oversized Sakura Hex",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-039",
+      "nome": "Camiseta Oversized Lantern Moon",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    },
+    {
+      "id": "BF-ORIG-040",
+      "nome": "Camiseta Oversized Gothic Revenant",
+      "categoria": "CAMISETAS OVERSIZED",
+      "colecao": "drop-original",
+      "vendendo": true,
+      "preco": 129.9,
+      "compareAtPrice": 159.9
+    }
+  ]
+}

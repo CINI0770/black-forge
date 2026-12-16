@@ -1,0 +1,324 @@
+id;nome;categoria;colecao;vendendo;preco_praticado;compareAtPrice;originalPrice
+BF-001;Colar Espinhos Noturnos;COLARES;;sim;29.90;;
+BF-002;Colar Cruz Sombria;COLARES;;sim;32.90;;
+BF-003;Kit Relíquias Sombrias;COLARES;;sim;59.90;;
+BF-004;Colar Sangue da Noite;COLARES;;sim;29.90;;
+BF-005;Colar Asas do Abismo;COLARES;;sim;59.90;;
+BF-006;Colar Rosário Vampírico;COLARES;;sim;39.90;;
+BF-007;Kit Trindade Sombria;COLARES;;sim;54.90;;
+BF-008;Kit Anéis da Meia-Noite;ANÉIS E PULSEIRAS;;sim;33.90;;
+BF-009;Anel Asas da Noite;ANÉIS E PULSEIRAS;;sim;29.90;;
+BF-010;Correntes do Abismo;ANÉIS E PULSEIRAS;;sim;24.90;;
+BF-011;Coleção Ossuário — 24 Anéis Góticos;ANÉIS E PULSEIRAS;;sim;49.90;;
+BF-012;Jaqueta Corvo Negro;MOLETONS E CASACOS;;sim;239.90;;
+BF-013;Segunda Pele Espectro;CAMISETAS E CAMISAS;;sim;99.90;;
+BF-014;Cinto Selo do Eclipse;CINTOS E ACESSÓRIOS;;sim;34.90;;
+BF-015;Gorro Black Ritual;CINTOS E ACESSÓRIOS;;sim;34.90;;
+BF-016;Cinto Marca do Abismo;CINTOS E ACESSÓRIOS;;sim;34.90;;
+BF-017;Óculos Visão do Abismo;CINTOS E ACESSÓRIOS;;sim;39.90;;
+BF-018;Quepe Espinhos da Noite;CINTOS E ACESSÓRIOS;;sim;59.90;;
+BF-019;Meias Teias do Submundo;CINTOS E ACESSÓRIOS;;sim;29.90;;
+BF-020;Pulseiras Arsenal Sombrio — HY-7 — Pulseira com estrelas e correntes;ANÉIS E PULSEIRAS;;sim;29.90;;
+BF-020;Pulseiras Arsenal Sombrio — HY-9 — Kit com 9 pulseiras;ANÉIS E PULSEIRAS;;sim;119.90;;
+BF-020;Pulseiras Arsenal Sombrio — HY-10 — Kit com 10 pulseiras;ANÉIS E PULSEIRAS;;sim;99.90;;
+BF-021;Choker Estrela Profana;COLARES;;sim;24.90;;
+BF-022;Corrente Constelação Profana;CINTOS E ACESSÓRIOS;;sim;29.90;;
+BF-023;Correntes do Abismo;CINTOS E ACESSÓRIOS;;sim;39.90;;
+BF-025;Saia Rebites do Abismo;CALÇAS E SAIAS;;sim;139.90;;
+BF-026;Corrente Espinhos do Abismo;CINTOS E ACESSÓRIOS;;sim;34.90;;
+BF-027;Meia-Calça Dark Romance;CALÇAS E SAIAS;;sim;34.90;;
+BF-028;Boina Xadrez Rebelde;CINTOS E ACESSÓRIOS;;sim;59.90;;
+BF-029;Conjunto Ritual Urbano;CAMISETAS E CAMISAS;;sim;139.90;;
+BF-030;Tênis Eclipse Street;CALÇADOS;;sim;209.90;;
+BF-031;Tênis Phantom Rose;CALÇADOS;;sim;429.90;;
+BF-032;Tênis Chaos Street;CALÇADOS;;sim;189.90;;
+BF-033;Tênis Rebel Star;CALÇADOS;;sim;299.90;;
+BF-034;Tênis Dark Requiem;CALÇADOS;;sim;224.90;;
+BF-035;Tênis Cat Claw;CALÇADOS;;sim;219.90;;
+BF-036;Tênis Urban Rebellion;CALÇADOS;;sim;229.90;;
+BF-037;Tênis Cloud Phantom;CALÇADOS;;sim;199.90;;
+BF-038;Tênis Midnight Star;CALÇADOS;;sim;254.90;;
+BF-039;Tênis Rebel Riot;CALÇADOS;;sim;229.90;;
+BF-040;Tênis Shadow Pulse;CALÇADOS;;sim;189.90;;
+BF-041;Tênis Tsunami Street;CALÇADOS;;sim;234.90;;
+BF-042;Tênis Rebel Canvas;CALÇADOS;;sim;349.90;;
+BF-043;Calça Dark Requiem;CALÇAS E SAIAS;;sim;139.90;;
+BF-044;Calça Fallen Angel;CALÇAS E SAIAS;;sim;139.90;;
+BF-045;Calça Thorn Ritual;CALÇAS E SAIAS;;sim;119.90;;
+BF-046;Calça Dark Cathedral;CALÇAS E SAIAS;;sim;119.90;;
+BF-047;Calça Crimson Ritual;CALÇAS E SAIAS;;sim;119.90;;
+BF-048;Calça Reaper's Blade;CALÇAS E SAIAS;;sim;119.90;;
+BF-049;Calça Blood Omen;CALÇAS E SAIAS;;sim;119.90;;
+BF-050;Saia Midnight Doll;CALÇAS E SAIAS;;sim;89.90;;
+BF-051;Blusa Gothic Cross;CAMISETAS E CAMISAS;;sim;69.90;;
+BF-052;Calça Fallen Stars;CALÇAS E SAIAS;;sim;199.90;;
+BF-053;Calça Abyss Tribal;CALÇAS E SAIAS;;sim;139.90;;
+BF-054;Calça Cross Requiem;CALÇAS E SAIAS;;sim;159.90;;
+BF-055;Blusa Midnight Melody;CAMISETAS E CAMISAS;;sim;109.90;;
+BF-056;Calça Wasteland Chains;CALÇAS E SAIAS;;sim;249.90;;
+BF-057;Calça Phantom Web;CALÇAS E SAIAS;;sim;249.90;;
+BF-058;Calça Crimson Riot;CALÇAS E SAIAS;;sim;259.90;;
+BF-059;Calça Raven Flare;CALÇAS E SAIAS;;sim;299.90;;
+BF-060;Jaqueta Infernal;MOLETONS E CASACOS;;sim;349.90;;
+BF-061;Manguito Ritual Sombrio;CINTOS E ACESSÓRIOS;;sim;24.90;;
+BF-062;Moletom Frost Rebellion;MOLETONS E CASACOS;;sim;279.90;;
+BF-063;Jaqueta Winter Rose;MOLETONS E CASACOS;;sim;334.90;;
+BF-064;Gorro Crucifix Y2K;CINTOS E ACESSÓRIOS;;sim;39.90;;
+BF-065;Moletom Eclipse Sombrio;MOLETONS E CASACOS;;sim;159.90;;
+BF-066;Suéter Olhos do Abismo;MOLETONS E CASACOS;;sim;159.90;;
+BF-067;Moletom Asas do Abismo;MOLETONS E CASACOS;;sim;169.90;;
+BF-068;Suéter Fragmentos do Caos;MOLETONS E CASACOS;;sim;149.90;;
+BF-069;Camiseta Correntes do Abismo;CAMISETAS E CAMISAS;;sim;89.90;;
+BF-070;Camiseta Ritual Noturno;CAMISETAS E CAMISAS;;sim;89.90;;
+BF-071;Camiseta Olhos da Escuridão;CAMISETAS E CAMISAS;;sim;89.90;;
+BF-072;Camiseta Sombras Eternas;CAMISETAS E CAMISAS;;sim;89.90;;
+BF-073;Camiseta Natureza Profana;CAMISETAS E CAMISAS;;sim;89.90;;
+BF-074;Camiseta Anjo Caído;CAMISETAS E CAMISAS;;sim;89.90;;
+BF-075;Camiseta Relíquias da Morte;CAMISETAS E CAMISAS;;sim;89.90;;
+BF-076;Camiseta Eclipse das Almas;CAMISETAS E CAMISAS;;sim;89.90;;
+BF-077;Camiseta Anjo das Trevas;CAMISETAS E CAMISAS;;sim;129.90;;
+BF-078;Camiseta Eclipse Sombrio;CAMISETAS E CAMISAS;;sim;109.90;;
+BF-079;Camiseta Anjo Caído Y2K;CAMISETAS E CAMISAS;;sim;49.90;;
+BF-080;Camiseta Asas da Redenção;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-081;Camiseta Catedral Antiga;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-082;Camiseta Nocturne;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-083;Camiseta Blue Rebellion;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-084;Camiseta Relíquia Urbana;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-085;Camiseta Serafim Azul;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-086;Camiseta Azure Ritual;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-087;Camiseta Violet Ashes;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-088;Camiseta Phantom Crest;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-089;Camiseta Grafite Rebelde;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-090;Camiseta Angel Dust;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-091;Camiseta Black Testament;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-092;Camiseta Winged Legacy;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-093;Camiseta Midnight Archive;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-094;Camiseta Concrete Wings;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-095;Camiseta Urban Cathedral;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-096;Camiseta Silver Requiem;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-097;Camiseta Electric Heritage;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-098;Camiseta Turquoise Riot;CAMISETAS E CAMISAS;;sim;79.90;;
+BF-099;Camisa Tokyo Noir;CAMISETAS E CAMISAS;;sim;89.90;;
+BF-100;Camiseta Centopeia Abissal;CAMISETAS E CAMISAS;;sim;69.90;;
+BF-101;Suéter Teia do Abismo;MOLETONS E CASACOS;;sim;159.90;;
+BF-102;Cinto Cruz Profana;CINTOS E ACESSÓRIOS;;sim;79.90;;
+BF-103;Cinto Herança Sombria;CINTOS E ACESSÓRIOS;;sim;79.90;;
+BF-104;Cinto Relíquia de Ferro;CINTOS E ACESSÓRIOS;;sim;79.90;;
+BF-105;Cinto Noite Imperial;CINTOS E ACESSÓRIOS;;sim;79.90;;
+BF-106;Cinto Insígnia Rebelde;CINTOS E ACESSÓRIOS;;sim;79.90;;
+BF-107;Cinto Brasão Esquecido;CINTOS E ACESSÓRIOS;;sim;79.90;;
+BF-108;Cinto Trono das Sombras;CINTOS E ACESSÓRIOS;;sim;79.90;;
+BF-109;Vestido Eclipse de Renda;VESTIDOS;;sim;169.92;;199.90
+BF-110;Vestido Nocturne de Babados;VESTIDOS;;sim;223.80;;263.29
+BF-111;Vestido Véu Sombrio;VESTIDOS;;sim;223.80;;263.29
+BF-112;Vestido Crepúsculo Gótico;VESTIDOS;;sim;223.80;;263.29
+BF-113;Vestido Corvo Imperial;VESTIDOS;;sim;223.80;;263.29
+BF-114;Vestido Eclipse Y2K;VESTIDOS;;sim;223.80;;263.29
+BF-115;Meia-Calça Gótica Cruz Noturna;CINTOS E ACESSÓRIOS;;sim;39.90;;46.94
+BF-116;Meia-Calça Véu Sombrio;CINTOS E ACESSÓRIOS;;sim;39.90;;46.94
+BF-117;Meia-Calça Eclipse Alternativo;CINTOS E ACESSÓRIOS;;sim;39.90;;46.94
+BF-118;Meia-Calça Ritual Urbano;CINTOS E ACESSÓRIOS;;sim;39.90;;46.94
+BF-119;Meia-Calça Dark Lace;CINTOS E ACESSÓRIOS;;sim;39.90;;46.94
+BF-120;Meia-Calça Noite Rebelde;CINTOS E ACESSÓRIOS;;sim;39.90;;46.94
+BF-121;Meia-Calça Lolita Underground;CINTOS E ACESSÓRIOS;;sim;39.90;;46.94
+BF-122;Bota Plataforma Sombra Negra;CALÇADOS;;sim;286.65;;337.24
+BF-123;Bota Punk Reino Unido Preta;CALÇADOS;;sim;251.73;;296.15
+BF-124;Bota Punk Reino Unido Branca;CALÇADOS;;sim;251.73;;296.15
+BF-125;Bota Combat Black Steel;CALÇADOS;;sim;439.60;;517.18
+BF-126;Bota Punk Correntes da Noite;CALÇADOS;;sim;220.08;;258.92
+BF-127;Bota Moto Rebel Black;CALÇADOS;;sim;311.20;;366.12
+BF-128;Saia Assimétrica Noite Eterna;CALÇAS E SAIAS;;sim;229.90;;270.47
+BF-130;Camisa Black Ritual;CAMISETAS E CAMISAS;;sim;203.75;;239.71
+BF-131;Camisa Shadow Scripture;CAMISETAS E CAMISAS;;sim;203.75;;239.71
+BF-132;Camisa Gothic Testament;CAMISETAS E CAMISAS;;sim;203.75;;239.71
+BF-133;Camisa Fallen Angel;CAMISETAS E CAMISAS;;sim;203.75;;239.71
+BF-134;Camisa Crimson Cross;CAMISETAS E CAMISAS;;sim;203.75;;239.71
+BF-135;Camisa Silent Requiem;CAMISETAS E CAMISAS;;sim;203.75;;239.71
+BF-136;Camisa Scarlet Rebellion;CAMISETAS E CAMISAS;;sim;203.75;;239.71
+BF-138;Suéter Ossos da Meia-Noite;MOLETONS E CASACOS;october-drop;sim;159.90;;
+BF-139;Tênis Ivory Rebellion;CALÇADOS;october-drop;sim;199.90;;
+BF-140;Camisa Tokyo Harness Branca;CAMISETAS E CAMISAS;october-drop;sim;149.90;;179.90
+BF-141;Conjunto Tokyo Harness Branco;CAMISETAS E CAMISAS;october-drop;sim;249.90;;289.90
+BF-142;Calça Cargo Nocturne Strap;CALÇAS E SAIAS;october-drop;sim;189.90;;229.90
+BF-143;Camisa Tokyo Harness Preta;CAMISETAS E CAMISAS;october-drop;sim;159.90;;189.90
+BF-144;Conjunto Tokyo Harness Preto;CAMISETAS E CAMISAS;october-drop;sim;249.90;;289.90
+BF-145;Vestido Eclipse da Bruxa;VESTIDOS;october-drop;sim;249.90;;
+BF-146;Kit Trindade Sombria — 3 Camisetas;CAMISETAS E CAMISAS;october-drop;sim;199.90;;
+BF-147;Bota Plataforma Estelar Preta;CALÇADOS;october-drop;sim;299.90;;
+BF-148;Corset Dark Romance;CAMISETAS E CAMISAS;october-drop;sim;159.90;;
+BF-149;Regata Gothic Cross;CAMISETAS E CAMISAS;october-drop;sim;179.90;;
+BF-150;Corset Midnight Crucifix;CAMISETAS E CAMISAS;october-drop;sim;199.90;;
+BF-151;Top Fallen Angel Y2K;CAMISETAS E CAMISAS;october-drop;sim;49.90;;
+BF-152;Meia-Calça Chaos Web Punk;ACESSÓRIOS;october-drop;sim;39.90;;
+BF-153;Vestido Midnight Siren;VESTIDOS;october-drop;sim;129.90;;
+BF-154;Cinto Corset Dark Lace;CINTOS;october-drop;sim;29.90;;
+BF-155;Top Gothic White Angel;CAMISETAS E CAMISAS;october-drop;sim;139.90;;
+BF-156;Top Midnight Gothic;CAMISETAS E CAMISAS;october-drop;sim;139.90;;
+BF-157;Top Dark Requiem Y2K;CAMISETAS E CAMISAS;october-drop;sim;49.90;;
+BF-158;Corset Crimson Ritual;CAMISETAS E CAMISAS;october-drop;sim;159.90;;
+BF-159;Corset Dark Cathedral;CAMISETAS E CAMISAS;october-drop;sim;129.90;;
+BF-160;Corset Black Widow;CAMISETAS E CAMISAS;october-drop;sim;149.90;;
+BF-161;Top Crimson Star Punk;CAMISETAS E CAMISAS;october-drop;sim;129.90;;
+BF-162;Camiseta Fallen Seraph Black;CAMISETAS E CAMISAS;october-drop;sim;59.90;;
+BF-163;Camiseta Fallen Seraph Ivory;CAMISETAS E CAMISAS;october-drop;sim;59.90;;
+BF-164;Baby Tee Skull Bloom Black;CAMISETAS E CAMISAS;october-drop;sim;49.90;;
+BF-165;Baby Tee Skull Bloom White;CAMISETAS E CAMISAS;october-drop;sim;49.90;;
+BF-AN-001;Regata Dark Duality Y2K;REGATAS;anime-district;nao;89.90;;
+BF-AN-002;Brincos Ronin Triple;JOIAS E BIJUTERIAS;anime-district;nao;59.90;;
+BF-AN-003;Camiseta Hunter Manga Noir;CAMISETAS E CAMISAS;anime-district;nao;79.90;;
+BF-AN-004;Camiseta Hunter Gon Vintage;CAMISETAS E CAMISAS;anime-district;nao;79.90;;
+BF-AN-005;Camiseta Hunter Eclipse Blue;CAMISETAS E CAMISAS;anime-district;nao;79.90;;
+BF-AN-006;Camiseta Hunter Retro Panels;CAMISETAS E CAMISAS;anime-district;nao;79.90;;
+BF-AN-007;Camiseta Hunter Manga Frames;CAMISETAS E CAMISAS;anime-district;nao;79.90;;
+BF-AN-008;Camiseta Hunter Phantom Violet;CAMISETAS E CAMISAS;anime-district;nao;79.90;;
+BF-AN-009;Camiseta Hunter Mystic Eye;CAMISETAS E CAMISAS;anime-district;nao;79.90;;
+BF-AN-010;Camiseta Hunter Pop Art;CAMISETAS E CAMISAS;anime-district;nao;79.90;;
+BF-AN-011;Camiseta Hunter Street Orange;CAMISETAS E CAMISAS;anime-district;nao;79.90;;
+BF-AN-012;Camiseta Hunter Shadow Duo;CAMISETAS E CAMISAS;anime-district;nao;79.90;;
+BF-AN-013;Camiseta Hunter Silent Gaze;CAMISETAS E CAMISAS;anime-district;nao;79.90;;
+BF-AN-014;Camiseta Hunter Dark Scene;CAMISETAS E CAMISAS;anime-district;nao;79.90;;
+BF-AN-015;Camiseta Hunter Violet Echo;CAMISETAS E CAMISAS;anime-district;nao;79.90;;
+BF-AN-016;Camiseta Hunter Electric Blue;CAMISETAS E CAMISAS;anime-district;nao;79.90;;
+BF-AN-017;Caneta Katana Névoa Azul;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-018;Caneta Katana Relâmpago Dourado;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-019;Caneta Katana Caçador Verde;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-020;Caneta Katana Chama Carmesim;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-021;Caneta Katana Coração Rosa;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-022;Caneta Katana Borboleta Violeta;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-023;Caneta Katana Água Silenciosa;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-024;Caneta Katana Som Prateado;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-025;Caneta Katana Caçador Esmeralda;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-026;Caneta Katana Fera Prateada;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-027;Caneta Katana Serpente Sombria;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-028;Caneta Katana Jornada do Caçador;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-029;Caneta Katana Duelo Elemental;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-030;Caneta Katana Lâmina Noturna;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-031;Caneta Katana Flor Noturna;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-032;Caneta Katana Marca Carmesim;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-033;Caneta Katana Instinto Selvagem;PAPELARIA;anime-district;nao;34.90;;
+BF-AN-034;Mini Figura L Lawliet;FIGURAS E COLECIONÁVEIS;anime-district;nao;49.90;;
+BF-AN-035;Mini Figura Misa Amane;FIGURAS E COLECIONÁVEIS;anime-district;nao;49.90;;
+BF-AN-036;Mini Figura Ryuk;FIGURAS E COLECIONÁVEIS;anime-district;nao;49.90;;
+BF-AN-037;Mini Figura Light Yagami;FIGURAS E COLECIONÁVEIS;anime-district;nao;49.90;;
+BF-AN-038;Mini Figura Bulbasaur;FIGURAS E COLECIONÁVEIS;anime-district;nao;109.90;;
+BF-AN-039;Laço Borboleta Shinobu;ACESSÓRIOS DE CABELO;anime-district;nao;49.90;;
+BF-AN-040;Figura Chainsaw Man Denji Sentado;FIGURAS E COLECIONÁVEIS;anime-district;nao;109.90;;
+BF-AN-041;Figura Chainsaw Man Denji Sentado Box;FIGURAS E COLECIONÁVEIS;anime-district;nao;139.90;;
+BF-AN-042;Figura Chainsaw Man Berserker Box;FIGURAS E COLECIONÁVEIS;anime-district;nao;179.90;;
+BF-AN-043;Figura Chainsaw Man Berserker;FIGURAS E COLECIONÁVEIS;anime-district;nao;159.90;;
+BF-AN-044;Figura Chainsaw Man Dual Blades Box;FIGURAS E COLECIONÁVEIS;anime-district;nao;149.90;;
+BF-AN-045;Figura Chainsaw Man Dual Blades;FIGURAS E COLECIONÁVEIS;anime-district;nao;129.90;;
+BF-AN-046;Mini Figura Hollow Knight — Cavaleiro Sombrio;FIGURAS E COLECIONÁVEIS;anime-district;nao;89.90;;
+BF-AN-047;Mousepad Anime District Neon Cosmos;MOUSEPADS;anime-district;nao;54.90;;
+BF-AN-048;Mousepad Anime District Manga Eclipse;MOUSEPADS;anime-district;nao;54.90;;
+BF-AN-049;Mousepad Anime District Hypnotic Eyes;MOUSEPADS;anime-district;nao;54.90;;
+BF-AN-050;Mousepad Anime District Crimson Shadow;MOUSEPADS;anime-district;nao;54.90;;
+BF-AN-051;Mousepad Anime District Black Impact;MOUSEPADS;anime-district;nao;54.90;;
+BF-AN-052;Mousepad Anime District Grey Chapters;MOUSEPADS;anime-district;nao;54.90;;
+BF-AN-053;Mousepad Anime District Pastel Panels;MOUSEPADS;anime-district;nao;54.90;;
+BF-AN-054;Mousepad Anime District Electric Pop;MOUSEPADS;anime-district;nao;54.90;;
+BF-AN-055;Mousepad Anime District Red Phantom;MOUSEPADS;anime-district;nao;54.90;;
+BF-AN-056;Mousepad Anime District Crimson Rush;MOUSEPADS;anime-district;nao;54.90;;
+BF-AN-057;Mousepad Anime District Monochrome Motion;MOUSEPADS;anime-district;nao;54.90;;
+BF-AN-058;Mousepad Anime District Dark Rebellion;MOUSEPADS;anime-district;nao;54.90;;
+BF-AN-059;Mousepad Anime District Orange Manga;MOUSEPADS;anime-district;nao;54.90;;
+BF-AN-060;Mousepad Anime District Inkstorm;MOUSEPADS;anime-district;nao;54.90;;
+BF-AN-061;Mousepad Anime District Emerald Chaos;MOUSEPADS;anime-district;nao;54.90;;
+BF-AN-062;Chaveiro Kirby Sleepy;CHAVEIROS;anime-district;nao;19.90;;
+BF-AN-063;Chaveiro Kirby Star Rider;CHAVEIROS;anime-district;nao;19.90;;
+BF-AN-064;Chaveiro Kirby Chef;CHAVEIROS;anime-district;nao;19.90;;
+BF-AN-065;Chaveiro Kirby Cloud Dash;CHAVEIROS;anime-district;nao;19.90;;
+BF-AN-066;Chaveiro Kirby Apple;CHAVEIROS;anime-district;nao;19.90;;
+BF-AN-067;Chaveiro Kirby Classic;CHAVEIROS;anime-district;nao;19.90;;
+BF-AN-068;Pantufas Gengar Shadow;PANTUFAS;anime-district;nao;129.90;;
+BF-AN-069;Bolsa Hatsune Miku Kawaii;BOLSAS E MOCHILAS;anime-district;nao;109.90;;
+BF-AN-070;Pelúcia Pochita Chainsaw Man;PELÚCIAS;anime-district;nao;89.90;;
+BF-AN-071;Brincos Kurapika Scarlet Chain;JOIAS E BIJUTERIAS;anime-district;nao;34.90;;
+BF-AN-072;Porta-Moedas Gama-chan Naruto;PORTA-MOEDAS;anime-district;nao;39.90;;
+BF-AN-073;Anel Kaneki Dark Thorn;JOIAS E BIJUTERIAS;anime-district;nao;34.90;;
+BF-AN-074;Colar L Lawliet Death Note;JOIAS E BIJUTERIAS;anime-district;nao;19.90;;
+BF-AN-075;Moletom Luffy Gear 5 Shadow Black;MOLETONS;anime-district;nao;239.90;;
+BF-AN-076;Moletom Luffy Gear 5 White Awakening;MOLETONS;anime-district;nao;239.90;;
+BF-AN-077;Moletom Luffy Gear 5 Crimson;MOLETONS;anime-district;nao;239.90;;
+BF-AN-078;Moletom Luffy Gear 5 Ash Gray;MOLETONS;anime-district;nao;239.90;;
+BF-AN-079;Camiseta Higuruma Dark Justice;CAMISETAS E CAMISAS;anime-district;nao;99.90;;
+BF-AN-080;Camiseta Rengoku Flame Ash;CAMISETAS E CAMISAS;anime-district;nao;119.90;;
+BF-AN-081;Camiseta Akaza Upper Moon;CAMISETAS E CAMISAS;anime-district;nao;119.90;;
+BF-AN-082;Camiseta Tengen Uzui Sound Hashira;CAMISETAS E CAMISAS;anime-district;nao;119.90;;
+BF-AN-083;Camiseta Akaza Dark Moon;CAMISETAS E CAMISAS;anime-district;nao;119.90;;
+BF-AN-084;Camiseta Rengoku Eternal Flame;CAMISETAS E CAMISAS;anime-district;nao;119.90;;
+BF-AN-085;Camiseta Tanjiro Demon Slayer;CAMISETAS E CAMISAS;anime-district;nao;119.90;;
+BF-AN-086;Moletom Dark Blade Ivory;MOLETONS;anime-district;nao;149.90;;
+BF-AN-087;Moletom Dark Blade Obsidian;MOLETONS;anime-district;nao;149.90;;
+BF-AN-088;Moletom Dark Blade Midnight;MOLETONS;anime-district;nao;149.90;;
+BF-AN-089;Moletom Dark Blade Crimson;MOLETONS;anime-district;nao;149.90;;
+BF-AN-090;Moletom Spiderweb Ivory;MOLETONS;anime-district;nao;149.90;;
+BF-AN-091;Moletom Spiderweb Ash;MOLETONS;anime-district;nao;149.90;;
+BF-AN-092;Moletom Spiderweb Obsidian;MOLETONS;anime-district;nao;149.90;;
+BF-AN-093;Moletom Spiderweb Pink;MOLETONS;anime-district;nao;149.90;;
+BF-AN-094;Moletom California Teddy Sand;MOLETONS;anime-district;nao;159.90;;
+BF-AN-095;Moletom California Teddy Ivory;MOLETONS;anime-district;nao;159.90;;
+BF-AN-096;Moletom California Teddy Midnight;MOLETONS;anime-district;nao;159.90;;
+BF-AN-097;Moletom California Teddy Ocean;MOLETONS;anime-district;nao;159.90;;
+BF-AN-098;Moletom Tokyo Underground Onyx;MOLETONS;anime-district;nao;219.90;;
+BF-AN-099;Moletom Tokyo Underground Snow;MOLETONS;anime-district;nao;219.90;;
+BF-AN-100;Moletom Tokyo Underground Ash;MOLETONS;anime-district;nao;219.90;;
+BF-AN-101;Moletom Tokyo Underground Midnight;MOLETONS;anime-district;nao;219.90;;
+BF-AN-102;Moletom Tokyo Underground Mocha;MOLETONS;anime-district;nao;219.90;;
+BF-AN-103;Moletom Tokyo Underground Forest;MOLETONS;anime-district;nao;219.90;;
+BF-AN-104;Moletom Sakura Blossom Cream;MOLETONS;anime-district;nao;189.90;;
+BF-AN-105;Moletom Sakura Blossom Snow;MOLETONS;anime-district;nao;189.90;;
+BF-AN-106;Moletom Sakura Cherry Blossom White;MOLETONS;anime-district;nao;199.90;;
+BF-AN-107;Moletom Sakura Cherry Blossom Cream;MOLETONS;anime-district;nao;199.90;;
+BF-AN-108;Moletom Gothic Sigil Obsidian;MOLETONS;anime-district;nao;149.90;;
+BF-AN-109;Moletom Gothic Sigil Rose;MOLETONS;anime-district;nao;149.90;;
+BF-AN-110;Moletom Vinland Saga Thorfinn Red;MOLETONS;anime-district;nao;144.90;;
+BF-AN-111;Moletom Vinland Saga Nordic Portrait;MOLETONS;anime-district;nao;144.90;;
+BF-AN-112;Moletom Vinland Saga Warrior Legacy;MOLETONS;anime-district;nao;144.90;;
+BF-AN-113;Moletom Vinland Saga Manga Panels;MOLETONS;anime-district;nao;144.90;;
+BF-AN-114;Moletom Vinland Saga Nordic Shadows;MOLETONS;anime-district;nao;144.90;;
+BF-AN-115;Moletom Vinland Saga Viking Spirit;MOLETONS;anime-district;nao;144.90;;
+BF-AN-116;Moletom Vinland Saga Thorfinn Ink;MOLETONS;anime-district;nao;144.90;;
+BF-AN-117;Moletom Vinland Saga Crimson Sun;MOLETONS;anime-district;nao;144.90;;
+BF-AN-118;Moletom Vinland Saga Battle Sketch;MOLETONS;anime-district;nao;144.90;;
+BF-AN-119;Vestido Dark Siren Lace-Up;VESTIDOS;anime-district;nao;129.90;;
+BF-ORIG-001;Camiseta Oversized Whisker Cross;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-002;Camiseta Oversized Burning Eyes;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-003;Camiseta Oversized Shadow Scratch;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-004;Camiseta Oversized Tail Sigil;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-005;Camiseta Oversized Chain Ghost;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-006;Camiseta Oversized Night Ember;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-007;Camiseta Oversized Silent Fang;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-008;Camiseta Oversized Ninth Life;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-009;Camiseta Oversized Cathedral;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-010;Camiseta Oversized Phantom Trace;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-011;Camiseta Oversized Kuro Neko;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-012;Camiseta Oversized Oni Seal;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-013;Camiseta Oversized Crimson Ronin;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-014;Camiseta Oversized Shinigami;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-015;Camiseta Oversized Broken Katana;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-016;Camiseta Oversized Black Koi;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-017;Camiseta Oversized Moon Watcher;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-018;Camiseta Oversized Akane Requiem;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-019;Camiseta Oversized Shadow Yamato;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-020;Camiseta Oversized Crimson Miko;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-021;Camiseta Oversized Iron Oni;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-022;Camiseta Oversized Forged Ronin;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-023;Camiseta Oversized Twin Blades;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-024;Camiseta Oversized Cult Nocturne;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-025;Camiseta Oversized Against the Night;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-026;Camiseta Oversized Ember Script;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-027;Camiseta Oversized Paw Sigil;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-028;Camiseta Oversized Fallen Sakura;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-029;Camiseta Oversized Hannya Forge;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-030;Camiseta Oversized Crimson Shrine;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-031;Camiseta Oversized Lunar Chapel;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-032;Camiseta Oversized Twin Eclipse;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-033;Camiseta Oversized Gothic Torii;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-034;Camiseta Oversized Crimson Veil;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-035;Camiseta Oversized Broken Chain;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-036;Camiseta Oversized Hannya Cat;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-037;Camiseta Oversized Moonlit Sakura;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-038;Camiseta Oversized Sakura Hex;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-039;Camiseta Oversized Lantern Moon;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;
+BF-ORIG-040;Camiseta Oversized Gothic Revenant;CAMISETAS OVERSIZED;drop-original;sim;129.90;159.90;

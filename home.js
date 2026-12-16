@@ -7,6 +7,8 @@
 
   // ---------- 1. Banner ----------
   const hero = document.querySelector('[data-hero]');
+  // Slide da campanha (campanha.js): preenche os valores, ou sai do banner se a campanha estiver desligada.
+  if (hero) window.BFCampanha?.prepararBanner(hero);
   if (hero) {
     const slides = [...hero.querySelectorAll('.fx-slide')];
     const dots = [...hero.querySelectorAll('[data-go]')];
@@ -68,13 +70,27 @@
     }, { passive: true });
 
     show(0);
+    hero.dataset.ready = '1'; // carrossel montado (campanha.css deixa de forçar o 1º slide)
     setStopped(stopped);
   }
 
   // ---------- 2. Faixa do cupom ----------
   // Código e percentual vêm do cupom.js (o mesmo usado no carrinho). Sem cupom ativo, a faixa fica só com o gato.
   const strip = document.getElementById('faixaPromo');
-  if (strip) {
+  // Campanha ativa (campanha.js): a faixa mostra a campanha no lugar do cupom (cupons não acumulam com ela).
+  const campanha = window.BFCampanha?.info();
+  if (strip && campanha) {
+    strip.querySelector('[data-strip="cupom"]')?.remove();
+    const copy = strip.querySelector('[data-strip="campanha"]');
+    copy.hidden = false;
+    copy.querySelectorAll('[data-campanha-percent]').forEach(n => { n.textContent = campanha.percentual + '%'; });
+    copy.querySelectorAll('[data-campanha-nome]').forEach(n => { n.textContent = campanha.nome; });
+    copy.querySelectorAll('[data-campanha-frete]').forEach(n => { n.hidden = !campanha.freteGratis; });
+    copy.setAttribute('aria-label', `${campanha.nome}: ${campanha.percentual}% OFF em todo o site${campanha.freteGratis ? ' e frete grátis' : ''}. Ver produtos`);
+    strip.setAttribute('aria-label', 'Campanha ' + campanha.nome);
+    strip.classList.add('is-campaign');
+  } else if (strip) {
+    strip.querySelector('[data-strip="campanha"]')?.remove();
     const promo = window.BFPromo;
     const on = !!(promo && promo.active());
     strip.classList.toggle('is-empty', !on);
