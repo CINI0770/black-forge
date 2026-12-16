@@ -41,25 +41,28 @@
   <link rel="stylesheet" href="./legal.css">
   <link rel="stylesheet" href="./cupom.css?v=20261130">
   <link rel="stylesheet" href="./forge.css?v=20261206">
-  <script src="./cupom.js?v=20261130"></script>
+  <link rel="stylesheet" href="./campanha.css?v=20261216">
+  <script src="./campanha.js?v=20261216"></script>
+  <script src="./campanha-site.js?v=20261216"></script>
+  <script src="./cupom.js?v=20261216"></script>
   <!-- anime-catalogo.js continua carregado só para carrinhos e pedidos antigos; a linha não aparece na vitrine. -->
   <script src="./catalogo.js" defer></script>
   <script src="./anime-catalogo.js" defer></script>
   <script src="./drop-original.js?v=20261206" defer></script>
   <script src="./guia-tamanhos.js?v=20261206" defer></script>
   <script src="./descontinuados.js" defer></script>
-  <script src="./variacoes.js" defer></script>
+  <script src="./variacoes.js?v=20261216" defer></script>
   <script src="./estilos.js?v=20261130" defer></script>
-  <script src="./navbar-menu.js?v=20261205" defer></script>
+  <script src="./navbar-menu.js?v=20261216" defer></script>
   <script src="./selecao.js" defer></script>
-  <script src="./carrinho.js" defer></script>
+  <script src="./carrinho.js?v=20261216" defer></script>
   <script src="./script.js" defer></script>
-  <script src="./bf-featured.js?v=20261206" defer></script>
-  <script src="./drop.js?v=20261206" defer></script>
-  <script src="./home.js?v=20261130" defer></script>
+  <script src="./bf-featured.js?v=20261216" defer></script>
+  <script src="./drop.js?v=20261216" defer></script>
+  <script src="./home.js?v=20261216" defer></script>
   <script src="./site-footer.js?v=20261130" defer></script>
   <script src="./privacidade-pixel.js" defer></script>
-  <script src="./meta-eventos.js?v=20261119" defer></script>
+  <script src="./meta-eventos.js?v=20261216" defer></script>
   <script src="./gato.js?v=20261130" defer></script>
 </head>
 <body class="fx fx-home">
@@ -73,7 +76,32 @@
   <!-- 01 · BANNER (4 destaques) -->
   <section class="fx-hero" data-hero aria-roledescription="carrossel" aria-label="Destaques da Black Forge">
     <div class="fx-slides">
-      <div class="fx-slide is-active" role="group" aria-roledescription="slide" aria-label="1 de 4">
+      <!-- FECHA A FORJA: campanha de campanha.js (percentual e frete vêm de lá). Com a campanha desligada,
+           home.js (BFCampanha.prepararBanner) tira este slide e o banner volta aos 4 destaques normais. -->
+      <div class="fx-slide fx-slide--ff" role="group" aria-roledescription="slide" aria-label="1 de 5" data-campanha-slide>
+        <span class="ff-hero-chain ff-hero-chain--l" aria-hidden="true"></span>
+        <span class="ff-hero-chain ff-hero-chain--r" aria-hidden="true"></span>
+        <span class="ff-hero-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="ff-hero-grid">
+          <div class="ff-hero-title-wrap">
+            <p class="ff-hero-kicker"><span class="fx-star" aria-hidden="true"></span> CAMPANHA</p>
+            <h2 class="ff-hero-title"><span>Fecha</span><span class="ff-hero-a">a</span><span>Forja</span></h2>
+            <p class="ff-hero-line">Darkwear, punk e gótico.<br>O arsenal inteiro com desconto.</p>
+          </div>
+          <figure class="ff-hero-seal" aria-hidden="true">
+            <span class="ff-hero-halo"></span>
+            <img src="marca/blackforge-logo-oficial-560.png" srcset="marca/blackforge-logo-oficial-360.webp 360w, marca/blackforge-logo-oficial-560.webp 560w, marca/blackforge-logo-oficial-840.webp 840w" sizes="(max-width: 760px) 230px, 330px" alt="" width="330" height="330" fetchpriority="high" decoding="async">
+          </figure>
+          <div class="ff-hero-offer">
+            <p class="ff-hero-pct"><strong data-campanha-percent>45%</strong><span>OFF</span></p>
+            <p class="ff-hero-scope">EM TODO O SITE</p>
+            <p class="ff-hero-ship" data-campanha-frete><span class="fx-star" aria-hidden="true"></span>FRETE GRÁTIS<span class="fx-star" aria-hidden="true"></span></p>
+            <a class="fx-btn-forge ff-hero-cta" href="produtos.html#catalogSections">Explorar a liquidação <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="fx-slide is-active" role="group" aria-roledescription="slide" aria-label="2 de 5">
         <figure class="fx-slide-art fx-slide-art--l" aria-hidden="true">
           <picture>
             <source type="image/webp" srcset="img/home/hero-esquerda.webp 1x, img/home/hero-esquerda@2x.webp 2x">
@@ -94,7 +122,7 @@
         </div>
       </div>
 
-      <div class="fx-slide fx-slide--edit" role="group" aria-roledescription="slide" aria-label="2 de 4">
+      <div class="fx-slide fx-slide--edit" role="group" aria-roledescription="slide" aria-label="3 de 5">
         <figure class="fx-slide-art fx-slide-art--r" aria-hidden="true">
           <img data-src="BLACK_FORGE_HERO_PUNK.jpg" alt="" width="806" height="761" decoding="async">
         </figure>
@@ -106,7 +134,7 @@
         </div>
       </div>
 
-      <div class="fx-slide fx-slide--balcker" role="group" aria-roledescription="slide" aria-label="3 de 4">
+      <div class="fx-slide fx-slide--balcker" role="group" aria-roledescription="slide" aria-label="4 de 5">
         <span class="fx-bk-ring" aria-hidden="true"></span>
         <div class="fx-slide-center">
           <p class="fx-bk-kicker">BLACK FORGE PRESENTS · NOVA MARCA</p>
@@ -118,7 +146,7 @@
       </div>
 
       <!-- DROP ORIGINAL: mockups reais da coleção até a arte da campanha existir (drop.js → CAMPANHA) -->
-      <div class="fx-slide fx-slide--drop" role="group" aria-roledescription="slide" aria-label="4 de 4">
+      <div class="fx-slide fx-slide--drop" role="group" aria-roledescription="slide" aria-label="5 de 5">
         <div class="fx-drop-shirts" aria-hidden="true" data-drop-campaign-art>
           <img class="fx-drop-shirt fx-drop-shirt--front" data-src="imagens/campanha/drop-whisker-cross-frente.webp" alt="" width="550" height="709" decoding="async">
           <img class="fx-drop-shirt fx-drop-shirt--back" data-src="imagens/campanha/drop-shadow-scratch-costas.webp" alt="" width="675" height="811" decoding="async">
@@ -139,6 +167,7 @@
       <button type="button" data-go="1" aria-label="Mostrar destaque 2" aria-current="false"></button>
       <button type="button" data-go="2" aria-label="Mostrar destaque 3" aria-current="false"></button>
       <button type="button" data-go="3" aria-label="Mostrar destaque 4" aria-current="false"></button>
+      <button type="button" data-go="4" aria-label="Mostrar destaque 5" aria-current="false"></button>
       <button type="button" class="fx-hero-pause" aria-label="Pausar troca automática" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="fx-ico-pause" d="M3.5 2.5v7M8.5 2.5v7"/><path class="fx-ico-play" d="M3.5 2.2l6 3.8-6 3.8z"/></svg></button>
     </div>
     <span class="bf-eyes" aria-hidden="true"><i class="bf-eye"></i><i class="bf-eye"></i></span>
@@ -179,6 +208,11 @@
     <figure class="fx-strip-tail" aria-hidden="true">
       <img src="img/home/faixa-cauda.webp" srcset="img/home/faixa-cauda.webp 1x, img/home/faixa-cauda@2x.webp 2x" alt="" width="370" height="71" loading="lazy" decoding="async">
     </figure>
+    <a class="fx-strip-copy ff-strip-copy" data-strip="campanha" href="produtos.html#catalogSections" hidden>
+      <p class="fx-strip-big"><span data-campanha-percent>45%</span> <img class="fx-strip-brush" src="img/home/off.svg" alt="OFF" width="89" height="42"></p>
+      <span class="fx-star" aria-hidden="true"></span>
+      <p class="fx-strip-small"><b data-campanha-nome>FECHA A FORJA</b><br>EM TODO O SITE<span data-campanha-frete> · FRETE GRÁTIS</span></p>
+    </a>
     <button class="fx-paw-btn" type="button" aria-label="Seguir as pegadas do gato"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5.4" cy="10.2" rx="2" ry="2.6"/><ellipse cx="9.4" cy="5.9" rx="2" ry="2.7"/><ellipse cx="14.6" cy="5.9" rx="2" ry="2.7"/><ellipse cx="18.6" cy="10.2" rx="2" ry="2.6"/></svg></button>
   </section>
 

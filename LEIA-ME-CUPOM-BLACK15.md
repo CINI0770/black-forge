@@ -2,6 +2,8 @@
 
 A Black Friday acabou e o BLACK5 foi encerrado. O cupom vigente é o **BLACK15**.
 
+> **16/12/2026:** enquanto a campanha FECHA A FORJA estiver ligada (`campanha.js`), o BLACK15 fica fora do ar (sem desconto duplo) e volta sozinho quando ela for desligada. Veja `LEIA-ME-FECHA-A-FORJA.md`.
+
 | Regra | Valor |
 |---|---|
 | Código | `BLACK15` |

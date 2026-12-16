@@ -15,30 +15,21 @@
   const track = (name, params, eventID) => typeof window.blackForgeMetaTrack === 'function' &&
     window.blackForgeMetaTrack(name, params, eventID ? { eventID } : {});
   const round = n => Math.round(Number(n) * 100) / 100;
-  // Preço exibido ao cliente: aplica a Black Friday somente se o servidor a confirmou.
-  const shownPrice = price => {
-    const bf = window.BFBlackFriday;
-    return round(bf && typeof bf.price === 'function' ? bf.price(price) : price);
-  };
+  // Preço exibido ao cliente: com a campanha (campanha.js) ativa, o preço com desconto.
+  const shownPrice = (product, price) => round(window.BFCampanha ? window.BFCampanha.preco(product, price).final : price);
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2));
 
   // ---------- ViewContent ----------
   let lastViewed = '';
-  // Espera a confirmação da campanha (Black Friday) para enviar o preço exibido, no máximo 3 s.
-  const campaignReady = () => Promise.race([
-    Promise.resolve(window.BFBlackFriday && window.BFBlackFriday.ready).catch(() => {}),
-    new Promise(r => setTimeout(r, 3000))
-  ]);
   async function viewContent() {
     if (!document.getElementById('produto')) return;
-    await campaignReady();
     const id = decodeURIComponent(location.hash.slice(1)).trim().toUpperCase();
     const p = byId(id);
     if (!p || p.active !== true || p.discontinued || p.placeholder || !(Number(p.price) > 0)) return;
     if (lastViewed === p.id) return;
     const sent = track('ViewContent', {
       content_ids: [p.id], content_type: 'product', content_name: p.name,
-      content_category: p.category, value: shownPrice(p.price), currency: 'BRL'
+      content_category: p.category, value: shownPrice(p, p.price), currency: 'BRL'
     }, 'vc-' + uid());
     if (sent) lastViewed = p.id;
   }
@@ -52,7 +43,7 @@
     if (!p) return;
     const check = window.BlackForgeVariants?.validate(p, { qty: 1, size: d.size || '', color: d.color || '', model: d.model || '' });
     if (!check || !check.valid) return;
-    const price = shownPrice(check.unitPrice);
+    const price = round(check.finalPrice ?? shownPrice(p, check.unitPrice));
     track('AddToCart', {
       content_ids: [p.id], content_type: 'product', content_name: p.name,
       contents: [{ id: p.id, quantity: 1, item_price: price }],

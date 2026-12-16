@@ -108,9 +108,12 @@ function mostrarProduto() {
 	// Bloco de preço: preço atual + preço antigo (promoção) + "pagamento seguro"
 	const precos = el("div", "produto-precos");
 	const preco = el("strong", "produto-preco", money(produto.price));
-	// Preço original cadastrado (riscado) + selo com o percentual real do desconto.
+	// Campanha (campanha-site.js): preço anterior verdadeiro riscado + preço com desconto + selos.
+	// Durante ela, o "de" da coleção (compareAtPrice) não aparece: um único desconto por vez.
+	const campanhaPreco = window.BFCampanha?.bloco(produto, undefined, { large: true });
 	const precoOriginal = Number(produto.compareAtPrice);
-	if (precoOriginal > Number(produto.price)) {
+	if (campanhaPreco) precos.append(campanhaPreco.el);
+	else if (precoOriginal > Number(produto.price)) {
 		const antes = el("s", "produto-preco-original", money(precoOriginal));
 		antes.setAttribute("aria-label", "Preço original " + money(precoOriginal));
 		precos.append(antes, preco, el("span", "produto-selo-off", Math.round((1 - Number(produto.price) / precoOriginal) * 100) + "% OFF"));
@@ -118,8 +121,11 @@ function mostrarProduto() {
 
 	precos.append(el("span", "produto-parcela", "PAGAMENTO SEGURO"));
 	info.append(precos);
-	const cupomPreco = window.BFPromo?.decorate(info, produto.price,
+	const cupomPreco = campanhaPreco ? null : window.BFPromo?.decorate(info, produto.price,
 		{ variable: Array.isArray(produto.variantPrices) && produto.variantPrices.length > 0 });
+	if (campanhaPreco && Array.isArray(produto.variantPrices) && produto.variantPrices.length)
+		info.append(el("small", "ff-variable", "Valores conforme o modelo selecionado."));
+	window.BFCampanha?.jsonLd(produto);
 
 	if (produto.description) info.append(el("p", "produto-descricao", produto.description));
 	if (ehDrop) info.append(el("p", "produto-modelagem", "Modelagem oversized · Coleção DROP ORIGINAL"));
@@ -193,6 +199,7 @@ function mostrarProduto() {
 			const selectedPrice = i >= 0 ? produto.variantPrices[i] : produto.price;
 			preco.textContent = money(selectedPrice);
 			cupomPreco?.update(selectedPrice);
+			campanhaPreco?.update(selectedPrice);
 		}
 		saveOptions();
 	});
@@ -277,7 +284,9 @@ function mostrarProduto() {
 	// Vantagens da loja
 	const vantagens = el("ul", "produto-vantagens");
 	const promo = window.BFPromo;
-	if (promo?.active()) vantagens.append(el("li", "", `Use ${promo.code}: ${promo.percent}% OFF nas peças (frete à parte)`));
+	const campanha = window.BFCampanha?.info();
+	if (campanha) vantagens.append(el("li", "", `${campanha.nome}: ${campanha.percentual}% OFF já aplicado no preço${campanha.freteGratis ? " e frete grátis" : ""}`));
+	else if (promo?.active()) vantagens.append(el("li", "", `Use ${promo.code}: ${promo.percent}% OFF nas peças (frete à parte)`));
 	vantagens.append(el("li", "", "Pagamento seguro ao finalizar o pedido"),
 		el("li", "", "Confira as fotos e opções antes de comprar"));
 	info.append(vantagens);

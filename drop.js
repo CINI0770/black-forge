@@ -32,7 +32,16 @@
   const aVenda = itens.filter(available).length;
 
   // Preço real da coleção (riscado + promocional + selo) e aviso honesto quando ainda não há modelos à venda.
+  // Campanha (campanha.js): o preço anterior é o praticado (R$ 129,90), não o "de" da coleção.
+  const exemplo = itens.find(available);
+  const campanha = exemplo && window.BFCampanha ? window.BFCampanha.preco(exemplo) : null;
   document.querySelectorAll('[data-drop-price]').forEach(n => {
+    if (campanha && campanha.emCampanha) {
+      const s = el('s', '', money(campanha.regular)); s.setAttribute('aria-label', 'Preço anterior ' + money(campanha.regular));
+      n.replaceChildren(s, document.createTextNode(' '), el('strong', '', money(campanha.final)), document.createTextNode(' '),
+        el('span', 'fx-drop-off', '−' + campanha.percentual + '%'), document.createTextNode(' '), el('span', 'ff-tag', window.BFCampanha.info().nome));
+      return;
+    }
     const s = el('s', '', money(D.info.precoOriginal)); s.setAttribute('aria-label', 'Preço original ' + money(D.info.precoOriginal));
     n.replaceChildren(s, document.createTextNode(' '), el('strong', '', money(D.info.preco)), document.createTextNode(' '), el('span', 'fx-drop-off', off + '% OFF'));
   });

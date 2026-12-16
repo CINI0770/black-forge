@@ -65,7 +65,14 @@ window.BlackForgeVariants = (() => {
       if (!Number.isFinite(unitPrice) || unitPrice <= 0)
         return {valid:false, reason:"Preço de opção indisponível."};
     }
-    return {valid:true, choice, unitPrice};
+    // Campanha (campanha.js, mesmo arquivo do servidor): unitPrice = preço praticado (antes do desconto),
+    // finalPrice = preço com o desconto da campanha. Sem campanha, os dois são iguais.
+    const C = window.BLACK_FORGE_CAMPANHA;
+    if (C) {
+      const r = C.preco(product, unitPrice);
+      return {valid:true, choice, unitPrice:r.regular, finalPrice:r.final, campaign:r.emCampanha};
+    }
+    return {valid:true, choice, unitPrice, finalPrice:unitPrice, campaign:false};
   }
   return {names, variantsAreColors, mirroredModel, normalize, validate};
 })();
