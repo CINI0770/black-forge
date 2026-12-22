@@ -54,6 +54,7 @@ ${faixaCupom}
       <li class="fx-nav-item"><a class="fx-nav-link fx-nav-drop" href="drop-original.html" data-nav="drop">Drop Original</a></li>
       <li class="fx-nav-item"><a class="fx-nav-link" href="produtos.html?ordem=novos#catalogSections" data-nav="novos">Novidades</a></li>
       ${estilosMenu.map(itemEstilo).join("")}
+      <li class="fx-nav-item"><a class="fx-nav-link" href="tarot.html" data-nav="tarot">Tarot</a></li>
       <li class="fx-nav-item"><a class="fx-nav-link fx-nav-balcker" href="balcker.html" data-nav="balcker">BALCKER</a></li>
     </ul>
   </nav>
@@ -130,6 +131,7 @@ ${faixaCupom}
 		if (pagina === "produtos") atual = params.get("estilo") || (params.get("ordem") === "novos" ? "novos" : null);
 		if (pagina === "balcker") atual = "balcker";
 		if (pagina === "drop-original") atual = "drop";
+		if (pagina === "tarot") atual = "tarot";
 		if (!atual) return;
 		const link = document.querySelector(`.fx-nav a[data-nav="${atual}"]`);
 		if (link) link.setAttribute("aria-current", "page");
