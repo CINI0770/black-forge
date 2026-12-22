@@ -1,0 +1,35 @@
+/* BLACK FORGE — página de tarot (tarot.html). Usa os tokens de forge.css. */
+.tarot .announcement{display:none!important} /* a faixa anuncia desconto e frete que não valem para este produto */
+.tarot .bf-cookie-link{display:none} /* esta página não carrega o Pixel */
+.tarot svg{stroke:none}
+.tarot :is(.fx-header,.fx-btn-forge,.search-panel) svg{stroke:currentColor}
+.tr-w{max-width:1180px;margin:0 auto}
+.tr-hero{position:relative;overflow:hidden;border-bottom:1px solid var(--fx-line);background:radial-gradient(60% 90% at 74% 50%,rgba(166,25,36,.42),transparent 70%),linear-gradient(180deg,#0b0808,#090909)}
+.tr-hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;max-width:1180px;margin:0 auto;padding:clamp(44px,6vw,84px) var(--fx-pad)}
+.tr-hero h1{font-size:clamp(35px,5.3vw,68px)}
+.tr-lead{margin:22px 0 30px;max-width:26em;font:italic 500 clamp(21px,2vw,26px)/1.35 var(--fx-serif)}
+.tr-nota{margin:22px 0 0;max-width:46em;font-size:14px;line-height:1.6;color:var(--fx-stone)}
+.tr-cta{min-height:52px;white-space:nowrap}
+.tr-leque{display:flex;justify-content:center}
+.tr-leque>svg{width:min(38%,215px);height:auto;display:block;filter:drop-shadow(0 18px 30px #000)}
+.tr-leque>svg:nth-child(1){transform:rotate(-10deg) translate(16%,5%)}.tr-leque>svg:nth-child(2){position:relative;z-index:1}.tr-leque>svg:nth-child(3){transform:rotate(10deg) translate(-16%,5%)}
+.tr-mesa{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(26px,5vw,64px);align-items:center;max-width:860px;margin:36px auto 0}
+#trCarta svg{width:100%;height:auto;display:block}#trCarta.v{animation:trV .45s ease-out}@keyframes trV{from{transform:rotateY(80deg)}to{transform:none}}
+#trTexto{min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:12px;margin-bottom:20px;font-size:17px;line-height:1.6}
+#trTexto :is(h3,p){margin:0}#trTexto h3,.tr-telas h3{font:600 24px/1.2 var(--fx-display)}#trTexto .k{color:var(--fx-red-hi);font-weight:600}
+#trTexto .q{padding-top:14px;border-top:1px solid var(--fx-line-2);font:italic 600 23px/1.35 var(--fx-serif)}
+.tarot .fx-btn{min-height:52px;font-size:13px;letter-spacing:.14em;cursor:pointer}
+.tr-telas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:36px}.tr-telas figure{margin:0;min-width:0}
+.tr-telas img{display:block;width:100%;height:auto;border:1px solid var(--fx-line-2)}.tr-telas h3{margin:18px 0 6px;font-size:19px}.tr-telas p{margin:0;color:var(--fx-stone);line-height:1.6;font-size:16px}
+.tr-compra{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:start;font-size:17px;line-height:1.6}
+.tr-compra ul{margin:26px 0;padding:0;list-style:none;display:grid;gap:12px}.tr-compra li{position:relative;padding-left:28px}
+.tr-compra li:before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;background:var(--fx-red-hi);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.tr-preco{padding:clamp(24px,4vw,40px);border:1px solid var(--fx-red);background:linear-gradient(180deg,#1b0a0c,#0d0909)}.tr-preco p{margin:0 0 12px;color:var(--fx-stone);font-size:16px}
+.tr-preco strong{display:block;margin:4px 0 22px;font:600 clamp(46px,6vw,66px)/1 var(--fx-serif);color:var(--fx-bone)}.tr-preco .fx-btn{width:100%;margin-bottom:18px}
+#trAviso{padding:12px;border:1px solid var(--fx-red-hi);color:var(--fx-bone)}.tr-preco .tr-fora{margin:0;font-size:14px}
+.tr-faq{display:grid;grid-template-columns:.75fr 1.25fr;gap:40px}.tr-faq details{border-top:1px solid var(--fx-line-2)}.tr-faq details:last-child{border-bottom:1px solid var(--fx-line-2)}
+.tr-faq summary{cursor:pointer;padding:18px 0;font:600 18px/1.35 var(--fx-text)}.tr-faq summary::marker{color:var(--fx-red-hi)}.tr-faq details p{margin:0;padding:0 0 20px;max-width:42em;color:var(--fx-stone);font-size:16px;line-height:1.65}
+@media(max-width:860px){.tr-telas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}.tr-telas figure{flex:0 0 min(74%,280px);scroll-snap-align:start}}
+@media(max-width:760px){.tr-hero-in,.tr-compra,.tr-faq{grid-template-columns:minmax(0,1fr)}.tr-hero-in{gap:34px}.tr-cta{padding:0 26px;letter-spacing:.12em}}
+@media(max-width:640px){.tr-mesa{grid-template-columns:minmax(0,1fr)}#trCarta{width:190px;margin:auto}#trTexto{min-height:0}.tarot .fx-orn{letter-spacing:.14em;gap:12px}}
+@media(prefers-reduced-motion:reduce){#trCarta.v{animation:none}}
