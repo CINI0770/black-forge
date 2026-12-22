@@ -1,47 +1,124 @@
 "use strict";
-// BLACK FORGE — página de tarot: amostra de cartas e compra do Meu Ano em Cartas 2027.
-// Preço e liberação são do servidor (digital.js no black-forge-pagamentos). Aqui só abrimos o checkout.
+// BLACK FORGE — página de tarot: arcano pessoal, tiragem de três cartas e compra do Meu Ano em Cartas 2027.
+// Preço, prazo da oferta e liberação são do servidor (digital.js no black-forge-pagamentos).
+// O nome e a data ficam só neste aparelho: não são enviados, guardados nem repassados ao Pixel.
 (() => {
   const API = "https://black-forge-pagamentos.onrender.com";
-  const $ = id => document.getElementById(id);
-  const CARTAS = [{"nome": "O Louco", "chaves": "começo, leveza, curiosidade, confiança", "texto": "Uma pipa só sobe porque alguém topou correr com ela sem saber se o vento viria. O Louco tem esse gosto por começar com pouca bagagem e muita curiosidade. Olhe o terreno antes de correr, mas não espere garantias para sair do lugar.", "perg": "O que eu começaria se pudesse ser principiante sem vergonha?", "svg": "<svg viewBox=\"0 0 120 200\" aria-hidden=\"true\" focusable=\"false\"><rect x=\".75\" y=\".75\" width=\"118.5\" height=\"198.5\" rx=\"8\" fill=\"#fff\" stroke=\"#120D0D\" stroke-width=\"1.5\"/><g font-size=\"13\" font-weight=\"800\" fill=\"#120D0D\" font-family=\"Cinzel,Georgia,serif\"><text x=\"60\" y=\"16.5\" text-anchor=\"middle\">0<\/text><\/g><svg x=\"8\" y=\"23\" width=\"104\" height=\"169\" viewBox=\"0 0 104 166\" preserveAspectRatio=\"xMidYMid slice\" overflow=\"hidden\"><rect x=\"-2\" y=\"-4\" width=\"108\" height=\"174\" fill=\"#A39C94\" /><circle cx=\"52\" cy=\"190\" r=\"76\" fill=\"#4A4340\" /><path d=\"M0 166A30 30 0 0 1 30 136V166Z\" fill=\"#7A111B\" /><path d=\"M58 12V50L32 44Z\" fill=\"#CF2F3A\" /><path d=\"M58 12L84 44L58 50Z\" fill=\"#FBF7F0\" /><path d=\"M32 44L58 50V96Z\" fill=\"#D9CC8A\" /><path d=\"M84 44L58 50V96Z\" fill=\"#7A111B\" /><path d=\"M58 96C74 112 34 112 44 138\" fill=\"none\" stroke=\"#120D0D\" stroke-width=\"1.8\" /><g transform=\"translate(63 107) rotate(20) scale(1)\"><path d=\"M-6-4L6 4V-4L-6 4Z\" fill=\"#CF2F3A\" /><\/g><g transform=\"translate(47 116) rotate(-20) scale(1)\"><path d=\"M-6-4L6 4V-4L-6 4Z\" fill=\"#D9C8B6\" /><\/g><\/svg><\/svg>"}, {"nome": "A Imperatriz", "chaves": "cuidado, fertilidade, prazer, criação", "texto": "Um mamão aberto tem sementes para um quintal inteiro, e nenhuma delas brota no mesmo dia. A Imperatriz fala da abundância que nasce de cuidado repetido: comida feita com calma, corpo descansado, ideia regada. Prazer também é parte do trabalho.", "perg": "De que cuidado simples o meu corpo está sentindo falta?", "svg": "<svg viewBox=\"0 0 120 200\" aria-hidden=\"true\" focusable=\"false\"><rect x=\".75\" y=\".75\" width=\"118.5\" height=\"198.5\" rx=\"8\" fill=\"#fff\" stroke=\"#120D0D\" stroke-width=\"1.5\"/><g font-size=\"13\" font-weight=\"800\" fill=\"#120D0D\" font-family=\"Cinzel,Georgia,serif\"><text x=\"60\" y=\"16.5\" text-anchor=\"middle\">III<\/text><\/g><svg x=\"8\" y=\"23\" width=\"104\" height=\"169\" viewBox=\"0 0 104 166\" preserveAspectRatio=\"xMidYMid slice\" overflow=\"hidden\"><rect x=\"-2\" y=\"-4\" width=\"108\" height=\"174\" fill=\"#4A4340\" /><path d=\"M0 0H40A40 40 0 0 1 0 40Z\" fill=\"#7A111B\" /><path d=\"M104 166H64A40 40 0 0 1 104 126Z\" fill=\"#7A111B\" /><path d=\"M52 10C80 38 94 76 86 112C80 142 66 156 52 156C38 156 24 142 18 112C10 76 24 38 52 10Z\" fill=\"#D9CC8A\" /><path d=\"M52 24C74 48 84 80 78 110C73 135 63 146 52 146C41 146 31 135 26 110C20 80 30 48 52 24Z\" fill=\"#CF2F3A\" /><ellipse cx=\"52\" cy=\"98\" rx=\"15\" ry=\"35\" fill=\"#D9C8B6\"/><circle cx=\"46\" cy=\"74\" r=\"3.7\" fill=\"#120D0D\" /><circle cx=\"58\" cy=\"79\" r=\"3.7\" fill=\"#120D0D\" /><circle cx=\"46\" cy=\"85\" r=\"3.7\" fill=\"#120D0D\" /><circle cx=\"58\" cy=\"90\" r=\"3.7\" fill=\"#120D0D\" /><circle cx=\"46\" cy=\"96\" r=\"3.7\" fill=\"#120D0D\" /><circle cx=\"58\" cy=\"101\" r=\"3.7\" fill=\"#120D0D\" /><circle cx=\"46\" cy=\"107\" r=\"3.7\" fill=\"#120D0D\" /><circle cx=\"58\" cy=\"112\" r=\"3.7\" fill=\"#120D0D\" /><circle cx=\"46\" cy=\"118\" r=\"3.7\" fill=\"#120D0D\" /><circle cx=\"58\" cy=\"123\" r=\"3.7\" fill=\"#120D0D\" /><\/svg><\/svg>"}, {"nome": "O Carro", "chaves": "direção, avanço, disciplina, vontade", "texto": "Quem leva uma jangada não manda no vento: ajusta a vela. O Carro avança porque combina vontade e leitura do mar, uma correção de cada vez. Movimento sem rumo cansa tanto quanto ficar parado.", "perg": "Para onde estou indo, dito em uma única frase?", "svg": "<svg viewBox=\"0 0 120 200\" aria-hidden=\"true\" focusable=\"false\"><rect x=\".75\" y=\".75\" width=\"118.5\" height=\"198.5\" rx=\"8\" fill=\"#fff\" stroke=\"#120D0D\" stroke-width=\"1.5\"/><g font-size=\"13\" font-weight=\"800\" fill=\"#120D0D\" font-family=\"Cinzel,Georgia,serif\"><text x=\"60\" y=\"16.5\" text-anchor=\"middle\">VII<\/text><\/g><svg x=\"8\" y=\"23\" width=\"104\" height=\"169\" viewBox=\"0 0 104 166\" preserveAspectRatio=\"xMidYMid slice\" overflow=\"hidden\"><rect x=\"-2\" y=\"-4\" width=\"108\" height=\"174\" fill=\"#D9CC8A\" /><circle cx=\"20\" cy=\"28\" r=\"13\" fill=\"#CF2F3A\" /><path d=\"M54 16C86 44 92 82 88 112H54Z\" fill=\"#FBF7F0\" /><path d=\"M54 58C74 72 80 92 80 112H54Z\" fill=\"#D9C8B6\" /><path d=\"M46 38V112H18C22 84 32 56 46 38Z\" fill=\"#7A111B\" /><path d=\"M50 10V122\" fill=\"none\" stroke=\"#120D0D\" stroke-width=\"4\" /><path d=\"M8 118H98L86 134H20Z\" fill=\"#120D0D\" /><path d=\"M-26 170V148a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0V170Z\" fill=\"#A39C94\" /><path d=\"M-39 170V160a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0V170Z\" fill=\"#4A4340\" /><\/svg><\/svg>"}, {"nome": "A Força", "chaves": "coragem serena, paciência, domínio de si, constância", "texto": "O mandacaru floresce em terra seca, sem fazer alarde. A Força mora aí: na paciência que não endurece e na firmeza que não precisa ferir. Conversar com o próprio impulso costuma render mais do que brigar com ele.", "perg": "Como eu falaria comigo se quisesse me acalmar, e não me vencer?", "svg": "<svg viewBox=\"0 0 120 200\" aria-hidden=\"true\" focusable=\"false\"><rect x=\".75\" y=\".75\" width=\"118.5\" height=\"198.5\" rx=\"8\" fill=\"#fff\" stroke=\"#120D0D\" stroke-width=\"1.5\"/><g font-size=\"13\" font-weight=\"800\" fill=\"#120D0D\" font-family=\"Cinzel,Georgia,serif\"><text x=\"60\" y=\"16.5\" text-anchor=\"middle\">VIII<\/text><\/g><svg x=\"8\" y=\"23\" width=\"104\" height=\"169\" viewBox=\"0 0 104 166\" preserveAspectRatio=\"xMidYMid slice\" overflow=\"hidden\"><rect x=\"-2\" y=\"-4\" width=\"108\" height=\"174\" fill=\"#D9C8B6\" /><circle cx=\"82\" cy=\"28\" r=\"15\" fill=\"#D9CC8A\" /><path d=\"M52 140V40\" fill=\"none\" stroke=\"#4A4340\" stroke-width=\"20\" stroke-linecap=\"round\"/><path d=\"M52 108H25V76\" fill=\"none\" stroke=\"#4A4340\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M52 92H80V62\" fill=\"none\" stroke=\"#4A4340\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48 128V44M56 128V44\" fill=\"none\" stroke=\"#A39C94\" stroke-width=\"1.6\" stroke-dasharray=\"3 5\"/><path d=\"M42 22Q46 34 52 34Q58 34 62 22L56 26L52 19L48 26Z\" fill=\"#FBF7F0\" /><circle cx=\"52\" cy=\"29\" r=\"2.6\" fill=\"#CF2F3A\" /><path d=\"M15 60Q19 72 25 72Q31 72 35 60L29 64L25 57L21 64Z\" fill=\"#FBF7F0\" /><circle cx=\"25\" cy=\"67\" r=\"2.6\" fill=\"#CF2F3A\" /><path d=\"M70 46Q74 58 80 58Q86 58 90 46L84 50L80 43L76 50Z\" fill=\"#FBF7F0\" /><circle cx=\"80\" cy=\"53\" r=\"2.6\" fill=\"#CF2F3A\" /><path d=\"M-34 170V146a17 17 0 0 1 34 0a17 17 0 0 1 34 0a17 17 0 0 1 34 0a17 17 0 0 1 34 0a17 17 0 0 1 34 0V170Z\" fill=\"#CF2F3A\" /><rect x=\"0\" y=\"156\" width=\"104\" height=\"10\" fill=\"#120D0D\" /><\/svg><\/svg>"}, {"nome": "O Eremita", "chaves": "recolhimento, busca, maturidade, foco interior", "texto": "O farol fica só, e é justamente por isso que ilumina longe. O Eremita procura distância suficiente para enxergar melhor, não para sumir. Um tempo sem plateia pode devolver o tamanho verdadeiro das coisas.", "perg": "O que eu entendo melhor quando ninguém está me vendo?", "svg": "<svg viewBox=\"0 0 120 200\" aria-hidden=\"true\" focusable=\"false\"><rect x=\".75\" y=\".75\" width=\"118.5\" height=\"198.5\" rx=\"8\" fill=\"#fff\" stroke=\"#120D0D\" stroke-width=\"1.5\"/><g font-size=\"13\" font-weight=\"800\" fill=\"#120D0D\" font-family=\"Cinzel,Georgia,serif\"><text x=\"60\" y=\"16.5\" text-anchor=\"middle\">IX<\/text><\/g><svg x=\"8\" y=\"23\" width=\"104\" height=\"169\" viewBox=\"0 0 104 166\" preserveAspectRatio=\"xMidYMid slice\" overflow=\"hidden\"><rect x=\"-2\" y=\"-4\" width=\"108\" height=\"174\" fill=\"#120D0D\" /><path d=\"M52 42L0 14V70Z\" fill=\"#D9CC8A\" /><path d=\"M52 42L104 14V70Z\" fill=\"#D9CC8A\" /><path d=\"M42 58H62L72 150H32Z\" fill=\"#FBF7F0\" /><path d=\"M39.6 80H64.4L66.8 102H37.2ZM34.8 124H69.2L71.6 146H32.4Z\" fill=\"#CF2F3A\" /><rect x=\"39\" y=\"34\" width=\"26\" height=\"24\" fill=\"#D9C8B6\" /><circle cx=\"52\" cy=\"45\" r=\"7\" fill=\"#D9CC8A\" /><path d=\"M35 34L52 16L69 34Z\" fill=\"#CF2F3A\" /><path d=\"M-26 170V144a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0V170Z\" fill=\"#7A111B\" /><path d=\"M-39 170V158a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0V170Z\" fill=\"#A39C94\" /><\/svg><\/svg>"}, {"nome": "A Temperança", "chaves": "mistura, moderação, paciência, harmonia", "texto": "Dois rios de cores diferentes correm lado a lado por um bom trecho antes de se misturarem. A Temperança trabalha nesse ritmo, dosando, provando, corrigindo. O meio-termo que serve a você raramente é a média exata entre dois extremos.", "perg": "Onde uma pequena mudança de medida já faria diferença?", "svg": "<svg viewBox=\"0 0 120 200\" aria-hidden=\"true\" focusable=\"false\"><rect x=\".75\" y=\".75\" width=\"118.5\" height=\"198.5\" rx=\"8\" fill=\"#fff\" stroke=\"#120D0D\" stroke-width=\"1.5\"/><g font-size=\"13\" font-weight=\"800\" fill=\"#120D0D\" font-family=\"Cinzel,Georgia,serif\"><text x=\"60\" y=\"16.5\" text-anchor=\"middle\">XIV<\/text><\/g><svg x=\"8\" y=\"23\" width=\"104\" height=\"169\" viewBox=\"0 0 104 166\" preserveAspectRatio=\"xMidYMid slice\" overflow=\"hidden\"><rect x=\"-2\" y=\"-4\" width=\"108\" height=\"174\" fill=\"#E9E1D3\" /><path d=\"M16-5C16 54 40 62 40 172\" fill=\"none\" stroke=\"#7A111B\" stroke-width=\"25\" /><path d=\"M88-5C88 54 64 62 64 172\" fill=\"none\" stroke=\"#CF2F3A\" stroke-width=\"25\" /><path d=\"M12 8C14 50 34 66 34 160M20 0C22 40 44 70 44 166\" fill=\"none\" stroke=\"#A39C94\" stroke-width=\"2.2\" /><path d=\"M92 8C90 50 70 66 70 160M84 0C82 40 60 70 60 166\" fill=\"none\" stroke=\"#D9CC8A\" stroke-width=\"2.2\" /><path d=\"M34 0H70L52 46Z\" fill=\"#4A4340\" /><path d=\"M0 60A34 34 0 0 1 22 92V166H0ZM104 60A34 34 0 0 0 82 92V166H104Z\" fill=\"#4A4340\" /><path d=\"M-26 170V134a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0V170Z\" fill=\"#A39C94\" /><path d=\"M-39 170V148a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0V170Z\" fill=\"#7A111B\" /><path d=\"M-26 170V160a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0V170Z\" fill=\"#CF2F3A\" /><\/svg><\/svg>"}, {"nome": "A Estrela", "chaves": "esperança, inspiração, calma, sinceridade", "texto": "O Cruzeiro do Sul não leva ninguém pela mão, apenas ajuda a saber onde está o sul. A Estrela traz esse tipo de esperança: quieta, sem espetáculo, útil para se orientar. Deixe o cansaço assentar e veja o que ainda brilha.", "perg": "Que desejo continua aceso mesmo quando estou sem energia?", "svg": "<svg viewBox=\"0 0 120 200\" aria-hidden=\"true\" focusable=\"false\"><rect x=\".75\" y=\".75\" width=\"118.5\" height=\"198.5\" rx=\"8\" fill=\"#fff\" stroke=\"#120D0D\" stroke-width=\"1.5\"/><g font-size=\"13\" font-weight=\"800\" fill=\"#120D0D\" font-family=\"Cinzel,Georgia,serif\"><text x=\"60\" y=\"16.5\" text-anchor=\"middle\">XVII<\/text><\/g><svg x=\"8\" y=\"23\" width=\"104\" height=\"169\" viewBox=\"0 0 104 166\" preserveAspectRatio=\"xMidYMid slice\" overflow=\"hidden\"><rect x=\"-2\" y=\"-4\" width=\"108\" height=\"174\" fill=\"#120D0D\" /><path d=\"M50 9Q50 24 65 24Q50 24 50 39Q50 24 35 24Q50 24 50 9Z\" fill=\"#D9CC8A\" /><path d=\"M24 43Q24 56 37 56Q24 56 24 69Q24 56 11 56Q24 56 24 43Z\" fill=\"#FBF7F0\" /><path d=\"M80 38Q80 50 92 50Q80 50 80 62Q80 50 68 50Q80 50 80 38Z\" fill=\"#FBF7F0\" /><path d=\"M68 66Q68 72 74 72Q68 72 68 78Q68 72 62 72Q68 72 68 66Z\" fill=\"#A39C94\" /><path d=\"M56 79Q56 96 73 96Q56 96 56 113Q56 96 39 96Q56 96 56 79Z\" fill=\"#D9CC8A\" /><path d=\"M-26 170V128a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0a13 13 0 0 1 26 0V170Z\" fill=\"#7A111B\" /><path d=\"M44 138H68M40 146H60M50 154H70\" fill=\"none\" stroke=\"#D9CC8A\" stroke-width=\"2.6\" /><path d=\"M16 142H28M78 142H90\" fill=\"none\" stroke=\"#A39C94\" stroke-width=\"2.4\" /><\/svg><\/svg>"}, {"nome": "O Sol", "chaves": "clareza, alegria, vitalidade, presença", "texto": "Sob o sol do meio-dia, quase não há sombra para se esconder. O Sol celebra o que é simples e visível: rir alto, dizer o que sente, mostrar o trabalho feito. Alegria não precisa de justificativa nem de plateia.", "perg": "Quando foi a última vez que me senti à vontade por inteiro?", "svg": "<svg viewBox=\"0 0 120 200\" aria-hidden=\"true\" focusable=\"false\"><rect x=\".75\" y=\".75\" width=\"118.5\" height=\"198.5\" rx=\"8\" fill=\"#fff\" stroke=\"#120D0D\" stroke-width=\"1.5\"/><g font-size=\"13\" font-weight=\"800\" fill=\"#120D0D\" font-family=\"Cinzel,Georgia,serif\"><text x=\"60\" y=\"16.5\" text-anchor=\"middle\">XIX<\/text><\/g><svg x=\"8\" y=\"23\" width=\"104\" height=\"169\" viewBox=\"0 0 104 166\" preserveAspectRatio=\"xMidYMid slice\" overflow=\"hidden\"><rect x=\"-2\" y=\"-4\" width=\"108\" height=\"174\" fill=\"#D9CC8A\" /><g transform=\"translate(52 70) rotate(0) scale(1)\"><path d=\"M-8-32H8L0-56Z\" fill=\"#7A111B\" /><\/g><g transform=\"translate(52 70) rotate(30) scale(1)\"><path d=\"M-8-32H8L0-56Z\" fill=\"#CF2F3A\" /><\/g><g transform=\"translate(52 70) rotate(60) scale(1)\"><path d=\"M-8-32H8L0-56Z\" fill=\"#7A111B\" /><\/g><g transform=\"translate(52 70) rotate(90) scale(1)\"><path d=\"M-8-32H8L0-56Z\" fill=\"#CF2F3A\" /><\/g><g transform=\"translate(52 70) rotate(120) scale(1)\"><path d=\"M-8-32H8L0-56Z\" fill=\"#7A111B\" /><\/g><g transform=\"translate(52 70) rotate(150) scale(1)\"><path d=\"M-8-32H8L0-56Z\" fill=\"#CF2F3A\" /><\/g><g transform=\"translate(52 70) rotate(180) scale(1)\"><path d=\"M-8-32H8L0-56Z\" fill=\"#7A111B\" /><\/g><g transform=\"translate(52 70) rotate(210) scale(1)\"><path d=\"M-8-32H8L0-56Z\" fill=\"#CF2F3A\" /><\/g><g transform=\"translate(52 70) rotate(240) scale(1)\"><path d=\"M-8-32H8L0-56Z\" fill=\"#7A111B\" /><\/g><g transform=\"translate(52 70) rotate(270) scale(1)\"><path d=\"M-8-32H8L0-56Z\" fill=\"#CF2F3A\" /><\/g><g transform=\"translate(52 70) rotate(300) scale(1)\"><path d=\"M-8-32H8L0-56Z\" fill=\"#7A111B\" /><\/g><g transform=\"translate(52 70) rotate(330) scale(1)\"><path d=\"M-8-32H8L0-56Z\" fill=\"#CF2F3A\" /><\/g><circle cx=\"52\" cy=\"70\" r=\"28\" fill=\"#CF2F3A\" /><path d=\"M24 70A28 28 0 0 1 80 70Z\" fill=\"#D9C8B6\" /><path d=\"M0 166A26 26 0 0 1 26 140V166Z\" fill=\"#4A4340\" /><path d=\"M26 166A26 26 0 0 1 52 140V166Z\" fill=\"#7A111B\" /><path d=\"M52 166A26 26 0 0 1 78 140V166Z\" fill=\"#4A4340\" /><path d=\"M78 166A26 26 0 0 1 104 140V166Z\" fill=\"#7A111B\" /><\/svg><\/svg>"}];
-  let fila = [];
-  $("trVirar").addEventListener("click", () => {
-    if (!fila.length) fila = CARTAS.map((_, i) => [Math.random(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-    const c = CARTAS[fila.pop()], caixa = $("trCarta");
-    caixa.innerHTML = c.svg; // desenho fixo deste arquivo
-    caixa.classList.remove("v"); void caixa.offsetWidth; caixa.classList.add("v");
-    $("trTexto").replaceChildren(...[["h3", c.nome], ["p", c.chaves, "k"], ["p", c.texto], ["p", c.perg, "q"]].map(([tag, texto, classe]) => {
-      const e = document.createElement(tag); e.textContent = texto; if (classe) e.className = classe; return e;
-    }));
-    $("trVirar").textContent = "Virar outra carta";
-  });
+  const CHEIO = 29.9, OFERTA = 19.9, FIM = Date.parse("2026-12-31T23:59:59-03:00"); // iguais aos do servidor
+  const { cartas: CARTAS, verso: VERSO } = window.BF_TAROT;
+  const $ = id => document.getElementById(id), todos = s => [...document.querySelectorAll(s)];
+  const no = (tag, texto, classe) => { const e = document.createElement(tag); if (texto != null) e.textContent = texto; if (classe) e.className = classe; return e; };
+  const ofertaAberta = () => Date.now() <= FIM;
+  let revelou = false;
+  const comOferta = () => revelou && ofertaAberta();
 
-  const botao = $("trPagar"), aviso = $("trAviso");
-  const diz = texto => { aviso.textContent = texto; aviso.hidden = !texto; };
-  const livre = () => { botao.disabled = false; botao.textContent = "Comprar agora"; };
-  // Preço mostrado: mesma regra do servidor (campanha.js). Quem cobra é o servidor.
-  const C = window.BLACK_FORGE_CAMPANHA, reais = c => "R$ " + (c / 100).toFixed(2).replace(".", ",");
-  if (C) {
-    const v = C.preco({ id: "BF-DIG-001", active: true, price: 29.9 });
-    document.querySelectorAll("[data-tarot-preco]").forEach(e => { e.textContent = reais(v.finalCentavos); });
-    if (v.emCampanha) {
-      const p = document.querySelector("[data-tarot-campanha]");
-      p.textContent = `${v.percentual}% OFF na campanha ${C.config.nome}. Fora da campanha, ${reais(v.regularCentavos)}.`;
-      p.hidden = false;
-    }
+  // ---------- Arcano ----------
+  const soma = n => [...String(n)].reduce((a, c) => a + Number(c), 0);
+  function reduzir(n) { const passos = [n]; while (n > 22) { n = soma(n); passos.push(n); } return { n, passos }; }
+  function lerData(v) {
+    const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v.trim()); if (!m) return null;
+    const [d, me, a] = m.slice(1).map(Number), t = new Date(a, me - 1, d);
+    return a >= 1900 && t.getFullYear() === a && t.getMonth() === me - 1 && t.getDate() === d && t <= new Date() ? m[1] + m[2] + m[3] : null;
   }
-  fetch(API + "/api/digital/status").catch(() => {}); // acorda o servidor antes do clique
-  botao.addEventListener("click", async () => {
-    botao.disabled = true; botao.textContent = "Abrindo o pagamento…"; diz("");
+  const letras = v => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]/g, "");
+  const carta = n => CARTAS[n === 22 ? 0 : n]; // 22 = O Louco
+  function bloco(titulo, r, conta) {
+    const c = carta(r.n), a = no("article", null, "tr-arc"), fig = no("div"), t = no("div");
+    fig.innerHTML = c.svg; // desenho fixo de tarot-cartas.js
+    t.append(no("p", titulo, "k"), no("h2", c.nome), no("p", c.chaves, "k"), no("p", c.texto), no("p", c.perg, "q"), no("p", conta + (r.n === 22 ? " (22 é O Louco)" : ""), "c"));
+    a.append(fig, t); return a;
+  }
+  const A = $("trA"), B = $("trB");
+  B.addEventListener("input", () => { const d = B.value.replace(/\D/g, "").slice(0, 8); B.value = [d.slice(0, 2), d.slice(2, 4), d.slice(4)].filter(Boolean).join("/"); });
+  function erro(texto, campo) { $("trErro").textContent = texto; $("trErro").hidden = !texto; if (campo) campo.focus(); }
+  function revelar() {
+    const nome = letras(A.value), data = lerData(B.value);
+    if (nome.length < 2 || A.value.trim().split(/\s+/).length < 2) return erro("Escreva seu nome completo, com sobrenome.", A);
+    if (!data) return erro("Confira a data de nascimento. Use dia, mês e ano, como 12/03/2001.", B);
+    erro("");
+    const rd = reduzir(soma(data)), rn = reduzir([...nome].reduce((s, l) => s + (l.charCodeAt(0) - 65) % 9 + 1, 0));
+    $("trDupla").replaceChildren(
+      bloco("Seu arcano pessoal", rd, "Data: " + [...data].join("+") + " = " + rd.passos.join(" → ")),
+      bloco("O arcano do seu nome", rn, "Letras do nome: " + rn.passos.join(" → ")));
+    $("trZap").href = "https://wa.me/?text=" + encodeURIComponent(`Meu arcano pessoal é ${carta(rd.n).nome}. Descubra o seu, é de graça: https://lojablackforge.com.br/tarot.html`);
+    A.value = ""; B.value = "";
+    revelou = true; $("trEntrada").hidden = true; $("trResultado").hidden = false; precos();
+    $("trResultado").focus({ preventScroll: true }); requestAnimationFrame(() => scrollTo({ top: 0, behavior: "instant" }));
+    pixel("ViewContent", { value: comOferta() ? OFERTA : CHEIO });
+  }
+  $("trRevelar").addEventListener("click", revelar);
+  [A, B].forEach(c => c.addEventListener("keydown", e => { if (e.key === "Enter") revelar(); }));
+  $("trOutra").addEventListener("click", () => { $("trResultado").hidden = true; $("trEntrada").hidden = false; A.focus(); });
+
+  // ---------- Preço e prazo ----------
+  const reais = v => "R$ " + v.toFixed(2).replace(".", ",");
+  function precos() {
+    const o = comOferta(), aberta = ofertaAberta();
+    todos("[data-preco]").forEach(e => { e.textContent = reais(o ? OFERTA : CHEIO); });
+    const dica = document.querySelector("[data-dica]");
+    if (!aberta) dica.hidden = true;
+    else if (o) dica.textContent = "Oferta de quem descobriu o arcano. O preço normal é R$ 29,90. Vale até 31/12, às 23h59.";
+    if (!aberta) { document.querySelector(".tr-oferta-preco").firstElementChild.textContent = "Pagamento único:"; document.querySelector(".tr-oferta strong").textContent = reais(CHEIO); document.querySelector(".tr-prazo").hidden = true; }
+    if (!ocupado) todos("[data-comprar]").forEach(b => { b.textContent = "Quero o app por " + reais(o ? OFERTA : CHEIO); });
+    const b = document.querySelector("[data-barra]");
+    b.textContent = o ? "Quero o app por R$ 19,90" : revelou ? "Quero o app" : "Descobrir meu arcano"; b.href = revelou ? "#comprar" : "#arcano";
+  }
+  function relogio() {
+    const s = Math.floor((FIM - Date.now()) / 1000); if (s < 0) return precos();
+    const d = Math.floor(s / 86400), z = n => String(n).padStart(2, "0");
+    document.querySelector("[data-conta]").textContent = `Faltam ${d ? d + (d === 1 ? " dia e " : " dias e ") : ""}${z(Math.floor(s / 3600) % 24)}:${z(Math.floor(s / 60) % 60)}:${z(s % 60)}`;
+  }
+
+  // ---------- Compra ----------
+  let ocupado = false;
+  const q = new URLSearchParams(location.search);
+  const origem = [q.get("utm_source"), q.get("utm_content")].filter(Boolean).join("_").slice(0, 60);
+  async function comprar(e) {
+    if (ocupado) return;
+    const aviso = e.currentTarget.parentElement.querySelector(".tr-aviso"), diz = t => { aviso.textContent = t; aviso.hidden = !t; };
+    const oferta = comOferta();
+    ocupado = true; todos("[data-comprar]").forEach(b => { b.disabled = true; b.textContent = "Abrindo o pagamento…"; }); diz("");
     const lento = setTimeout(() => diz("O servidor está acordando. Pode levar até 1 minuto."), 5000);
+    const solta = () => { ocupado = false; todos("[data-comprar]").forEach(b => { b.disabled = false; }); precos(); };
     try {
-      const r = await fetch(API + "/api/digital/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+      const r = await fetch(API + "/api/digital/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ oferta: oferta ? "ARCANO" : "", origem }) });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok || !/^https:\/\/checkout\.stripe\.com\//.test(d.checkout_url || "")) { diz(d.error || "Não foi possível abrir o pagamento agora. Nada foi cobrado. Tente de novo em instantes."); livre(); return; }
+      if (!r.ok || !/^https:\/\/checkout\.stripe\.com\//.test(d.checkout_url || "")) { diz(d.error || "Não foi possível abrir o pagamento agora. Nada foi cobrado. Tente de novo em instantes."); if (d.offer_ended) revelou = false; solta(); return; }
+      if (pixel("InitiateCheckout", { value: oferta ? OFERTA : CHEIO, num_items: 1 })) await new Promise(f => setTimeout(f, 350));
       location.href = d.checkout_url;
-    } catch { diz("Não foi possível abrir o pagamento agora. Nada foi cobrado. Tente de novo em instantes."); livre(); }
+    } catch { diz("Não foi possível abrir o pagamento agora. Nada foi cobrado. Tente de novo em instantes."); solta(); }
     finally { clearTimeout(lento); }
-  });
-  addEventListener("pageshow", e => { if (e.persisted) { livre(); diz(""); } });
+  }
+  todos("[data-comprar]").forEach(b => b.addEventListener("click", comprar));
+  addEventListener("pageshow", e => { if (e.persisted) { ocupado = false; todos("[data-comprar]").forEach(b => { b.disabled = false; }); todos(".tr-aviso").forEach(a => { a.hidden = true; }); precos(); } });
+
+  // ---------- Pixel (só com aceite; nunca leva nome, data nem arcano) ----------
+  const pixel = (evento, extra) => typeof window.blackForgeMetaTrack === "function" &&
+    window.blackForgeMetaTrack(evento, { content_ids: ["BF-DIG-001"], content_type: "product", content_name: "Meu Ano em Cartas 2027", currency: "BRL", ...extra });
+
+  // ---------- Três cartas ----------
+  const POS = ["O que deixo", "Onde estou", "O que cultivo"];
+  function sorteia(n) { const m = CARTAS.map((_, i) => i); for (let i = m.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [m[i], m[j]] = [m[j], m[i]]; } return m.slice(0, n); }
+  function mesa() {
+    $("trMesa").replaceChildren(...sorteia(3).map((id, i) => {
+      const c = CARTAS[id], col = no("div"), b = no("button", null, "tr-vira"), f = no("span", null, "tr-faces"), lido = no("div", null, "tr-lido");
+      b.type = "button"; b.setAttribute("aria-label", "Virar a carta: " + POS[i]);
+      const x = no("span"), y = no("span"); x.innerHTML = VERSO; y.innerHTML = c.svg; f.append(x, y); b.append(f); lido.setAttribute("aria-live", "polite");
+      b.addEventListener("click", () => { if (b.classList.contains("v")) return; b.classList.add("v"); b.setAttribute("aria-label", POS[i] + ": " + c.nome); lido.append(no("h3", c.nome), no("p", c.perg)); });
+      col.append(no("p", POS[i], "tr-pos"), b, lido); return col;
+    }));
+  }
+  $("trEmbaralhar").addEventListener("click", mesa);
+
+  // ---------- Enfeites ----------
+  $("trFlutua").innerHTML = [VERSO, VERSO, CARTAS[19].svg].map(s => `<i>${s}</i>`).join("");
+  $("trFita").innerHTML = [...CARTAS, ...CARTAS].map(c => c.svg).join("");
+  const barra = $("trBarra");
+  if ("IntersectionObserver" in window) {
+    const vis = new Set(), obs = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); barra.hidden = vis.size > 0; });
+    [$("trEntrada"), document.querySelector("[data-oferta]"), $("comprar")].forEach(s => obs.observe(s));
+  }
+
+  mesa(); precos(); relogio(); setInterval(relogio, 1000);
+  fetch(API + "/api/digital/status").catch(() => {}); // acorda o servidor antes do clique
 })();

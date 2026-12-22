@@ -86,7 +86,7 @@
     copy.querySelectorAll('[data-campanha-percent]').forEach(n => { n.textContent = campanha.percentual + '%'; });
     copy.querySelectorAll('[data-campanha-nome]').forEach(n => { n.textContent = campanha.nome; });
     copy.querySelectorAll('[data-campanha-frete]').forEach(n => { n.hidden = !campanha.freteGratis; });
-    copy.setAttribute('aria-label', `${campanha.nome}: ${campanha.percentual}% OFF em todo o site${campanha.freteGratis ? ' e frete grátis' : ''}. Ver produtos`);
+    copy.setAttribute('aria-label', `${campanha.nome}: ${campanha.percentual}% OFF em todas as peças${campanha.freteGratis ? ' e frete grátis' : ''}. Ver produtos`);
     strip.setAttribute('aria-label', 'Campanha ' + campanha.nome);
     strip.classList.add('is-campaign');
   } else if (strip) {
