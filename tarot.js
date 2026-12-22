@@ -20,7 +20,17 @@
   const botao = $("trPagar"), aviso = $("trAviso");
   const diz = texto => { aviso.textContent = texto; aviso.hidden = !texto; };
   const livre = () => { botao.disabled = false; botao.textContent = "Comprar agora"; };
-  if (window.BLACK_FORGE_CAMPANHA?.ativa?.()) document.querySelector("[data-tarot-campanha]").hidden = false;
+  // Preço mostrado: mesma regra do servidor (campanha.js). Quem cobra é o servidor.
+  const C = window.BLACK_FORGE_CAMPANHA, reais = c => "R$ " + (c / 100).toFixed(2).replace(".", ",");
+  if (C) {
+    const v = C.preco({ id: "BF-DIG-001", active: true, price: 29.9 });
+    document.querySelectorAll("[data-tarot-preco]").forEach(e => { e.textContent = reais(v.finalCentavos); });
+    if (v.emCampanha) {
+      const p = document.querySelector("[data-tarot-campanha]");
+      p.textContent = `${v.percentual}% OFF na campanha ${C.config.nome}. Fora da campanha, ${reais(v.regularCentavos)}.`;
+      p.hidden = false;
+    }
+  }
   fetch(API + "/api/digital/status").catch(() => {}); // acorda o servidor antes do clique
   botao.addEventListener("click", async () => {
     botao.disabled = true; botao.textContent = "Abrindo o pagamento…"; diz("");
