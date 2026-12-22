@@ -35,6 +35,8 @@
       }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     }
     window.fbq('consent', 'grant');
+    // Página de tarot: sem captura automática de botões e campos (há nome e data de nascimento na tela).
+    if (document.body.classList.contains('tarot')) window.fbq('set', 'autoConfig', false, META_PIXEL_ID);
     window.fbq('init', META_PIXEL_ID);
     window.fbq('track', 'PageView');
   }

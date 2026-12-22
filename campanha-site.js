@@ -114,7 +114,7 @@
     const freteCurto = i.freteGratis ? 'FRETE GRÁTIS · ' : '';
     // Políticas (termos de compra e entrega)
     document.querySelectorAll('[data-campanha-aviso]').forEach(p => {
-      p.textContent = `Campanha ${i.nome} (em vigor): ${i.percentual}% de desconto automático sobre o preço praticado de todos os produtos à venda${frete}` +
+      p.textContent = `Campanha ${i.nome} (em vigor): ${i.percentual}% de desconto automático sobre o preço praticado de todas as roupas, calçados e acessórios à venda${frete}` +
         `${i.freteGratis ? ' para entregas no Brasil' : ''}. O preço anterior exibido é o preço praticado na loja imediatamente antes da campanha. ` +
         'O desconto aparece no carrinho e no checkout, é recalculado pelo servidor antes da cobrança na Stripe e não acumula com cupons: enquanto a campanha estiver ativa, cupons como o BLACK15 não são aplicados. ' +
         'Pedidos já realizados mantêm as condições contratadas.';
@@ -126,7 +126,7 @@
       mini.classList.add('ff-mini');
       mini.replaceChildren(node('span', '', 'BLACK FORGE / CAMPANHA'));
       const forte = node('strong', '', `${i.percentual}% OFF`); forte.append(node('br'), document.createTextNode(i.nome), node('span', '', '.'));
-      mini.append(forte, node('small', '', `EM TODO O SITE · ${freteCurto}CUPONS NÃO ACUMULAM`));
+      mini.append(forte, node('small', '', `EM TODAS AS PEÇAS · ${freteCurto}CUPONS NÃO ACUMULAM`));
     }
     const dica = document.querySelector('.order-hint');
     if (dica) dica.textContent = `${i.nome}: ${i.percentual}% OFF automático em todas as peças${frete}. Cupons não acumulam com a campanha. Os preços, o desconto e o frete são confirmados pelo servidor antes de abrir a Stripe.`;
