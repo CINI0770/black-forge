@@ -1,5 +1,4 @@
 /* BLACK FORGE — página de tarot (tarot.html). Usa os tokens de forge.css. */
-.tarot .announcement{display:none!important} /* a faixa anuncia desconto e frete que não valem para este produto */
 .tarot .bf-cookie-link{display:none} /* esta página não carrega o Pixel */
 .tarot svg{stroke:none}
 .tarot :is(.fx-header,.fx-btn-forge,.search-panel) svg{stroke:currentColor}
@@ -26,7 +25,7 @@
 .tr-compra li:before{content:"";position:absolute;left:0;top:7px;width:14px;height:14px;background:var(--fx-red-hi);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
 .tr-preco{padding:clamp(24px,4vw,40px);border:1px solid var(--fx-red);background:linear-gradient(180deg,#1b0a0c,#0d0909)}.tr-preco p{margin:0 0 12px;color:var(--fx-stone);font-size:16px}
 .tr-preco strong{display:block;margin:4px 0 22px;font:600 clamp(46px,6vw,66px)/1 var(--fx-serif);color:var(--fx-bone)}.tr-preco .fx-btn{width:100%;margin-bottom:18px}
-#trAviso{padding:12px;border:1px solid var(--fx-red-hi);color:var(--fx-bone)}.tr-preco .tr-fora{margin:0;font-size:14px}
+#trAviso{padding:12px;border:1px solid var(--fx-red-hi);color:var(--fx-bone)}.tr-preco strong{margin-bottom:12px}.tr-preco .tr-camp{margin-bottom:22px;color:var(--fx-red-hi);font-weight:600}
 .tr-faq{display:grid;grid-template-columns:.75fr 1.25fr;gap:40px}.tr-faq details{border-top:1px solid var(--fx-line-2)}.tr-faq details:last-child{border-bottom:1px solid var(--fx-line-2)}
 .tr-faq summary{cursor:pointer;padding:18px 0;font:600 18px/1.35 var(--fx-text)}.tr-faq summary::marker{color:var(--fx-red-hi)}.tr-faq details p{margin:0;padding:0 0 20px;max-width:42em;color:var(--fx-stone);font-size:16px;line-height:1.65}
 @media(max-width:860px){.tr-telas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}.tr-telas figure{flex:0 0 min(74%,280px);scroll-snap-align:start}}
